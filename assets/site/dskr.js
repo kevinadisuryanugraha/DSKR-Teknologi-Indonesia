@@ -1,20 +1,41 @@
 /* DSKR Teknologi Indonesia — situs publik
-   Perilaku: header, menu mobile, animasi GSAP (sama seperti kit Andromeda), slider Swiper.
-   Tanpa dependensi jaringan: gsap, ScrollTrigger, Swiper dimuat dari assets/vendor. */
+   Perilaku disalin dari kit Andromeda (andromeda-v1.0.0):
+   - Header: header-sticky + unpinned (sembunyi saat menggulir ke bawah)
+   - GSAPWrapper: .fade, .animate (from-left/from-right/bawah), .bg-theme
+   - HomeBanner: timeline judul/tombol/gambar + parallax bg, konten, lingkaran
+   - Banner halaman dalam: .banner-regular-title, .breadcrumb, parallax lingkaran
+   - Slider: brands, features, FAQ — pagination dynamicBullets seperti kit
+   Tanpa jaringan: gsap, ScrollTrigger, Swiper dimuat dari assets/vendor. */
 (function () {
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Header: mengecil saat digulir ---------- */
   var header = document.querySelector('.header');
+
+  /* ---------- Header: sticky + sembunyi saat menggulir ke bawah ---------- */
   if (header) {
-    var onScroll = function () {
-      if (window.scrollY > 12) header.classList.add('is-stuck');
-      else header.classList.remove('is-stuck');
+    var prevScroll = 0;
+    var direction = null;
+    var headerUpdate = function () {
+      var scrollY = window.pageYOffset;
+      var headerHeight = header.clientHeight + 200;
+
+      if (scrollY > 0) header.classList.add('header-sticky');
+      else header.classList.remove('header-sticky');
+
+      if (scrollY > headerHeight) {
+        direction = prevScroll > scrollY ? -1 : 1;
+        prevScroll = scrollY;
+      } else {
+        direction = null;
+      }
+
+      header.classList.toggle('unpinned', direction === 1);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+
+    headerUpdate();
+    window.addEventListener('scroll', headerUpdate, { passive: true });
+    window.addEventListener('resize', headerUpdate);
   }
 
   /* ---------- Menu mobile ---------- */
@@ -28,30 +49,27 @@
     });
   }
 
-  /* ---------- Tampilkan elemen yang disembunyikan untuk animasi ---------- */
-  var hidden = document.querySelectorAll('.opacity-0');
-  if (reduceMotion || !window.gsap) {
-    hidden.forEach(function (el) { el.classList.remove('opacity-0'); });
-  }
+  /* ---------- Tampilkan semua elemen animasi bila animasi dimatikan ---------- */
+  var revealAll = function () {
+    document.querySelectorAll('.opacity-0, .fade, .animate').forEach(function (el) {
+      el.classList.remove('opacity-0');
+      el.style.opacity = '';
+    });
+  };
 
-  /* ---------- Animasi GSAP (padanan kit Andromeda) ---------- */
+  /* ---------- Animasi GSAP ---------- */
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 
-    if (!reduceMotion) {
-      /* Hero */
-      if (document.querySelector('.banner-title')) {
-        gsap.timeline()
-          .fromTo('.banner-title', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5, delay: .3 })
-          .fromTo('.banner-btn', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, '>-.4')
-          .fromTo('.banner-note', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, '>-.35')
-          .fromTo('.banner-img', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .5 }, '>-.45')
-          .add(function () {
-            hidden.forEach(function (el) { el.classList.remove('opacity-0'); });
-          });
-      }
+    if (reduceMotion) {
+      revealAll();
+    } else {
+      /* GSAPWrapper: .fade cukup dipudarkan masuk */
+      document.querySelectorAll('.fade').forEach(function (el) {
+        gsap.to(el, { opacity: 1, scrollTrigger: el, duration: .3 });
+      });
 
-      /* Elemen .animate: dari kiri / kanan / bawah */
+      /* GSAPWrapper: .animate dari kiri / kanan / bawah */
       document.querySelectorAll('.animate').forEach(function (el) {
         var t = gsap.timeline({
           scrollTrigger: { trigger: el, start: 'top bottom' }
@@ -61,68 +79,100 @@
         else t.from(el, { opacity: 0, y: 100 });
       });
 
-      /* Garis dekorasi latar */
+      /* GSAPWrapper: garis dekorasi latar tumbuh sekali */
       document.querySelectorAll('.bg-theme').forEach(function (el) {
         gsap.to(el, { scrollTrigger: { trigger: el, toggleClass: 'bg-animate', once: true } });
       });
 
-      /* Parallax hero terhadap header */
-      var banner = document.querySelector('.banner-content');
-      if (banner && header) {
-        gsap.timeline({
+      /* HomeBanner: judul, tombol, gambar */
+      var banner = document.querySelector('.banner');
+      var bannerBg = document.querySelector('.banner-bg');
+      var bannerContent = document.querySelector('.banner-content');
+
+      if (banner && bannerBg && bannerContent) {
+        var tl = gsap.timeline();
+        tl.fromTo('.banner-title', { y: 20, opacity: 0 }, {
+          y: 0, opacity: 1, duration: .5, delay: .5
+        })
+          .fromTo('.banner-btn', { y: 20, opacity: 0 }, {
+            y: 0, opacity: 1, duration: .5
+          }, '>-.4')
+          .fromTo('.banner-img', { y: 20, opacity: 0 }, {
+            y: 0, opacity: 1, duration: .5
+          }, '>-.5');
+
+        /* HomeBanner: parallax — latar naik, konten & lingkaran turun */
+        var parallaxTl = gsap.timeline({
           ease: 'none',
           scrollTrigger: {
             trigger: banner,
             start: function () { return 'top ' + header.clientHeight; },
-            end: function () { return '+=' + banner.offsetHeight; },
             scrub: true
           }
-        }).to(banner, { y: -40 });
+        });
+        var position = (banner.offsetHeight - bannerBg.offsetHeight) * .4;
+
+        parallaxTl.fromTo(bannerBg, { y: 0 }, { y: -position }, '<')
+          .fromTo(bannerContent, { y: 0 }, { y: position }, '<')
+          .fromTo('.banner-bg .circle', { y: 0 }, { y: position }, '<');
       }
-    } else {
-      hidden.forEach(function (el) { el.classList.remove('opacity-0'); });
+
+      /* Banner halaman dalam */
+      var bannerSingle = document.querySelector('.banner-single');
+      if (bannerSingle) {
+        gsap.timeline()
+          .fromTo('.banner-regular-title', { y: 20 }, { y: 0, opacity: 1, duration: .5 })
+          .fromTo('.breadcrumb', { y: 20 }, { y: 0, opacity: 1, duration: .5 }, '>-.3');
+
+        var singleTl = gsap.timeline({
+          ease: 'none',
+          scrollTrigger: {
+            trigger: bannerSingle,
+            start: function () { return 'top ' + header.clientHeight; },
+            end: function () { return '+=' + bannerSingle.offsetHeight; },
+            scrub: true
+          }
+        });
+
+        singleTl.fromTo('.banner-single .circle', { y: 0 }, {
+          y: bannerSingle.offsetHeight * .15
+        }, '<');
+      }
     }
+  } else {
+    revealAll();
   }
 
-  /* ---------- Slider ---------- */
+  /* ---------- Slider (konfigurasi sama dengan kit) ---------- */
   if (window.Swiper) {
-    var bar = function (name) {
-      var el = document.querySelector('[data-pagination="' + name + '"]');
-      return el || false;
+    var pagination = function (name) {
+      return document.querySelector('[data-pagination="' + name + '"]') || false;
     };
 
     var brands = document.querySelector('.brands-slider');
     if (brands) {
       new Swiper(brands, {
         loop: true,
-        speed: 600,
-        spaceBetween: 8,
-        autoplay: reduceMotion ? false : { delay: 2600, disableOnInteraction: false },
-        slidesPerView: 2,
-        breakpoints: {
-          540: { slidesPerView: 3 },
-          768: { slidesPerView: 4 },
-          992: { slidesPerView: 6 }
-        }
+        slidesPerView: 3,
+        breakpoints: { 992: { slidesPerView: 5 } },
+        spaceBetween: 20,
+        autoplay: reduceMotion ? false : { delay: 3000, disableOnInteraction: false }
       });
     }
 
     var features = document.querySelector('.features-slider');
     if (features) {
       new Swiper(features, {
-        loop: true,
-        speed: 500,
         slidesPerView: 1,
-        spaceBetween: 0,
         pagination: {
-          el: bar('features'),
+          el: pagination('features'),
+          type: 'bullets',
           clickable: true,
-          bulletClass: 'slider-dot',
-          bulletActiveClass: 'slider-dot-active'
+          dynamicBullets: true
         },
         breakpoints: {
           768: { slidesPerView: 2 },
-          992: { slidesPerView: 3 }
+          1200: { slidesPerView: 3 }
         }
       });
     }
@@ -130,15 +180,14 @@
     var faq = document.querySelector('.faq-slider');
     if (faq) {
       new Swiper(faq, {
-        speed: 500,
-        slidesPerView: 1,
         autoHeight: true,
         pagination: {
-          el: bar('faq'),
+          el: pagination('faq'),
+          type: 'bullets',
           clickable: true,
-          bulletClass: 'slider-dot',
-          bulletActiveClass: 'slider-dot-active'
-        }
+          dynamicBullets: true
+        },
+        autoplay: reduceMotion ? false : { delay: 3000, disableOnInteraction: false }
       });
     }
   }

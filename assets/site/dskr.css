@@ -75,16 +75,15 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 
 /* ---------- Header ---------- */
 .header { border-bottom: 1px solid transparent; }
-.header.is-stuck {
-  padding-top: 16px;
-  padding-bottom: 16px;
-  border-bottom-color: var(--line);
-  box-shadow: 0 8px 28px rgba(0, 32, 71, .07);
-}
+.header.header-sticky { border-bottom-color: var(--line); }
 .header-height-fix { height: 116px; }
 @media (max-width: 991px) {
   .header-height-fix { height: 84px; }
-  .header { padding-top: 16px; padding-bottom: 16px; }
+  .header:not(.header-sticky) { padding-top: 16px; padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header { transition: padding .5s ease, transform .5s ease; }
 }
 
 .navbar-brand img { height: 34px; width: auto; }
@@ -103,13 +102,13 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 .nav-dropdown-link:hover { color: var(--red); }
 
 /* ---------- Dekorasi lingkaran ---------- */
-.deco {
+.circle {
   position: absolute;
   border-radius: 9999px;
   pointer-events: none;
 }
-.deco-soft { background-color: var(--peach); }
-.deco-red { background-color: var(--red); }
+.circle-soft { background-color: var(--peach); }
+.circle-red { background-color: var(--red); }
 .bg-theme:after,
 .banner .bg-theme:before { opacity: .9; }
 
@@ -131,34 +130,51 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 }
 .tech-slide:hover .tech-chip { color: var(--navy); }
 
-.slider-bar {
-  margin-top: 2.25rem;
+
+/* Pagination Swiper (dynamicBullets seperti kit) */
+.pagination {
   display: flex;
   justify-content: center;
 }
-.slider-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin: 0 4px;
-  border-radius: 9999px;
+.pagination .swiper-pagination-bullet {
   background-color: var(--red-soft);
-  cursor: pointer;
-  transition: width .25s ease, background-color .25s ease;
+  opacity: 1;
 }
-.slider-dot.slider-dot-active { width: 22px; background-color: var(--red); }
+.pagination .swiper-pagination-bullet-active,
+.pagination .swiper-pagination-bullet-active-main { background-color: var(--red); }
+/* jarak bawaan kit 100px terlalu jauh untuk slider di dalam section */
+.pagination.swiper-pagination-bullets { margin-top: 0; }
 
 /* ---------- Kartu fitur / layanan ---------- */
 .feature-card {
   height: 100%;
   background-color: #fff;
 }
+.feature-card:hover {
+  border-color: var(--peach);
+  box-shadow: none;
+}
 .feature-card-icon {
+  position: relative;
+  overflow: hidden;
   margin-inline: auto;
   color: var(--red);
   border-color: var(--peach);
-  background-color: var(--cream);
+  background-color: transparent;
 }
+.feature-card-icon:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 100%;
+  height: 0;
+  background-color: var(--peach);
+  transition: height .3s ease;
+}
+.feature-card:hover .feature-card-icon:before { height: 100%; }
+.feature-card-icon svg { position: relative; z-index: 1; }
 .feature-card h3 { color: var(--navy); }
 .feature-card .feature-link {
   display: inline-block;
@@ -267,6 +283,25 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 }
 
 /* ---------- Halaman dalam (about/kontak/legal) ---------- */
+.banner-single .banner-bg { background-color: var(--cream); }
+.banner-single .bg-theme:before,
+.banner-single .bg-theme:after { display: none; }
+.banner-single .banner-wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.banner-single .banner-regular-title { max-width: 900px; margin-inline: auto; }
+.banner-single .breadcrumb { font-size: .9375rem; color: var(--muted); }
+.banner-single .breadcrumb a { color: var(--red); font-weight: 600; }
+.banner-single .banner-lead {
+  max-width: 720px;
+  margin: 1.5rem auto 0;
+  font-size: 1.0625rem;
+}
 .page-head {
   padding-top: 3.5rem;
   padding-bottom: 3.5rem;
