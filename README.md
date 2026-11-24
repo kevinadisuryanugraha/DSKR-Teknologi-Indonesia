@@ -1,85 +1,79 @@
-# DSKR Teknologi Indonesia — Dokumen Internal 2026
+# DSKR Teknologi Indonesia
 
-Satu halaman, tiga dokumen (v3.0, digabung 2026-11-24). Alasan: satu berkas, satu URL, satu siklus revisi — tidak ada versi yang tertinggal.
+Dua hal dalam satu repo:
+
+1. **Situs publik** — `index.html`, `layanan/`, `tentang/`, `kontak/`, `kebijakan-privasi/`.
+2. **Dokumen internal** — `dokumen-internal.html` (Brand Book 01–09, Business Playbook 10–18, Sales Kit 19–27). `noindex`, jangan di-deploy apa adanya: memuat margin, formula harga, dan risk register.
+
+## Struktur
 
 ```
 dskr/
-├── index.html                  SATU HALAMAN: Brand Book (01–09) + Business Playbook (10–18) + Sales Kit (19–27)
-├── README.md                   berkas ini
-├── assets/                     aset bersama
-│   ├── brand.css               token warna, tipografi, komponen (termasuk .part-head, .toc-grid, .totop)
-│   ├── dskr-logo.png           logo navy, transparan (latar terang)
-│   ├── dskr-logo-on-dark.png   logo putih, transparan (latar navy)
-│   ├── dskr-logo-source.png    sumber asli 1600x524 opaque, jangan dipakai di navy
-│   ├── favicon.png             512px monogram
-│   ├── apple-touch-icon.png    180px
-│   └── og-image.png            1200x630
-├── source/                     masukan mentah, jangan diedit
-│   ├── proposal_bisnis_it.pdf  proposal bisnis 2026, sumber semua angka
-│   ├── proposal.txt            ekstraksi teks PDF
-│   └── brandkit.txt            ekstraksi teks brand kit v1.0
-└── archive/                    dokumen lama, hanya referensi
-    ├── v2-terpisah/            versi 3-halaman sebelum digabung
-    │   ├── brand-book.html
-    │   ├── business-playbook.html
-    │   └── sales-kit.html
-    ├── DSKR Teknologi Indonesia — Brand Kit 2026.html   v1.0, satu berkas 1,9 MB
-    ├── backup-brand-kit-v1-sebelum-fix-gelap.html       v1.0 sebelum perbaikan tema
-    └── screenshots/
-        ├── verify-merged-top.png
-        ├── verify-merged-part2.png
-        ├── screenshot-tema-gelap-masalah.png
-        ├── screenshot-tema-terang-setelah-fix.png
-        ├── verify-brand-book.png
-        ├── verify-business-playbook.png
-        └── verify-sales-kit.png
+├── index.html                    beranda publik
+├── layanan/index.html            7 layanan, alur kerja, CTA
+├── tentang/index.html            cara pandang, prinsip, peran tim, batasan
+├── kontak/index.html             formulir (belum tersambung server) + kanal resmi
+├── kebijakan-privasi/index.html  data apa yang benar-benar dikumpulkan
+├── dokumen-internal.html         dokumen internal v3.0 (mantan index.html)
+├── robots.txt
+├── assets/
+│   ├── brand.css                 token dokumen internal
+│   ├── dskr-logo.png             logo navy transparan
+│   ├── dskr-logo-on-dark.png     logo putih untuk latar navy
+│   ├── og-image.png              1200x630 kartu pratinjau tautan
+│   ├── favicon.png / apple-touch-icon.png
+│   ├── fonts/                    Plus Jakarta Sans 300–800 (woff, lokal)
+│   ├── img/                      hero-dskr.svg, segmen-*.svg, wave.svg
+│   ├── site/
+│   │   ├── andromeda.css         CSS kit terkompilasi, disalin apa adanya
+│   │   ├── dskr-decor.css        dekorasi SVG (data-URI) versi DSKR
+│   │   ├── dskr.css              token + komponen + override DSKR
+│   │   └── dskr.js               header, menu, GSAP, Swiper
+│   └── vendor/                   gsap, ScrollTrigger, swiper (lokal, tanpa CDN)
+├── tools/
+│   ├── check-site.py             audit kelas CSS, tautan, aset
+│   ├── og-card.html              sumber kartu OG (render 1200x630)
+│   ├── pdf.py                    ekspor dokumen internal ke PDF
+│   └── shots/                    tangkapan layar QA
+├── source/                       masukan mentah, jangan diedit
+├── archive/                      dokumen lama, hanya referensi
+└── referensi/andromeda/          kit acuan tata letak (tidak dipakai runtime)
 ```
 
-## Struktur halaman
+## Menjalankan
 
-| Rentang | Bagian | Audiens |
-|---|---|---|
-| — | Hero + Status/Blocker + Peta 27 bagian | internal |
-| 01–09 | Brand Book: fondasi, logo, warna, tipografi, grafis, voice, aksesibilitas, kolateral, tata kelola | desainer, vendor, tim |
-| 10–18 | Business Playbook: prinsip, layanan, skema bayar, provider, tim, risiko, legal, KPI, roadmap | internal |
-| 19–27 | Sales Kit: data resmi, persona, paket, skema, objection, template, one-pager, cadence, bahasa | sales (+ sebagian ke klien) |
+```
+python -m http.server 8099        # lalu buka http://127.0.0.1:8099/index.html
+python tools/check-site.py        # audit kelas CSS, tautan lokal, aset
+```
 
-Nomor bagian berurutan 01–27. Setiap bagian punya `id` yang bisa ditautkan langsung (`index.html#layanan`, `#provider`, `#paket`, dst.).
+Semua berkas lokal: font, GSAP, ScrollTrigger, Swiper tidak diambil dari jaringan.
 
 ## Aturan
 
-1. Token warna dan ukuran hanya diubah di `assets/brand.css` — bukan di `index.html`.
-2. Satu berkas: konten baru masuk sebagai `<section>` baru di `index.html` dengan nomor lanjut, bukan berkas baru. Konten yang dihapus pindah ke `archive/`.
-3. Teks minimum 12px. Merah `#CC1927` dilarang sebagai teks di atas navy — pakai `#FF5A65`.
-4. `.tbd` / `[isi ...]` wajib dipakai untuk data yang belum ada. Angka fiktif dilarang.
-5. Nomor versi dan tanggal di footer diperbarui setiap rilis.
-6. Halaman ini `noindex` dan berlabel internal. Jangan di-deploy publik apa adanya — bagian 10–18 memuat margin, formula harga, dan risk register.
+1. Token warna dan tipografi hanya di `assets/site/dskr.css` (situs publik) dan `assets/brand.css` (dokumen internal). Jangan tulis hex atau `style=` di HTML.
+2. `assets/site/andromeda.css` disalin apa adanya dari kit. Perubahan DSKR masuk ke `dskr.css`, bukan ke berkas kit.
+3. Data yang belum ada ditandai `<span class="pending">menunggu data final</span>`. Kontak, harga, dan klaim kemitraan tidak boleh dikarang.
+4. Formulir kontak sengaja `disabled` sampai ada backend — jangan pasang sukses palsu.
+5. Urutan muat CSS: `swiper-bundle.min.css` → `andromeda.css` → `dskr-decor.css` → `dskr.css`.
 
-## Responsif
+## Responsif & aksesibilitas
 
-Enam titik henti di `assets/brand.css`, semuanya di bawah satu set token.
+Diuji lewat browser pada 320/360/390/414/768/1024/1440: tanpa geser horizontal (`overflow-x: clip` pada `html, body` menahan elemen animasi yang mulai di luar layar), tanpa error konsol, satu `h1` per halaman, `<main id="main">` + `.skip-link`, sasaran sentuh ≥44px, kontras teks minimal AA.
 
-| Lebar | Ubah |
-|---|---|
-| ≤1024 | `--pad-x: 1.25rem` |
-| ≤900 | hero & `.split` satu kolom, `g3/g4` dua kolom, footer dua kolom, `--section-y: 3rem` |
-| ≤760 | `g2`, `.dodont` satu kolom |
-| ≤640 | `--topbar-h: 56px`, `--section-y: 2.75rem`, `--table-min: 520px`, semua grid satu kolom, tabel geser horizontal dengan kolom pertama menempel |
-| ≤480 | `--section-y: 2.25rem`, `--pad-x: 1rem`, hero h1 1.55rem |
-| ≤380 | hero h1 1.45rem, jarak nav dirapatkan |
+`prefers-reduced-motion` mematikan seluruh animasi dan langsung menampilkan konten — tanpa GSAP pun konten tetap terbaca.
 
-Token di `:root`: `--pad-x`, `--section-y`, `--topbar-h`, `--table-min`. `scroll-padding-top` dan `scroll-margin-top` dihitung dari `--topbar-h`, jadi jangkar tidak pernah tertutup topbar saat tingginya berubah.
+## Kredit tata letak
 
-`@media (pointer: coarse)` menaikkan semua sasaran sentuh ke ≥44px di tablet maupun ponsel. `@media (hover: none)` mematikan keadaan hover.
-
-Diverifikasi otomatis (Chrome headless, 320/360/480/640/768/900/1024/1440): tidak ada overflow halaman, tidak ada kotak yang melampaui viewport, tidak ada elemen bertumpuk, tidak ada teks <12px. Tabel lebar hanya menggeser di dalam `.table-wrap`, bukan halaman.
+Struktur tata letak mengikuti kit **Andromeda** (Themefisher), lisensi belum diverifikasi. Bila kit tersebut berbayar, lisensi harus dibeli atau struktur diganti sebelum rilis komersial.
 
 ## Blocker belum selesai
 
 - [ ] Kontak resmi: telepon, WhatsApp, email, alamat, handle sosial
 - [ ] Harga paket dan tenor cicilan
 - [ ] NIB / NPWP / rekening bisnis
-- [ ] Master logo SVG/AI (sekarang hanya PNG raster)
+- [ ] Backend formulir kontak
 - [ ] Verifikasi kemitraan: Tokease, RNA.id, Perwira Cloud AS211407, PT Ref Group Indonesia
-- [ ] Template SPK, invoice, SLA, berita acara serah terima (berkas terpisah)
-- [ ] Portofolio project pertama
+- [ ] Lisensi kit Andromeda
+- [ ] Domain final untuk `robots.txt` dan sitemap
+- [ ] Master logo SVG/AI (sekarang hanya PNG raster)

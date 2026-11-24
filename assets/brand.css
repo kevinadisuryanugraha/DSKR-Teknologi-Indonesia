@@ -591,3 +591,5 @@ footer li { margin-bottom: .35rem; color: var(--gray-200); }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+/* Kelas dokumen internal: cegah tabel terpotong saat cetak */
+.keep { break-inside: avoid; }

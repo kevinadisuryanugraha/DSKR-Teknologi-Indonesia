@@ -1,0 +1,388 @@
+/* DSKR Teknologi Indonesia — situs publik
+   Lapisan token + override di atas andromeda.css (kit tata letak).
+   Urutan muat: swiper-bundle.min.css → andromeda.css → dskr-decor.css → dskr.css
+   Warna diambil dari logo DSKR: navy #002047, merah #B90007. */
+
+/* ---------- Font mandiri (tanpa jaringan) ---------- */
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/plus-jakarta-sans-300.woff") format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/plus-jakarta-sans-400.woff") format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/plus-jakarta-sans-500.woff") format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/plus-jakarta-sans-600.woff") format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/plus-jakarta-sans-700.woff") format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/plus-jakarta-sans-800.woff") format('woff'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/plus-jakarta-sans-400-italic.woff") format('woff'); }
+
+/* ---------- Token DSKR ---------- */
+:root {
+  --navy: #002047;
+  --navy-700: #0A2A55;
+  --navy-900: #00152E;
+  --red: #B90007;
+  --red-dark: #96000A;
+  --red-soft: #F3D7D4;
+  --peach: #FDECEA;
+  --cream: #FFF8F7;
+  --ink: #1B2430;
+  --muted: #586474;
+  --line: #E4E8EE;
+  --surface: #F6F8FB;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------- Tipografi ---------- */
+body,
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 { font-family: var(--font); }
+
+body { color: var(--muted); }
+body p { color: var(--muted); }
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+h1, .h1, .banner-title { font-weight: 800; letter-spacing: -.025em; }
+h2, .h2 { line-height: 1.2; }
+h3, .h3, .h4, .h5 { line-height: 1.35; }
+
+/* paragraf pembuka tiap section sedikit lebih besar */
+.section .text-center > p,
+.hero-lead { font-size: 1.0625rem; }
+
+/* Eyebrow / label kecil di atas judul */
+.eyebrow-label {
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* ---------- Warna komponen kit → palet DSKR ---------- */
+.bg-primary { background-color: var(--red); }
+.text-primary { color: var(--red); }
+.border-border { border-color: var(--line); }
+.border-border-secondary { border-color: var(--red-soft); }
+
+.btn-primary { background-color: var(--red); }
+.btn-primary:hover:before { background-color: rgba(0, 0, 0, .14); }
+.btn-outline-primary { border-color: var(--red); color: var(--red); }
+.btn-outline-primary:hover { background-color: var(--red); color: #fff; }
+
+.section-title:after { background-color: var(--red); }
+
+/* ---------- Header ---------- */
+.header { border-bottom: 1px solid transparent; }
+.header.is-stuck {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 28px rgba(0, 32, 71, .07);
+}
+.header-height-fix { height: 116px; }
+@media (max-width: 991px) {
+  .header-height-fix { height: 84px; }
+  .header { padding-top: 16px; padding-bottom: 16px; }
+}
+
+.navbar-brand img { height: 34px; width: auto; }
+@media (max-width: 575px) { .navbar-brand img { height: 28px; } }
+
+.navbar-nav .nav-link { color: var(--ink); font-weight: 500; }
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active { color: var(--red); }
+.nav-dropdown-list {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 12px 30px rgba(0, 32, 71, .08);
+}
+.nav-dropdown-link { color: var(--ink); }
+.nav-dropdown-link:hover { color: var(--red); }
+
+/* ---------- Dekorasi lingkaran ---------- */
+.deco {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.deco-soft { background-color: var(--peach); }
+.deco-red { background-color: var(--red); }
+.bg-theme:after,
+.banner .bg-theme:before { opacity: .9; }
+
+/* ---------- Baris teknologi ---------- */
+.tech-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  padding: 0 1rem;
+}
+.tech-chip {
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #8B94A3;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+.tech-slide:hover .tech-chip { color: var(--navy); }
+
+.slider-bar {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+.slider-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border-radius: 9999px;
+  background-color: var(--red-soft);
+  cursor: pointer;
+  transition: width .25s ease, background-color .25s ease;
+}
+.slider-dot.slider-dot-active { width: 22px; background-color: var(--red); }
+
+/* ---------- Kartu fitur / layanan ---------- */
+.feature-card {
+  height: 100%;
+  background-color: #fff;
+}
+.feature-card-icon {
+  margin-inline: auto;
+  color: var(--red);
+  border-color: var(--peach);
+  background-color: var(--cream);
+}
+.feature-card h3 { color: var(--navy); }
+.feature-card .feature-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--red);
+}
+.feature-link:hover { text-decoration: underline; }
+
+.feature-card,
+.step-card,
+.info-card { border-radius: 8px; }
+
+/* ---------- Langkah kerja ---------- */
+.step-card {
+  position: relative;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  background-color: #fff;
+  border: 1px solid var(--line);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.25rem;
+  border-radius: 9999px;
+  background-color: var(--peach);
+  color: var(--red);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.step-card h3 { margin-bottom: .75rem; font-size: 1.0625rem; }
+.step-card p { font-size: .9375rem; }
+
+/* ---------- Kartu info (segitmen / FAQ) ---------- */
+.info-card {
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  background-color: #fff;
+  border: 1px solid var(--line);
+}
+.info-card h3 { font-size: 1.0625rem; margin-bottom: .5rem; }
+.info-card p { font-size: .9375rem; }
+.info-card ul { margin: .75rem 0 0; padding-left: 1.1rem; font-size: .9375rem; }
+.info-card li { margin-bottom: .35rem; }
+
+/* ---------- Slider FAQ ---------- */
+.faq-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.faq-card h3 {
+  font-size: 1.125rem;
+  margin-bottom: .75rem;
+}
+.faq-card p { font-size: 1rem; }
+.faq-card .faq-tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: .25rem .75rem;
+  border-radius: 9999px;
+  background-color: var(--peach);
+  color: var(--red);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ---------- CTA & footer ---------- */
+.cta-panel { border-radius: 16px; }
+
+.footer { background-color: #fff; }
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--red); }
+.footer h3 { font-size: 1.0625rem; color: var(--navy); }
+.footer-copy { font-size: .875rem; color: #8B94A3; }
+.footer-copy a { color: var(--navy); font-weight: 600; }
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: .5rem;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  color: var(--navy);
+}
+.footer-social:hover { border-color: var(--red); color: var(--red); }
+
+/* ---------- Pemberitahuan data belum final ---------- */
+.pending {
+  display: inline-block;
+  padding: .1rem .45rem;
+  border-radius: 4px;
+  background-color: #FFF4E5;
+  color: #8A5A00;
+  font-size: .875em;
+  font-weight: 600;
+}
+
+/* ---------- Halaman dalam (about/kontak/legal) ---------- */
+.page-head {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.page-head .breadcrumb {
+  font-size: .875rem;
+  color: #8B94A3;
+}
+.page-head .breadcrumb a { color: var(--navy); font-weight: 600; }
+.prose h2 { margin-top: 2.5rem; }
+.prose h3 { margin-top: 1.75rem; }
+.prose p, .prose li { color: var(--muted); }
+.prose ul, .prose ol { padding-left: 1.25rem; }
+.prose li { margin-bottom: .5rem; }
+.prose a { color: var(--red); text-decoration: underline; }
+
+.contact-form .form-input,
+.contact-form .form-textarea {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--ink);
+}
+.contact-form .form-input:focus,
+.contact-form .form-textarea:focus {
+  border-color: var(--red);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(185, 0, 7, .12);
+}
+.contact-form label { color: var(--navy); }
+.form-note { font-size: .875rem; color: #8B94A3; }
+
+/* ---------- Aksesibilitas ---------- */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: .75rem 1.25rem;
+  border-radius: 0 0 8px 8px;
+  background-color: var(--navy);
+  color: #fff;
+  font-weight: 600;
+}
+.skip-link:focus { top: 0; color: #fff; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tanpa animasi: semua elemen langsung tampil */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+  .opacity-0 { opacity: 1 !important; }
+}
+/* ---------- Daftar centang (halaman segmen) ---------- */
+.check-list { margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.check-list li {
+  position: relative;
+  margin-bottom: .6rem;
+  padding-left: 1.9rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+.check-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .45rem;
+  width: 14px;
+  height: 8px;
+  border-left: 2px solid var(--red);
+  border-bottom: 2px solid var(--red);
+  transform: rotate(-45deg);
+}
+
+/* ---------- Baris tombol ---------- */
+.btn-row { display: flex; flex-direction: column; align-items: center; }
+.btn-row .btn + .btn { margin-top: .75rem; }
+@media (min-width: 540px) {
+  .btn-row { flex-direction: row; }
+  .btn-row .btn + .btn { margin-top: 0; margin-left: .75rem; }
+}
+
+/* ---------- Cegah geser horizontal saat elemen animasi mulai di luar layar ---------- */
+html, body { overflow-x: clip; }
+
+/* ---------- Target sentuh minimal 44px (WCAG 2.5.5) ---------- */
+.header [data-nav-toggle] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -.375rem;
+  border-radius: 6px;
+  color: var(--navy);
+}
+.header [data-nav-toggle]:hover { background-color: var(--peach); }
