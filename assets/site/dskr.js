@@ -42,10 +42,32 @@
   var navToggle = document.querySelector('[data-nav-toggle]');
   var navMenu = document.getElementById('nav-menu');
   if (navToggle && navMenu) {
+    var setMenu = function (terbuka) {
+      navMenu.classList.toggle('hidden', !terbuka);
+      navToggle.setAttribute('aria-expanded', String(terbuka));
+    };
+
     navToggle.addEventListener('click', function () {
-      var terbuka = !navMenu.classList.contains('hidden');
-      navMenu.classList.toggle('hidden', terbuka);
-      navToggle.setAttribute('aria-expanded', String(!terbuka));
+      setMenu(navMenu.classList.contains('hidden'));
+    });
+
+    /* Esc menutup menu dan mengembalikan fokus ke tombolnya. */
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || navMenu.classList.contains('hidden')) return;
+      setMenu(false);
+      navToggle.focus();
+    });
+
+    /* Klik di luar menu menutup menu, tanpa merebut fokus keyboard. */
+    document.addEventListener('click', function (event) {
+      if (navMenu.classList.contains('hidden')) return;
+      if (navMenu.contains(event.target) || navToggle.contains(event.target)) return;
+      setMenu(false);
+    });
+
+    /* Menu tidak boleh tertinggal terbuka saat layar dilebarkan. */
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 992) setMenu(false);
     });
   }
 

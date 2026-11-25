@@ -110,6 +110,10 @@ Header memakai quirk kit: `unpinned` + `translateY(-100%)` saat menggulir ke baw
 
 `prefers-reduced-motion` mematikan seluruh animasi dan langsung menampilkan konten — tanpa GSAP pun konten tetap terbaca.
 
+## Cache aset
+
+Setiap build menempelkan `?v=<sha1>` pada `andromeda.css`, `dskr-decor.css`, `dskr.css`, dan `dskr.js`. Jangan menghapusnya: tanpa itu peramban akan menyajikan CSS/JS lama setelah situs diperbarui, dan hasil pengukuran QA jadi menyesatkan. Berkas vendor tidak diberi versi.
+
 ## Gerbang otomatis
 
 `.github/workflows/cek-situs.yml` menjalankan `python tools/build.py --check` lalu

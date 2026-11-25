@@ -67,6 +67,25 @@ menebak. Diukur manual terhadap dua warna latar peach yang dipakai
 
 Semua di atas 4.5:1.
 
+## Menu mobile (390px)
+
+| Aksi | Hasil |
+| --- | --- |
+| Awal | `aria-expanded="false"`, menu `.hidden` |
+| Klik tombol | `aria-expanded="true"`, menu tampil; target tombol 44×44 |
+| `Escape` | menu tertutup, fokus kembali ke tombol (`document.activeElement` = toggle) |
+| Klik di luar menu | menu tertutup |
+| Lebar ≥992px | menu tertutup otomatis |
+
+## Cache aset
+
+`tools/build.py` menempelkan `?v=<sha1 8 karakter>` pada `andromeda.css`,
+`dskr-decor.css`, `dskr.css`, dan `dskr.js` di setiap HTML terbit, dihitung dari
+isi berkasnya. Tanpa itu, peramban menyajikan CSS/JS lama setelah pembaruan —
+persis yang terjadi saat audit ini dan sempat membuat tiga putaran pengukuran
+salah. Vendor (`gsap`, `ScrollTrigger`, `swiper`) tidak diberi versi karena
+isinya tidak pernah berubah.
+
 ## Target sentuh (WCAG 2.5.8)
 
 Diukur pada 390×844 di tujuh halaman. Awalnya tautan daftar (footer, breadcrumb,

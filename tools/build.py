@@ -23,6 +23,7 @@ Pemakaian:
 sitemap.xml sengaja tidak diterbitkan. Isi satu nilai, jalankan ulang, semuanya
 menjadi absolut sekaligus.
 """
+import hashlib
 import json
 import re
 import sys
@@ -425,6 +426,26 @@ NOT_FOUND_PAGE = {
     "schema": [],
 }
 
+# Berkas milik DSKR sendiri yang boleh berubah: HTML terbit menempelkan ?v=<hash>
+# supaya peramban tidak menyajikan CSS/JS lama setelah situs diperbarui.
+VERSIONED_ASSETS = ("andromeda.css", "dskr-decor.css", "dskr.css", "dskr.js")
+_asset_hash = {}
+
+
+def asset_version(name):
+    if name not in _asset_hash:
+        data = (ROOT / "assets" / "site" / name).read_bytes()
+        _asset_hash[name] = hashlib.sha1(data).hexdigest()[:8]
+    return _asset_hash[name]
+
+
+def version_assets(html):
+    for name in VERSIONED_ASSETS:
+        html = html.replace("assets/site/%s" % name,
+                            "assets/site/%s?v=%s" % (name, asset_version(name)))
+    return html
+
+
 def build(site_url_override=None):
     cfg = json.loads(load("site.json"))
     if site_url_override is not None:
@@ -435,12 +456,12 @@ def build(site_url_override=None):
 
     for page in cfg["pages"]:
         body = load("pages/%s.html" % page["id"])
-        files[page["path"]] = render_page(cfg, page, body, partials)
+        files[page["path"]] = version_assets(render_page(cfg, page, body, partials))
     for svc in cfg["services"]:
         path = "layanan/%s/index.html" % svc["slug"]
-        files[path] = render_service(cfg, svc, partials, template)
-    files[NOT_FOUND_PAGE["path"]] = render_page(
-        cfg, NOT_FOUND_PAGE, load("pages/%s.html" % NOT_FOUND_PAGE["id"]), partials)
+        files[path] = version_assets(render_service(cfg, svc, partials, template))
+    files[NOT_FOUND_PAGE["path"]] = version_assets(render_page(
+        cfg, NOT_FOUND_PAGE, load("pages/%s.html" % NOT_FOUND_PAGE["id"]), partials))
 
     site_url = cfg["site_url"].rstrip("/")
     all_paths = [p for p in files if p not in NOT_INDEXED]
