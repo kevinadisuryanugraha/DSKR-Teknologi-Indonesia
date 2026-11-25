@@ -94,7 +94,7 @@ Isi satu nilai (misal `"https://dskr.id"`), jalankan build, dan semua URL absolu
 2. `assets/site/andromeda.css` disalin apa adanya dari kit. Perubahan DSKR masuk ke `dskr.css`, bukan ke berkas kit.
 3. Data yang belum ada ditandai `<span class="pending">menunggu data final</span>`. Kontak, harga, dan klaim kemitraan tidak boleh dikarang.
 4. Formulir kontak sengaja `disabled` sampai ada backend — jangan pasang sukses palsu.
-5. Urutan muat CSS: `swiper-bundle.min.css` → `andromeda.css` → `dskr-decor.css` → `dskr.css`.
+5. Urutan muat CSS: `swiper-bundle.min.css` → `andromeda.css` → `dskr-decor.css` → `dskr.css`. Swiper hanya dimuat halaman bertanda `"sliders": true` di `site.json` (sekarang hanya beranda) — jangan kembalikan ke footer/head bersama.
 
 ## Responsif & aksesibilitas
 

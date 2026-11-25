@@ -129,6 +129,12 @@ def render_page(cfg, page, body, partials):
     site_url = cfg["site_url"].rstrip("/")
     absolute = site_url + "/" + page["path"] if site_url else ""
 
+    # Swiper hanya dimuat halaman yang benar-benar punya slider (beranda):
+    # 170 KB CSS+JS tidak perlu ikut ke 12 halaman lain.
+    swiper_css = swiper_js = ""
+    if page.get("sliders"):
+        swiper_css = '<link rel="stylesheet" href="%sassets/vendor/swiper-bundle.min.css">' % root
+        swiper_js = '<script src="%sassets/vendor/swiper-bundle.min.js"></script>' % root
     base_href = '<base href="%s">' % page["base"] if page.get("base") else ""
     canonical = '<link rel="canonical" href="%s">' % absolute if absolute else ""
     og_url = '<meta property="og:url" content="%s">' % absolute if absolute else ""
@@ -160,6 +166,8 @@ def render_page(cfg, page, body, partials):
         "og_description": esc(page["og_description"]),
         "og_image": og_image,
         "base_href": base_href,
+        "swiper_css": swiper_css,
+        "swiper_js": swiper_js,
         "canonical": canonical,
         "og_url": og_url,
         "nav_items": "\n".join(nav_items),

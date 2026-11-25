@@ -240,6 +240,16 @@ def check_a11y(page: Path, text: str) -> None:
         fail(rel, "tombol menu tanpa aria-controls")
 
 
+def check_asset_gating(page: Path, text: str) -> None:
+    """Swiper 170 KB hanya untuk halaman yang benar-benar punya slider."""
+    rel = str(page.relative_to(ROOT))
+    has_slider = 'class="swiper ' in text
+    loads_swiper = "swiper-bundle" in text
+    if loads_swiper and not has_slider:
+        fail(rel, "memuat Swiper padahal tidak punya slider")
+    if has_slider and not loads_swiper:
+        fail(rel, "punya slider tetapi Swiper tidak dimuat")
+
 def check_schema(page: Path, text: str) -> None:
     rel = str(page.relative_to(ROOT))
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
@@ -378,6 +388,7 @@ def main() -> int:
         check_pages_meta(page, text)
         check_img_dims(page, text)
         check_form_labels(page, text)
+        check_asset_gating(page, text)
 
     check_services()
     check_contact_render()

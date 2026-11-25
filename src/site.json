@@ -59,7 +59,8 @@
         "website",
         "faq",
         "services"
-      ]
+      ],
+      "sliders": true
     },
     {
       "id": "layanan",

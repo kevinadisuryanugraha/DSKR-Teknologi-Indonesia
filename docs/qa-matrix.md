@@ -76,6 +76,27 @@ Diukur pada 390×844 di tujuh halaman. Awalnya tautan daftar (footer, breadcrumb
 24×24**. Tautan yang berada di dalam kalimat tidak dihitung, sesuai pengecualian
 WCAG.
 
+## Bobot aset
+
+| Berkas | Mentah | gzip |
+| --- | --- | --- |
+| `andromeda.css` (kit, apa adanya) | 75.529 B | 18.202 B |
+| `dskr.css` | 13.381 B | 3.717 B |
+| `dskr-decor.css` | 10.349 B | 5.232 B |
+| `swiper-bundle.min.css` | 18.459 B | 4.849 B |
+| `gsap.min.js` | 72.214 B | 28.012 B |
+| `ScrollTrigger.min.js` | 43.380 B | 17.663 B |
+| `swiper-bundle.min.js` | 151.701 B | 41.915 B |
+| `dskr.js` | 7.420 B | 2.294 B |
+| `index.html` | 34.855 B | 6.885 B |
+
+Swiper (170.160 B mentah, 46.764 B gzip) hanya dimuat beranda — satu-satunya
+halaman dengan `.swiper`. Dua belas halaman lain tidak lagi mengunduhnya;
+diverifikasi di browser: `link[href*=swiper]` dan `script[src*=swiper]` = 0 di
+`/layanan/`, `/tentang/`, `/kontak/`, `/kebijakan-privasi/`, semua detail
+layanan, dan `/404.html`. `tools/check-site.py` menolak halaman yang memuat
+Swiper tanpa slider, atau sebaliknya.
+
 ## Vitals beranda (lokal, Chrome)
 
 | Metrik | Nilai |
