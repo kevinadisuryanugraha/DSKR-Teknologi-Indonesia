@@ -117,12 +117,20 @@
           .fromTo('.banner-bg .circle', { y: 0 }, { y: position }, '<');
       }
 
-      /* Banner halaman dalam */
+      /* Banner halaman dalam. Halaman 404 punya banner tanpa breadcrumb, jadi
+         setiap target diperiksa dulu supaya GSAP tidak mencari yang tidak ada. */
       var bannerSingle = document.querySelector('.banner-single');
       if (bannerSingle) {
-        gsap.timeline()
-          .fromTo('.banner-regular-title', { y: 20 }, { y: 0, opacity: 1, duration: .5 })
-          .fromTo('.breadcrumb', { y: 20 }, { y: 0, opacity: 1, duration: .5 }, '>-.3');
+        var singleIntro = gsap.timeline();
+        var singleTitle = bannerSingle.querySelector('.banner-regular-title');
+        if (singleTitle) {
+          singleIntro.fromTo(singleTitle, { y: 20 }, { y: 0, opacity: 1, duration: .5 });
+        }
+        var crumbs = bannerSingle.querySelector('.breadcrumb');
+        if (crumbs) {
+          singleIntro.fromTo(crumbs, { y: 20 }, { y: 0, opacity: 1, duration: .5 },
+            singleTitle ? '>-.3' : '<');
+        }
 
         var singleTl = gsap.timeline({
           ease: 'none',

@@ -4,11 +4,13 @@
         <div class="banner-wrapper relative text-center">
           <p class="eyebrow-label">Kontak</p>
           <h1 class="mb-8 mt-4 banner-regular-title opacity-0">Ceritakan Kondisi Anda</h1>
-          <ul class="breadcrumb mt-6 flex items-center justify-center opacity-0">
-            <li><a href="{{root}}index.html">Beranda</a></li>
-            <li class="mx-2">/</li>
-            <li class="capitalize">Kontak</li>
-          </ul>
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ul class="breadcrumb mt-6 flex items-center justify-center opacity-0">
+              <li><a href="{{root}}index.html">Beranda</a></li>
+              <li class="mx-2">/</li>
+              <li class="capitalize">Kontak</li>
+            </ul>
+          </nav>
           <p class="banner-lead">Sebutkan jenis institusi, jumlah pengguna, dan masalah yang paling mengganggu. Dari situ kami bisa menyebutkan layanan mana yang relevan — tanpa biaya konsultasi.</p>
           <div class="bg-theme banner-bg col-12 absolute left-0 top-0">
             <img class="banner-wave" src="{{root}}assets/img/wave.svg" alt="" aria-hidden="true" width="1440" height="420" loading="eager">
@@ -71,13 +73,15 @@
             <h2 class="h4">Kanal Resmi</h2>
             <p class="mt-3">Detail berikut belum final dan sengaja tidak dikarang. Halaman ini akan diperbarui begitu datanya ditetapkan.</p>
             <ul class="check-list">
-              <li>Email: <span class="pending">menunggu data final</span></li>
-              <li>WhatsApp: <span class="pending">menunggu data final</span></li>
-              <li>Telepon: <span class="pending">menunggu data final</span></li>
-              <li>Alamat kantor: <span class="pending">menunggu data final</span></li>
+{{contact_items}}
             </ul>
             <h3 class="h5 mt-8">Waktu tanggapan</h3>
-            <p>Senin sampai Jumat, jam kerja. Pesan di luar jam kerja dibalas pada hari kerja berikutnya.</p>
+            <p>{{contact_hours}}</p>
+            <h3 class="h5 mt-8">Registrasi badan hukum</h3>
+            <p>Nomor registrasi dipakai untuk keperluan administrasi dan pengadaan. Bila belum tercantum, berarti belum ditetapkan — bukan sedang disembunyikan.</p>
+            <ul class="check-list">
+{{legal_items}}
+            </ul>
             <h3 class="h5 mt-8">Sebelum menghubungi</h3>
             <p>Bila menyangkut gangguan jaringan atau server, siapkan informasi ini agar penanganan lebih cepat:</p>
             <ul class="check-list">
@@ -103,7 +107,7 @@
           </div>
         </div>
         <div class="bg-theme animated-bg absolute top-0 left-0 w-full after:hidden">
-          <img alt="" loading="lazy" class="w-full h-full" src="{{root}}assets/img/wave.svg" aria-hidden="true">
+          <img alt="" loading="lazy" class="w-full h-full" src="{{root}}assets/img/wave.svg" aria-hidden="true" width="1440" height="420" loading="lazy">
         </div>
       </div>
     </div>

@@ -284,6 +284,8 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
   object-fit: cover;
 }
 .banner-single .banner-regular-title { max-width: 900px; margin-inline: auto; }
+.breadcrumb-nav { display: block; margin: 0; padding: 0; }
+
 .banner-single .breadcrumb { font-size: .9375rem; color: var(--muted); }
 .banner-single .breadcrumb a { color: var(--red); font-weight: 600; }
 .banner-single .banner-lead {

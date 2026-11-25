@@ -31,8 +31,11 @@ HTML_FILES = sorted(
     if not any(part in {"referensi", "archive", "node_modules", "tools", "src"} for part in p.relative_to(ROOT).parts)
 )
 # Halaman dengan kontrak publik penuh. Dokumen internal berdiri sendiri
-# (brand.css, noindex): hanya aset dan kelasnya yang diperiksa.
+# (brand.css, noindex): hanya aset dan kelasnya yang diperiksa. 404 memang
+# noindex — bukan URL yang layak diindeks, tetapi tetap harus terbaca.
+NOINDEX_PAGES = {"dokumen-internal.html", "404.html"}
 PUBLIC_PAGES = [p for p in HTML_FILES if p.name != "dokumen-internal.html"]
+INDEXED_PAGES = [p for p in PUBLIC_PAGES if p.name not in NOINDEX_PAGES]
 
 CSS_FILES = [
     ROOT / "assets" / "brand.css",
@@ -127,8 +130,8 @@ def refs(text: str) -> list[tuple[str, str]]:
     return re.findall(r'\b(src|href)="([^"]*)"', text)
 
 
-def check_build_sync() -> None:
-    files = site_build.build()
+def check_build_sync(site_url=None) -> None:
+    files = site_build.build(site_url)
     for path, content in files.items():
         target = ROOT / path
         if not target.exists():
@@ -192,8 +195,14 @@ def check_head(page: Path, text: str) -> None:
         r'name="robots" content="[^"]*noindex', text
     ):
         pass
-    if re.search(r'name="robots" content="[^"]*noindex', text) and page.name != "dokumen-internal.html":
+    if re.search(r'name="robots" content="[^"]*noindex', text) and page.name not in NOINDEX_PAGES:
         fail(rel, "halaman publik ditandai noindex")
+    if page.name in NOINDEX_PAGES and not re.search(r'name="robots" content="[^"]*noindex', text):
+        fail(rel, "halaman ini seharusnya noindex")
+    if not re.search(r'<html lang="[a-z]{2}"', text):
+        fail(rel, "html tanpa atribut lang")
+    if 'name="viewport"' not in text:
+        fail(rel, "meta viewport hilang")
     if title and len(title.group(1)) > 70:
         warn(rel, f"judul {len(title.group(1))} karakter (>70)")
 
@@ -249,6 +258,45 @@ def check_pages_meta(page: Path, text: str) -> None:
     nav_paths = {item["path"] for item in SITE["nav"]}
     if page.relative_to(ROOT).as_posix() in nav_paths and 'aria-current="page"' not in text:
         fail(rel, "halaman navigasi tanpa penanda aria-current")
+    if 'class="breadcrumb' in text and 'aria-label="Breadcrumb"' not in text:
+        fail(rel, "daftar breadcrumb tanpa nav[aria-label=Breadcrumb]")
+
+def check_img_dims(page: Path, text: str) -> None:
+    """Tanpa width/height, gambar menggeser tata letak saat dimuat (CLS)."""
+    rel = str(page.relative_to(ROOT))
+    for tag in re.findall(r"<img\b[^>]*>", text):
+        if 'width="' not in tag or 'height="' not in tag:
+            fail(rel, f"img tanpa width/height: {tag[:70]}")
+        if "loading=" not in tag:
+            warn(rel, f"img tanpa loading=lazy|eager: {tag[:70]}")
+
+def check_form_labels(page: Path, text: str) -> None:
+    """Setiap kontrol formulir harus punya label yang menunjuk dirinya."""
+    rel = str(page.relative_to(ROOT))
+    ids = re.findall(r'<label[^>]*for="([^"]+)"', text)
+    for tag in re.findall(r"<(?:input|textarea|select)\b[^>]*>", text):
+        control = re.search(r'id="([^"]+)"', tag)
+        if not control:
+            fail(rel, f"kontrol formulir tanpa id: {tag[:60]}")
+        elif control.group(1) not in ids and "aria-label=" not in tag:
+            fail(rel, f"kontrol {control.group(1)} tanpa label")
+    if "<form" in text and 'disabled' in text and "aria-describedby" not in text:
+        fail(rel, "formulir nonaktif tanpa penjelasan aria-describedby")
+
+def check_contact_render() -> None:
+    """Nilai kontak di JSON harus benar-benar sampai ke halaman."""
+    contact = SITE.get("contact", {})
+    pages = {p.relative_to(ROOT).as_posix(): p for p in PUBLIC_PAGES}
+    index = pages.get("kontak/index.html")
+    if index is None:
+        return
+    text = index.read_text(encoding="utf-8")
+    for key in ("email", "whatsapp", "phone"):
+        value = contact.get(key, "")
+        if value and value not in text:
+            fail("kontak/index.html", f"contact.{key} terisi di site.json tetapi tidak muncul di halaman")
+    if not any(contact.get(k) for k in ("email", "whatsapp", "phone")) and 'class="pending"' not in text:
+        fail("kontak/index.html", "kontak belum ada tetapi tidak ada penanda pending")
 
 
 def check_services() -> None:
@@ -292,12 +340,32 @@ def check_sitemap() -> None:
             fail("sitemap.xml", f"{loc} tidak punya berkas")
 
 
+def check_404_page() -> None:
+    path = ROOT / "404.html"
+    if not path.exists():
+        fail("404.html", "halaman 404 belum dibangun; jalankan: python tools/build.py")
+        return
+    text = path.read_text(encoding="utf-8")
+    if "kontak/index.html" not in text:
+        fail("404.html", "halaman 404 tidak menawarkan jalan keluar")
+
 def main() -> int:
+    args = sys.argv[1:]
+    site_url = None
+    for index, arg in enumerate(args):
+        if arg.startswith("--site-url"):
+            if "=" in arg:
+                site_url = arg.split("=", 1)[1]
+            elif index + 1 < len(args):
+                site_url = args[index + 1]
+    if site_url is not None:
+        SITE["site_url"] = site_url.strip().rstrip("/")
+
     known: set[str] = set()
     for css in CSS_FILES:
         known |= css_tokens(css)
 
-    check_build_sync()
+    check_build_sync(SITE["site_url"] or None)
     check_classes(known)
     check_assets()
 
@@ -305,10 +373,15 @@ def main() -> int:
         text = page.read_text(encoding="utf-8")
         check_head(page, text)
         check_a11y(page, text)
-        check_schema(page, text)
+        if page.name not in NOINDEX_PAGES:
+            check_schema(page, text)
         check_pages_meta(page, text)
+        check_img_dims(page, text)
+        check_form_labels(page, text)
 
     check_services()
+    check_contact_render()
+    check_404_page()
     check_sitemap()
 
     print(f"\n{len(HTML_FILES)} halaman diperiksa, {problems} masalah, {warnings} saran.")

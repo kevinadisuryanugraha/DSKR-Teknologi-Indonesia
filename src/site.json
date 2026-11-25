@@ -10,6 +10,18 @@
     "description": "Mitra IT satu pintu untuk sekolah, yayasan, dan perkantoran: sistem custom, infrastruktur, pengadaan hardware, domain dan hosting, API key AI, dan colocation.",
     "area": "Bogor, Jawa Barat"
   },
+  "contact": {
+    "email": "",
+    "whatsapp": "",
+    "phone": "",
+    "address": "",
+    "hours": "Senin sampai Jumat, jam kerja. Pesan di luar jam kerja dibalas pada hari kerja berikutnya."
+  },
+  "legal": {
+    "entity": "",
+    "nib": "",
+    "npwp": ""
+  },
   "nav": [
     {
       "key": "beranda",

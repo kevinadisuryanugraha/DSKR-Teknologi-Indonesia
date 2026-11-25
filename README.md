@@ -15,6 +15,7 @@ dskr/
 ├── tentang/index.html            cara pandang, prinsip, peran tim, batasan
 ├── kontak/index.html             formulir (belum tersambung server) + kanal resmi
 ├── kebijakan-privasi/index.html  data apa yang benar-benar dikumpulkan
+├── 404.html                      halaman tidak ditemukan (noindex)
 ├── dokumen-internal.html         dokumen internal v3.0 (mantan index.html)
 ├── robots.txt
 ├── assets/
@@ -34,14 +35,17 @@ dskr/
 ├── src/                          sumber tunggal halaman (jangan edit HTML terbit)
 │   ├── site.json                 metadata situs, nav, layanan, schema
 │   ├── partials/                 head.html, header.html, footer.html
-│   ├── pages/                    isi <main> per halaman (5 berkas)
+│   ├── pages/                    isi <main> per halaman (6 berkas)
 │   └── templates/service.html    kerangka halaman detail layanan
 ├── tools/
 │   ├── build.py                  generator statis: src/ -> HTML terbit
-│   ├── check-site.py             audit kelas CSS, tautan, aset, schema
+│   ├── check-site.py             audit build, kelas CSS, tautan, aksesibilitas, schema
 │   ├── og-card.html              sumber kartu OG (render 1200x630)
 │   ├── pdf.py                    ekspor dokumen internal ke PDF
 │   └── shots/                    tangkapan layar QA
+├── docs/
+│   ├── isi-data-final.md         isi kontak/hukum/domain di src/site.json
+│   └── qa-matrix.md              hasil ukur overflow 320-1920 + kontrak cek
 ├── source/                       masukan mentah, jangan diedit
 │   └── logo/                     master logo + ekspor 1600px
 ├── archive/                      dokumen lama, hanya referensi
@@ -53,7 +57,8 @@ dskr/
 ```
 python tools/build.py             # hasilkan semua HTML dari src/ + site.json
 python tools/build.py --check     # gagal (exit 1) bila HTML terbit beda dari src/
-python tools/check-site.py        # audit kelas CSS, tautan lokal, aset, schema, meta
+python tools/build.py --site-url https://domain-final   # tanpa menyunting JSON
+python tools/check-site.py        # audit build, kelas CSS, tautan, aset, aksesibilitas, schema
 python -m http.server 8099        # lalu buka http://127.0.0.1:8099/index.html
 ```
 
@@ -63,10 +68,12 @@ Semua berkas lokal: font, GSAP, ScrollTrigger, Swiper tidak diambil dari jaringa
 
 HTML terbit (`index.html`, `layanan/`, `tentang/`, `kontak/`, `kebijakan-privasi/`) adalah **keluaran** `tools/build.py`. Sumbernya:
 
-- `src/site.json` — `brand`, `tagline`, `nav`, `pages` (title/description/OG/breadcrumb), `services` (7 layanan: `num`, `title`, `card`, `lead`, `includes`, `fits`, `boundary`), dan `org`.
-- `src/partials/*.html` — potongan bersama dengan token `{{root}}`, `{{nav_items}}`, `{{footer_services}}`, dsb.
+- `src/site.json` — `brand`, `tagline`, `nav`, `pages` (title/description/OG/breadcrumb), `services` (7 layanan: `num`, `title`, `card`, `lead`, `includes`, `fits`, `boundary`), `contact`, `legal`, dan `org`.
+- `src/partials/*.html` — potongan bersama dengan token `{{root}}`, `{{nav_items}}`, `{{footer_contact}}`, `{{footer_services}}`, dsb.
 - `src/pages/*.html` — isi `<main>` saja, tanpa head/header/footer.
 - `src/templates/service.html` — kerangka halaman detail; kartu layanan dan daftar "layanan lain" ikut digenerate dari JSON, jadi tidak bisa melenceng dari `site.json`.
+
+Kontak dan nomor badan hukum hanya ditulis sekali di `src/site.json` (`contact`, `legal`). Halaman kontak menampilkan setiap kanal (kosong → `pending`), sedangkan footer hanya menampilkan kanal yang sudah terisi: bila semuanya kosong, yang muncul satu baris jujur plus tautan rincian, bukan tiga baris kosong. Panduan pengisian: `docs/isi-data-final.md`.
 
 JSON-LD (Organization, WebSite, ItemList, Service, FAQPage, BreadcrumbList) juga digenerate. `FAQPage` dibaca dari FAQ yang benar-benar ter-render (`faq_pairs`), bukan data ganda.
 
@@ -79,7 +86,7 @@ JSON-LD (Organization, WebSite, ItemList, Service, FAQPage, BreadcrumbList) juga
 - `canonical`, `og:url`, dan `sitemap.xml` **tidak terbit** (tidak ada URL absolut palsu);
 - baris `Sitemap:` di `robots.txt` juga tidak ditulis.
 
-Isi satu nilai (misal `"https://dskr.id"`), jalankan build, dan semua URL absolut muncul sekaligus. Ini sengaja satu saklar supaya tidak ada halaman yang setengah ter-canonical.
+Isi satu nilai (misal `"https://dskr.id"`), jalankan build, dan semua URL absolut muncul sekaligus. Ini sengaja satu saklar supaya tidak ada halaman yang setengah ter-canonical. Bisa juga lewat CLI: `python tools/build.py --site-url https://dskr.id`.
 
 ## Aturan
 
@@ -91,7 +98,9 @@ Isi satu nilai (misal `"https://dskr.id"`), jalankan build, dan semua URL absolu
 
 ## Responsif & aksesibilitas
 
-Diuji lewat browser pada 320/360/390/414/768/1024/1440: tanpa geser horizontal (`overflow-x: clip` pada `.section` menahan elemen animasi yang mulai di luar layar, tanpa mematikan `position: sticky`), tanpa error konsol, satu `h1` per halaman, `<main id="main">` + `.skip-link`, sasaran sentuh ≥44px, kontras teks minimal AA.
+Diuji lewat browser pada 320/390/768/1024/1440/1920 di semua 13 halaman publik: tanpa geser horizontal (`overflow-x: clip` pada `.section` menahan elemen animasi yang mulai di luar layar, tanpa mematikan `position: sticky`), tanpa error konsol, satu `h1` per halaman, `<main id="main">` + `.skip-link`, sasaran sentuh ≥44px, kontras teks minimal AA. Angka lengkap ada di `docs/qa-matrix.md`.
+
+Breadcrumb setiap halaman dalam (layanan/tentang/kontak/kebijakan) dibungkus `<nav aria-label="Breadcrumb">`. Halaman 404 memakai `noindex, follow` dan menawarkan empat jalan keluar; ia tidak masuk `sitemap.xml`.
 
 Header memakai quirk kit: `unpinned` + `translateY(-100%)` saat menggulir ke bawah. Di bawah 992px itu dinonaktifkan supaya tombol menu tidak hilang dari layar. Slider FAQ memakai `dynamicBullets` + `autoHeight` tanpa `autoplay`.
 

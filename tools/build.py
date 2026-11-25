@@ -38,9 +38,13 @@ OUTPUTS = [
     "tentang/index.html",
     "kontak/index.html",
     "kebijakan-privasi/index.html",
+    "404.html",
     "sitemap.xml",
     "robots.txt",
 ]
+
+# Halaman yang tidak boleh masuk sitemap: bukan URL publik yang layak diindeks.
+NOT_INDEXED = {"404.html", "dokumen-internal.html"}
 
 
 def load(name):
@@ -61,12 +65,71 @@ def esc(text):
         .replace('"', "&quot;")
     )
 
+PENDING = '<span class="pending">menunggu data final</span>'
+
+def contact_value(key, value):
+    """Nilai kontak yang belum ada tetap jujur: satu penanda, bukan teks karangan."""
+    if not value:
+        return PENDING
+    if key == "email":
+        return '<a href="mailto:%s">%s</a>' % (esc(value), esc(value))
+    if key == "whatsapp":
+        digits = re.sub(r"[^0-9]", "", value)
+        if digits.startswith("0"):
+            digits = "62" + digits[1:]
+        return '<a href="https://wa.me/%s" rel="noopener">%s</a>' % (digits, esc(value))
+    if key == "phone":
+        return '<a href="tel:%s">%s</a>' % (re.sub(r"[^0-9+]", "", value), esc(value))
+    return esc(value)
+
+def contact_items(cfg):
+    """Empat baris kanal resmi di halaman kontak."""
+    rows = [
+        ("Email", "email"),
+        ("WhatsApp", "whatsapp"),
+        ("Telepon", "phone"),
+        ("Alamat kantor", "address"),
+    ]
+    return "\n".join(
+        "              <li>%s: %s</li>" % (label, contact_value(key, cfg.get("contact", {}).get(key, "")))
+        for label, key in rows
+    )
+
+def legal_items(cfg):
+    """Baris badan hukum; kosong berarti belum ditetapkan, bukan ditebak."""
+    rows = [("Badan hukum", "entity"), ("NIB", "nib"), ("NPWP", "npwp")]
+    return "\n".join(
+        "              <li>%s: %s</li>" % (label, contact_value(key, cfg.get("legal", {}).get(key, "")))
+        for label, key in rows
+    )
+
+def footer_contact(cfg):
+    """Footer: hanya kanal yang benar-benar sudah ada."""
+    contact = cfg.get("contact", {})
+    rows = [("Email", "email"), ("WhatsApp", "whatsapp"), ("Telepon", "phone")]
+    filled = [
+        '          <li>%s: %s</li>' % (label, contact_value(key, contact.get(key, "")))
+        for label, key in rows
+        if contact.get(key)
+    ]
+    if contact.get("address"):
+        filled.append('          <li>%s</li>' % esc(contact["address"]))
+    if not filled:
+        filled.append(
+            '          <li>Email, WhatsApp, dan telepon: %s</li>' % PENDING
+        )
+        filled.append(
+            '          <li><a href="{{root}}kontak/index.html">Rincian kanal resmi</a></li>'
+        )
+    return "\n".join(filled)
+
 
 def render_page(cfg, page, body, partials):
     root = root_for(page["path"])
     site_url = cfg["site_url"].rstrip("/")
     absolute = site_url + "/" + page["path"] if site_url else ""
 
+    base_href = '<base href="%s">' % page["base"] if page.get("base") else ""
     canonical = '<link rel="canonical" href="%s">' % absolute if absolute else ""
     og_url = '<meta property="og:url" content="%s">' % absolute if absolute else ""
     og_image = site_url + "/" + cfg["og_image"] if site_url else root + cfg["og_image"]
@@ -96,10 +159,15 @@ def render_page(cfg, page, body, partials):
         "og_title": esc(page["og_title"]),
         "og_description": esc(page["og_description"]),
         "og_image": og_image,
+        "base_href": base_href,
         "canonical": canonical,
         "og_url": og_url,
         "nav_items": "\n".join(nav_items),
         "footer_services": footer_services,
+        "footer_contact": footer_contact(cfg),
+        "contact_items": contact_items(cfg),
+        "legal_items": legal_items(cfg),
+        "contact_hours": esc(cfg.get("contact", {}).get("hours", "")),
         "service_cards": service_cards(cfg),
         "service_cards_grid": service_cards_grid(cfg, root),
         "jsonld": "",
@@ -335,8 +403,24 @@ def render_service(cfg, svc, partials, template):
     return render_page(cfg, page, body, partials)
 
 
-def build():
+NOT_FOUND_PAGE = {
+    "id": "not-found",
+    "path": "404.html",
+    "title": "Halaman tidak ditemukan — DSKR Teknologi Indonesia",
+    "description": "Alamat yang dibuka tidak ada atau sudah dipindahkan. Tautan ke beranda, layanan, tentang, dan kontak ada di halaman ini.",
+    "og_title": "Halaman tidak ditemukan — DSKR Teknologi Indonesia",
+    "og_description": "Alamat yang dibuka tidak ada atau sudah dipindahkan.",
+    "robots": "noindex, follow",
+    # 404 bisa disajikan server pada kedalaman URL apa pun; <base> menjaga tautan.
+    "base": "/",
+    "breadcrumb": [],
+    "schema": [],
+}
+
+def build(site_url_override=None):
     cfg = json.loads(load("site.json"))
+    if site_url_override is not None:
+        cfg["site_url"] = site_url_override.strip().rstrip("/")
     partials = {name: load("partials/%s.html" % name) for name in ("head", "header", "footer")}
     template = load("templates/service.html")
     files = {}
@@ -347,9 +431,11 @@ def build():
     for svc in cfg["services"]:
         path = "layanan/%s/index.html" % svc["slug"]
         files[path] = render_service(cfg, svc, partials, template)
+    files[NOT_FOUND_PAGE["path"]] = render_page(
+        cfg, NOT_FOUND_PAGE, load("pages/%s.html" % NOT_FOUND_PAGE["id"]), partials)
 
     site_url = cfg["site_url"].rstrip("/")
-    all_paths = list(files)
+    all_paths = [p for p in files if p not in NOT_INDEXED]
     if site_url:
         urls = "".join(
             "  <url><loc>%s/%s</loc></url>\n" % (site_url, path) for path in all_paths
@@ -365,7 +451,14 @@ def build():
 
 
 def main():
-    files = build()
+    site_url = None
+    for index, arg in enumerate(sys.argv[1:]):
+        if arg.startswith("--site-url"):
+            if "=" in arg:
+                site_url = arg.split("=", 1)[1]
+            elif index + 1 < len(sys.argv[1:]):
+                site_url = sys.argv[1:][index + 1]
+    files = build(site_url)
     check = "--check" in sys.argv
     problems = []
     for path, content in files.items():
@@ -380,9 +473,13 @@ def main():
                 target.write_text(content, encoding="utf-8")
                 print("tulis %s (%d B)" % (path, len(content)))
 
-    stale = [p for p in OUTPUTS if p not in files and (ROOT / p).exists() and p != "sitemap.xml"]
+    stale = [p for p in OUTPUTS if p not in files and (ROOT / p).exists()]
     for path in stale:
-        problems.append("%s (tidak lagi dikelola build)" % path)
+        if check:
+            problems.append("%s (tidak lagi dikelola build)" % path)
+        else:
+            (ROOT / path).unlink()
+            print("hapus %s (situs belum punya site_url)" % path)
 
     if check:
         if problems:
@@ -398,7 +495,8 @@ def main():
         for path in problems:
             print("  - %s" % path)
     print("Selesai: %d halaman + robots.txt%s." % (
-        len(files) - 2, " + sitemap.xml" if "sitemap.xml" in files else " (sitemap menunggu site_url)"))
+        len(files) - 1 - (1 if "sitemap.xml" in files else 0),
+        " + sitemap.xml" if "sitemap.xml" in files else " (sitemap menunggu site_url)"))
     return 0
 
 
