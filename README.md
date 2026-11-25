@@ -114,6 +114,11 @@ Header memakai quirk kit: `unpinned` + `translateY(-100%)` saat menggulir ke baw
 
 Setiap build menempelkan `?v=<sha1>` pada `andromeda.css`, `dskr-decor.css`, `dskr.css`, dan `dskr.js`. Jangan menghapusnya: tanpa itu peramban akan menyajikan CSS/JS lama setelah situs diperbarui, dan hasil pengukuran QA jadi menyesatkan. Berkas vendor tidak diberi versi.
 
+## Terbit
+
+`docs/deploy.md` memuat syarat hosting, contoh nginx dan `.htaccess` (404 fallback,
+`Cache-Control`, gzip), serta urutan pemeriksaan setelah unggah.
+
 ## Gerbang otomatis
 
 `.github/workflows/cek-situs.yml` menjalankan `python tools/build.py --check` lalu
