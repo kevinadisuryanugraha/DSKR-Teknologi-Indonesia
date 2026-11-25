@@ -37,6 +37,62 @@ Beranda punya elemen yang melewati tepi pandang (slide Swiper yang belum aktif, 
 | Konsol `/404.html`, `/layanan/`, `/`, `/kontak/` | 0 error, 0 peringatan (GSAP diberi target yang benar-benar ada) |
 | Tautan di `/404.html` | `<base href="/">` membuat tautan menunjuk akar situs, jadi tetap benar walau server menyajikan 404 dari URL dalam |
 
+## axe-core (WCAG 2.0/2.1 A + AA)
+
+Diukur dengan `a11y --tags wcag2a,wcag2aa,wcag21a,wcag21aa` (axe 4.x) pada
+`/`, `/layanan/`, `/layanan/sistem-custom/`, `/layanan/colocation/`, `/tentang/`,
+`/kontak/`, `/kebijakan-privasi/`, `/404.html`.
+
+| Kondisi | Pelanggaran |
+| --- | --- |
+| Animasi aktif (`no-preference`) | 3 halaman melaporkan `color-contrast` (2–4 node), rasio 3.06–3.49 |
+| Animasi mati (`reduced-motion: reduce`) | **0 pelanggaran** di 8 halaman |
+
+Penyebabnya bukan warna: GSAP memulai elemen dari `opacity: 0`, dan axe membaca
+warna teks yang masih setengah transparan di atas putih. Warna akhirnya
+`rgb(88, 100, 116)` (`#586474`) — rasio 5.9:1 terhadap putih, lolos AA. Jadi
+temuan itu artefak pengukuran saat animasi masuk, bukan cacat kontras.
+
+Satu item `incomplete` tersisa di setiap halaman: `color-contrast` pada teks di
+atas banner, karena latarnya gambar/lingkaran dekorasi sehingga axe menolak
+menebak. Diukur manual terhadap dua warna latar peach yang dipakai
+(`#fff7f3`, `#ffece4`):
+
+| Elemen | vs `#fff7f3` | vs `#ffece4` |
+| --- | --- | --- |
+| `h1` banner | 15.30 | 14.16 |
+| `.banner-lead` / `.banner-note` | 5.69 | 5.26 |
+| `.eyebrow-label` | 6.47 | 5.99 |
+| `.breadcrumb a` | 6.47 | 5.99 |
+
+Semua di atas 4.5:1.
+
+## Target sentuh (WCAG 2.5.8)
+
+Diukur pada 390×844 di tujuh halaman. Awalnya tautan daftar (footer, breadcrumb,
+`check-list`, `leading-10`) hanya 19–23px tinggi. Setelah aturan
+`.footer ul li a`, `.breadcrumb a`, `.section ul li a`, `.leading-10 li a`, dan
+`.feature-link` diberi `min-height` 26–28px, hasilnya **0 tautan/tombol di bawah
+24×24**. Tautan yang berada di dalam kalimat tidak dihitung, sesuai pengecualian
+WCAG.
+
+## Vitals beranda (lokal, Chrome)
+
+| Metrik | Nilai |
+| --- | --- |
+| TTFB | 1.3 ms |
+| FCP | 104 ms |
+| CLS | 0 (tanpa entri pergeseran) |
+| LCP | 104 ms, elemen `div` berlatar dekorasi SVG data-URI |
+
+LCP jatuh pada latar dekorasi banner, bukan `img` hero: latar itu data-URI di CSS
+sehingga tidak menambah permintaan jaringan. Tidak ada CDN, tidak ada font atau
+skrip dari domain luar.
+
+## Tautan internal
+
+14 berkas HTML, 35 tautan/aset unik, diambil lewat HTTP: **0 gagal (semua 200)**.
+
 ## Kontrak statis (`python tools/check-site.py`)
 
 `14 halaman diperiksa, 0 masalah, 1 saran.`

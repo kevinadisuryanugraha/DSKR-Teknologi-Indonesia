@@ -100,11 +100,22 @@ Isi satu nilai (misal `"https://dskr.id"`), jalankan build, dan semua URL absolu
 
 Diuji lewat browser pada 320/390/768/1024/1440/1920 di semua 13 halaman publik: tanpa geser horizontal (`overflow-x: clip` pada `.section` menahan elemen animasi yang mulai di luar layar, tanpa mematikan `position: sticky`), tanpa error konsol, satu `h1` per halaman, `<main id="main">` + `.skip-link`, sasaran sentuh ≥44px, kontras teks minimal AA. Angka lengkap ada di `docs/qa-matrix.md`.
 
-Breadcrumb setiap halaman dalam (layanan/tentang/kontak/kebijakan) dibungkus `<nav aria-label="Breadcrumb">`. Halaman 404 memakai `noindex, follow` dan menawarkan empat jalan keluar; ia tidak masuk `sitemap.xml`.
+Breadcrumb setiap halaman dalam (layanan/tentang/kontak/kebijakan) dibungkus `<nav aria-label="Breadcrumb">`.
+
+Target sentuh: tautan daftar, breadcrumb, dan tautan kartu diberi `min-height` 26–28px, jadi tidak ada sasaran di bawah 24×24 pada 390px.
+
+axe-core (WCAG 2.0/2.1 A+AA) di 8 halaman: 0 pelanggaran saat animasi dimatikan. Dengan animasi aktif muncul laporan `color-contrast` palsu, karena GSAP memulai elemen dari `opacity: 0` dan axe mengukur warna yang belum final. Rincian dan angka kontras banner ada di `docs/qa-matrix.md`. Halaman 404 memakai `noindex, follow` dan menawarkan empat jalan keluar; ia tidak masuk `sitemap.xml`.
 
 Header memakai quirk kit: `unpinned` + `translateY(-100%)` saat menggulir ke bawah. Di bawah 992px itu dinonaktifkan supaya tombol menu tidak hilang dari layar. Slider FAQ memakai `dynamicBullets` + `autoHeight` tanpa `autoplay`.
 
 `prefers-reduced-motion` mematikan seluruh animasi dan langsung menampilkan konten — tanpa GSAP pun konten tetap terbaca.
+
+## Gerbang otomatis
+
+`.github/workflows/cek-situs.yml` menjalankan `python tools/build.py --check` lalu
+`python tools/check-site.py` pada setiap push dan pull request. Pull request
+gagal bila HTML terbit tidak lagi cocok dengan `src/`, atau bila kontrak publik
+(h1, alt, label formulir, breadcrumb, JSON-LD, sitemap) rusak.
 
 ## Kredit tata letak
 

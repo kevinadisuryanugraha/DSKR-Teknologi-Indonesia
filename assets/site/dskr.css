@@ -180,7 +180,9 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 .feature-card-icon svg { position: relative; z-index: 1; }
 .feature-card h3 { color: var(--navy); }
 .feature-card .feature-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   margin-top: 1rem;
   font-size: .875rem;
   font-weight: 600;
@@ -410,3 +412,15 @@ select:focus-visible,
   color: var(--navy);
 }
 .header [data-nav-toggle]:hover { background-color: var(--peach); }
+
+/* ---------- Target sentuh (WCAG 2.5.8: minimal 24x24) ----------
+   Tautan di dalam kalimat tidak dihitung; tautan yang berdiri sendiri dalam
+   daftar dihitung, jadi blok tautannya dibuat setinggi barisnya. */
+.footer ul li a,
+.info-card .check-list a,
+.section .check-list a { display: inline-block; min-height: 26px; }
+.footer ul li { min-height: 26px; }
+.footer .navbar-brand { display: inline-block; min-height: 32px; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 26px; }
+.section ul li a,
+.leading-10 li a { display: inline-block; min-height: 26px; }
