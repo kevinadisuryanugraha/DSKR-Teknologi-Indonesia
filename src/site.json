@@ -1,0 +1,268 @@
+{
+  "site_url": "",
+  "lang": "id",
+  "brand": "DSKR Teknologi Indonesia",
+  "tagline": "Mitra IT satu pintu untuk sekolah, yayasan, dan perkantoran",
+  "hero_image": "assets/img/hero-dskr.svg",
+  "og_image": "assets/og-image.png",
+  "org": {
+    "name": "DSKR Teknologi Indonesia",
+    "description": "Mitra IT satu pintu untuk sekolah, yayasan, dan perkantoran: sistem custom, infrastruktur, pengadaan hardware, domain dan hosting, API key AI, dan colocation.",
+    "area": "Bogor, Jawa Barat"
+  },
+  "nav": [
+    {
+      "key": "beranda",
+      "label": "Beranda",
+      "path": "index.html"
+    },
+    {
+      "key": "layanan",
+      "label": "Layanan",
+      "path": "layanan/index.html"
+    },
+    {
+      "key": "tentang",
+      "label": "Tentang",
+      "path": "tentang/index.html"
+    },
+    {
+      "key": "kontak",
+      "label": "Kontak",
+      "path": "kontak/index.html"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "index.html",
+      "nav": "beranda",
+      "title": "DSKR Teknologi Indonesia — Mitra IT Satu Pintu",
+      "description": "DSKR Teknologi Indonesia: satu pintu untuk sistem digital, infrastruktur, hardware, hosting, AI, dan colocation. Untuk sekolah, yayasan, dan perkantoran.",
+      "og_title": "DSKR Teknologi Indonesia — Satu Mitra, Semua Layanan IT",
+      "og_description": "Dari sistem digital sampai server. Tujuh layanan yang saling terhubung untuk sekolah, yayasan, dan perkantoran.",
+      "breadcrumb": [],
+      "schema": [
+        "organization",
+        "website",
+        "faq",
+        "services"
+      ]
+    },
+    {
+      "id": "layanan",
+      "path": "layanan/index.html",
+      "nav": "layanan",
+      "title": "Layanan — DSKR Teknologi Indonesia",
+      "description": "Tujuh layanan DSKR: sistem custom, pelatihan staf, infrastruktur IT, pengadaan hardware, domain dan hosting, API key AI, dan colocation.",
+      "og_title": "Layanan — DSKR Teknologi Indonesia",
+      "og_description": "Dari sistem digital sampai server: tujuh layanan yang saling terhubung.",
+      "breadcrumb": [
+        {
+          "label": "Layanan",
+          "path": "layanan/index.html"
+        }
+      ],
+      "schema": [
+        "breadcrumb",
+        "services"
+      ]
+    },
+    {
+      "id": "tentang",
+      "path": "tentang/index.html",
+      "nav": "tentang",
+      "title": "Tentang — DSKR Teknologi Indonesia",
+      "description": "Cara pandang, prinsip kerja, peran tim, dan batasan DSKR Teknologi Indonesia dalam mengerjakan layanan IT untuk sekolah, yayasan, dan perkantoran.",
+      "og_title": "Tentang — DSKR Teknologi Indonesia",
+      "og_description": "Satu mitra, semua layanan IT. Cara pandang, prinsip, peran tim, dan batasan kami.",
+      "breadcrumb": [
+        {
+          "label": "Tentang",
+          "path": "tentang/index.html"
+        }
+      ],
+      "schema": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "kontak",
+      "path": "kontak/index.html",
+      "nav": "kontak",
+      "title": "Kontak — DSKR Teknologi Indonesia",
+      "description": "Sampaikan jenis institusi, jumlah pengguna, dan masalah yang paling mengganggu. DSKR menyebutkan layanan mana yang relevan, tanpa biaya konsultasi.",
+      "og_title": "Kontak — DSKR Teknologi Indonesia",
+      "og_description": "Ceritakan kondisi sekolah, yayasan, atau kantor Anda. Konsultasi tidak dikenakan biaya.",
+      "breadcrumb": [
+        {
+          "label": "Kontak",
+          "path": "kontak/index.html"
+        }
+      ],
+      "schema": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "kebijakan-privasi",
+      "path": "kebijakan-privasi/index.html",
+      "nav": null,
+      "title": "Kebijakan Privasi — DSKR Teknologi Indonesia",
+      "description": "Data apa yang benar-benar dikumpulkan situs DSKR, apa yang tidak dikumpulkan, dan bagaimana permintaan terkait data disampaikan.",
+      "og_title": "Kebijakan Privasi — DSKR Teknologi Indonesia",
+      "og_description": "Tanpa analitik pihak ketiga, tanpa cookie pelacak, huruf dan skrip dimuat lokal.",
+      "breadcrumb": [
+        {
+          "label": "Kebijakan Privasi",
+          "path": "kebijakan-privasi/index.html"
+        }
+      ],
+      "schema": [
+        "breadcrumb"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "slug": "sistem-custom",
+      "num": "01",
+      "title": "Sistem Custom",
+      "card": "Website profil, PPDB online, absensi, inventaris, dan panel admin yang dibuat mengikuti alur kerja institusi Anda.",
+      "lead": "Sistem yang dibangun mengikuti alur kerja institusi Anda, bukan memaksa staf menyesuaikan diri dengan perangkat lunak orang lain.",
+      "includes": [
+        "Website profil, PPDB online, absensi, inventaris, atau panel admin",
+        "Analisis alur kerja sebelum menulis kode",
+        "Hak akses per peran",
+        "Dokumentasi dan serah terima"
+      ],
+      "fits": [
+        "Formulir pendaftaran masih diproses manual atau lewat pesan pribadi",
+        "Rekap data siswa tersebar di beberapa berkas terpisah",
+        "Butuh satu tempat untuk pendaftaran, verifikasi, dan pengumuman"
+      ],
+      "boundary": "Pengerjaan dimulai setelah DP 50% disepakati. Pengadaan perangkat untuk menjalankan sistem masuk ke layanan Pengadaan Hardware, bukan ke sini.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"16 18 22 12 16 6\"></polyline><polyline points=\"8 6 2 12 8 18\"></polyline></svg>"
+    },
+    {
+      "slug": "pelatihan-staf",
+      "num": "02",
+      "title": "Pelatihan Staf",
+      "card": "Staf dilatih memakai sistem yang baru dan memanfaatkan AI untuk pekerjaan harian, bukan sekadar menerima akun.",
+      "lead": "Serah terima tanpa pelatihan hanya memindahkan kata sandi. Staf dilatih memakai sistem yang baru dan memanfaatkan AI untuk pekerjaan harian.",
+      "includes": [
+        "Sesi langsung bersama pengguna",
+        "Panduan tertulis berbahasa Indonesia",
+        "Pendampingan setelah serah terima",
+        "Latihan pemakaian AI untuk pekerjaan harian"
+      ],
+      "fits": [
+        "Sistem baru sudah ada, tetapi staf kembali ke cara lama",
+        "Staf berganti dan pengetahuan tidak tertulis di mana pun",
+        "Tim ingin memakai AI tetapi belum tahu batas pemakaiannya"
+      ],
+      "boundary": "Pelatihan berlaku untuk sistem dan perangkat yang DSKR sendiri pasang atau bangun. Pelatihan perangkat lunak pihak lain di luar tujuh layanan tidak termasuk.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"></path><circle cx=\"9\" cy=\"7\" r=\"4\"></circle><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"></path><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"></path></svg>"
+    },
+    {
+      "slug": "infrastruktur-it",
+      "num": "03",
+      "title": "Infrastruktur IT",
+      "card": "Server, jaringan internet, WiFi, dan CCTV. Semua pemasangan disertai dokumentasi titik dan konfigurasi.",
+      "lead": "Server, jaringan internet, WiFi, dan CCTV dipasang dengan dokumentasi titik, sehingga gangguan berikutnya tidak ditangani dari nol.",
+      "includes": [
+        "Survei lokasi dan pemetaan titik",
+        "Konfigurasi router dan VLAN",
+        "Pemasangan jaringan, WiFi, atau CCTV",
+        "Dokumentasi untuk teknisi berikutnya"
+      ],
+      "fits": [
+        "Jaringan putus berulang tanpa catatan penyebabnya",
+        "Sebaran titik WiFi tidak rata antar ruang",
+        "CCTV terpasang tanpa dokumentasi titik dan konfigurasi"
+      ],
+      "boundary": "Pemasangan menuntut kehadiran di lokasi. Perangkat yang dipasang disediakan lewat layanan Pengadaan Hardware bila belum ada.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect><rect x=\"2\" y=\"14\" width=\"20\" height=\"8\" rx=\"2\" ry=\"2\"></rect><line x1=\"6\" y1=\"6\" x2=\"6.01\" y2=\"6\"></line><line x1=\"6\" y1=\"18\" x2=\"6.01\" y2=\"18\"></line></svg>"
+    },
+    {
+      "slug": "pengadaan-hardware",
+      "num": "04",
+      "title": "Pengadaan Hardware",
+      "card": "Perangkat IT beserta instalasi, dari pemilihan spesifikasi sampai perangkat menyala dan terhubung.",
+      "lead": "Perangkat IT beserta instalasi, dari pemilihan spesifikasi sampai perangkat menyala dan terhubung ke jaringan yang sudah ada.",
+      "includes": [
+        "Rekomendasi spesifikasi sesuai anggaran",
+        "Instalasi dan uji fungsi",
+        "Satu penanggung jawab dari pemilihan sampai menyala",
+        "Serah terima perangkat beserta catatan konfigurasi"
+      ],
+      "fits": [
+        "Anggaran pengadaan sudah ada, spesifikasi belum ditetapkan",
+        "Perangkat harus terpasang dan terhubung, bukan hanya dikirim",
+        "Butuh satu pihak yang menjawab bila perangkat bermasalah"
+      ],
+      "boundary": "Perangkat bergaransi mengikuti ketentuan pemasok. DSKR menangani instalasi, konfigurasi, dan koordinasi klaim, bukan penentu kebijakan garansi pabrik.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"16.5\" y1=\"9.4\" x2=\"7.5\" y2=\"4.21\"></line><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path><polyline points=\"3.27 6.96 12 12.01 20.73 6.96\"></polyline><line x1=\"12\" y1=\"22.08\" x2=\"12\" y2=\"12\"></line></svg>"
+    },
+    {
+      "slug": "domain-hosting",
+      "num": "05",
+      "title": "Domain & Hosting",
+      "card": "Shared hosting, VPS, dan dedicated server. Domain, sertifikat, dan pembaruan dikelola agar tidak kedaluwarsa tanpa kabar.",
+      "lead": "Shared hosting, VPS, dan dedicated server. Domain, sertifikat, dan pembaruan dikelola agar tidak kedaluwarsa tanpa kabar.",
+      "includes": [
+        "Pendaftaran domain dan pengaturan DNS",
+        "Sertifikat SSL",
+        "Shared hosting, VPS, atau dedicated server",
+        "Pencadangan berkala"
+      ],
+      "fits": [
+        "Domain sudah mendekati tanggal perpanjangan tanpa pengingat",
+        "Situs belum memakai SSL atau sertifikatnya kedaluwarsa",
+        "Situs sekolah perlu tempat yang dikelola, bukan hanya dibeli"
+      ],
+      "boundary": "Biaya domain, hosting, dan sertifikat adalah biaya berkala di luar jasa pengelolaan, dan ditagih terpisah sesuai penyedia yang dipakai.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"></line><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"></path></svg>"
+    },
+    {
+      "slug": "api-key-ai",
+      "num": "06",
+      "title": "API Key AI",
+      "card": "Akses AI untuk tim lewat reseller atau gateway, dengan pemakaian yang terkontrol dan bisa diukur per pengguna.",
+      "lead": "Akses AI untuk tim lewat reseller atau gateway, dengan pemakaian yang terkontrol dan bisa diukur per pengguna.",
+      "includes": [
+        "Kunci akses terpusat",
+        "Pemantauan pemakaian",
+        "Pendampingan penggunaan",
+        "Pembatasan akses per pengguna atau per tim"
+      ],
+      "fits": [
+        "Tim ingin memakai AI tanpa membagikan kunci pribadi",
+        "Pemakaian perlu diukur sebelum anggaran berjalan",
+        "Butuh satu titik kendali saat staf berganti"
+      ],
+      "boundary": "Biaya pemakaian model AI adalah biaya berkala di luar jasa pengelolaan. DSKR tidak menjanjikan kuota tertentu tanpa persetujuan penyedia.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" ry=\"2\"></rect><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"></rect><line x1=\"9\" y1=\"1\" x2=\"9\" y2=\"4\"></line><line x1=\"15\" y1=\"1\" x2=\"15\" y2=\"4\"></line><line x1=\"9\" y1=\"20\" x2=\"9\" y2=\"23\"></line><line x1=\"15\" y1=\"20\" x2=\"15\" y2=\"23\"></line><line x1=\"20\" y1=\"9\" x2=\"23\" y2=\"9\"></line><line x1=\"20\" y1=\"14\" x2=\"23\" y2=\"14\"></line><line x1=\"1\" y1=\"9\" x2=\"4\" y2=\"9\"></line><line x1=\"1\" y1=\"14\" x2=\"4\" y2=\"14\"></line></svg>"
+    },
+    {
+      "slug": "colocation",
+      "num": "07",
+      "title": "Colocation",
+      "card": "Sewa rack server dengan maintenance rutin, cocok untuk institusi yang butuh server sendiri tanpa ruang server.",
+      "lead": "Sewa rack server dengan maintenance rutin, cocok untuk institusi yang butuh server sendiri tanpa ruang server sendiri.",
+      "includes": [
+        "Ruang rack dan daya",
+        "Maintenance dan pemantauan",
+        "Opsi bundel dengan pengadaan awal",
+        "Laporan kondisi perangkat"
+      ],
+      "fits": [
+        "Institusi butuh server sendiri tetapi tidak punya ruang server",
+        "Perangkat server sudah ada, perawatan rutin belum ada",
+        "Pengadaan awal ingin dibayar bertahap lewat bundel"
+      ],
+      "boundary": "Ketersediaan rack dan daya bergantung pada penyedia colocation yang dipakai. Skema bundel dan kredit disepakati tertulis sebelum pekerjaan dimulai.",
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"></ellipse><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"></path><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"></path></svg>"
+    }
+  ]
+}

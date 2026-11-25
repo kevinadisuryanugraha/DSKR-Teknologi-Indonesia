@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+# sitemap.xml terbit otomatis setelah site_url diisi di src/site.json

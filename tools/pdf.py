@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Bangun PDF dari index.html: cetak A4 (Chrome headless), tambah footer
+"""Bangun PDF dari dokumen-internal.html: cetak A4 (Chrome headless), tambah footer
 nomor halaman + bookmark, simpan ke DSKR-Dokumen-Internal-2026.pdf.
 
 Butuh: Chrome, Python + PyMuPDF (pip install pymupdf).
@@ -15,7 +15,7 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = Path(r'C:/Program Files/Google/Chrome/Application/chrome.exe')
-HTML = ROOT / 'index.html'
+HTML = ROOT / 'dokumen-internal.html'
 TMP = ROOT / '_print.pdf'
 OUT = ROOT / 'DSKR-Dokumen-Internal-2026.pdf'
 FONT = ROOT / 'assets/fonts/plus-jakarta-sans-400.woff'

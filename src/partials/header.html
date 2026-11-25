@@ -1,0 +1,20 @@
+<header class="header">
+  <nav class="navbar container-xl" aria-label="Navigasi utama">
+    <div class="order-0">
+      <a class="navbar-brand block" href="{{root}}index.html" aria-label="DSKR Teknologi Indonesia — beranda">
+        <img src="{{root}}assets/dskr-logo.png" alt="DSKR Teknologi Indonesia" width="480" height="157">
+      </a>
+    </div>
+    <ul id="nav-menu" class="navbar-nav order-2 w-full justify-center lg:order-1 md:w-auto md:space-x-2 lg:flex hidden">
+{{nav_items}}
+    </ul>
+    <div class="order-1 ml-auto flex items-center md:ml-0">
+      <a class="btn btn-primary hidden lg:flex" href="{{root}}kontak/index.html">Konsultasi Gratis</a>
+      <button class="text-dark lg:hidden" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M4 8h24v3H4zM4 15h24v3H4zM4 22h24v3H4z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>

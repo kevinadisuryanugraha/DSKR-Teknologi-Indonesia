@@ -186,8 +186,9 @@
           type: 'bullets',
           clickable: true,
           dynamicBullets: true
-        },
-        autoplay: reduceMotion ? false : { delay: 3000, disableOnInteraction: false }
+        }
+        // Tanpa autoplay: jawaban FAQ panjang dan pembaca perlu waktu.
+        // Kit aslinya memutar kutipan pendek; di sini slide pindah hanya oleh pembaca.
       });
     }
   }

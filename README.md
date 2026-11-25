@@ -11,6 +11,7 @@ Dua hal dalam satu repo:
 dskr/
 ├── index.html                    beranda publik
 ├── layanan/index.html            7 layanan, alur kerja, CTA
+├── layanan/<slug>/index.html     7 halaman detail layanan
 ├── tentang/index.html            cara pandang, prinsip, peran tim, batasan
 ├── kontak/index.html             formulir (belum tersambung server) + kanal resmi
 ├── kebijakan-privasi/index.html  data apa yang benar-benar dikumpulkan
@@ -18,8 +19,8 @@ dskr/
 ├── robots.txt
 ├── assets/
 │   ├── brand.css                 token dokumen internal
-│   ├── dskr-logo.png             logo navy transparan
-│   ├── dskr-logo-on-dark.png     logo putih untuk latar navy
+│   ├── dskr-logo.png             logo navy transparan, 480x157 lossless
+│   ├── dskr-logo-on-dark.png     logo putih untuk latar navy, 480x157
 │   ├── og-image.png              1200x630 kartu pratinjau tautan
 │   ├── favicon.png / apple-touch-icon.png
 │   ├── fonts/                    Plus Jakarta Sans 300–800 (woff, lokal)
@@ -30,12 +31,19 @@ dskr/
 │   │   ├── dskr.css              token + komponen + override DSKR
 │   │   └── dskr.js               header, menu, GSAP, Swiper
 │   └── vendor/                   gsap, ScrollTrigger, swiper (lokal, tanpa CDN)
+├── src/                          sumber tunggal halaman (jangan edit HTML terbit)
+│   ├── site.json                 metadata situs, nav, layanan, schema
+│   ├── partials/                 head.html, header.html, footer.html
+│   ├── pages/                    isi <main> per halaman (5 berkas)
+│   └── templates/service.html    kerangka halaman detail layanan
 ├── tools/
-│   ├── check-site.py             audit kelas CSS, tautan, aset
+│   ├── build.py                  generator statis: src/ -> HTML terbit
+│   ├── check-site.py             audit kelas CSS, tautan, aset, schema
 │   ├── og-card.html              sumber kartu OG (render 1200x630)
 │   ├── pdf.py                    ekspor dokumen internal ke PDF
 │   └── shots/                    tangkapan layar QA
 ├── source/                       masukan mentah, jangan diedit
+│   └── logo/                     master logo + ekspor 1600px
 ├── archive/                      dokumen lama, hanya referensi
 └── referensi/andromeda/          kit acuan tata letak (tidak dipakai runtime)
 ```
@@ -43,11 +51,35 @@ dskr/
 ## Menjalankan
 
 ```
+python tools/build.py             # hasilkan semua HTML dari src/ + site.json
+python tools/build.py --check     # gagal (exit 1) bila HTML terbit beda dari src/
+python tools/check-site.py        # audit kelas CSS, tautan lokal, aset, schema, meta
 python -m http.server 8099        # lalu buka http://127.0.0.1:8099/index.html
-python tools/check-site.py        # audit kelas CSS, tautan lokal, aset
 ```
 
 Semua berkas lokal: font, GSAP, ScrollTrigger, Swiper tidak diambil dari jaringan.
+
+## Sumber tunggal & build
+
+HTML terbit (`index.html`, `layanan/`, `tentang/`, `kontak/`, `kebijakan-privasi/`) adalah **keluaran** `tools/build.py`. Sumbernya:
+
+- `src/site.json` — `brand`, `tagline`, `nav`, `pages` (title/description/OG/breadcrumb), `services` (7 layanan: `num`, `title`, `card`, `lead`, `includes`, `fits`, `boundary`), dan `org`.
+- `src/partials/*.html` — potongan bersama dengan token `{{root}}`, `{{nav_items}}`, `{{footer_services}}`, dsb.
+- `src/pages/*.html` — isi `<main>` saja, tanpa head/header/footer.
+- `src/templates/service.html` — kerangka halaman detail; kartu layanan dan daftar "layanan lain" ikut digenerate dari JSON, jadi tidak bisa melenceng dari `site.json`.
+
+JSON-LD (Organization, WebSite, ItemList, Service, FAQPage, BreadcrumbList) juga digenerate. `FAQPage` dibaca dari FAQ yang benar-benar ter-render (`faq_pairs`), bukan data ganda.
+
+**Jangan edit HTML terbit langsung.** Ubah `src/`, jalankan `python tools/build.py`, lalu `python tools/check-site.py`. `--check` dipakai sebagai gerbang: keluar 1 bila ada yang lupa di-build.
+
+## Domain dan `site_url`
+
+`src/site.json` punya `site_url`. Selama kosong (`""`):
+
+- `canonical`, `og:url`, dan `sitemap.xml` **tidak terbit** (tidak ada URL absolut palsu);
+- baris `Sitemap:` di `robots.txt` juga tidak ditulis.
+
+Isi satu nilai (misal `"https://dskr.id"`), jalankan build, dan semua URL absolut muncul sekaligus. Ini sengaja satu saklar supaya tidak ada halaman yang setengah ter-canonical.
 
 ## Aturan
 
@@ -59,7 +91,9 @@ Semua berkas lokal: font, GSAP, ScrollTrigger, Swiper tidak diambil dari jaringa
 
 ## Responsif & aksesibilitas
 
-Diuji lewat browser pada 320/360/390/414/768/1024/1440: tanpa geser horizontal (`overflow-x: clip` pada `html, body` menahan elemen animasi yang mulai di luar layar), tanpa error konsol, satu `h1` per halaman, `<main id="main">` + `.skip-link`, sasaran sentuh ≥44px, kontras teks minimal AA.
+Diuji lewat browser pada 320/360/390/414/768/1024/1440: tanpa geser horizontal (`overflow-x: clip` pada `.section` menahan elemen animasi yang mulai di luar layar, tanpa mematikan `position: sticky`), tanpa error konsol, satu `h1` per halaman, `<main id="main">` + `.skip-link`, sasaran sentuh ≥44px, kontras teks minimal AA.
+
+Header memakai quirk kit: `unpinned` + `translateY(-100%)` saat menggulir ke bawah. Di bawah 992px itu dinonaktifkan supaya tombol menu tidak hilang dari layar. Slider FAQ memakai `dynamicBullets` + `autoHeight` tanpa `autoplay`.
 
 `prefers-reduced-motion` mematikan seluruh animasi dan langsung menampilkan konten — tanpa GSAP pun konten tetap terbaca.
 
