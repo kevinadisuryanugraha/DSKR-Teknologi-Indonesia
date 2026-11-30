@@ -168,6 +168,58 @@
           y: bannerSingle.offsetHeight * .15
         }, '<');
       }
+
+      /* DepthPanels: panel gambar bergeser sedikit terhadap halaman supaya
+         terpisah dari latar. Geseran ±18px saja — cukup untuk terbaca
+         berlapis, tidak sampai membuat panel lepas dari iramanya. Hanya di
+         layar lebar; di ponsel satu piksel geseran terasa seperti patah. */
+      if (window.matchMedia('(min-width: 768px)').matches) {
+        gsap.utils.toArray('.depth-panel').forEach(function (panel) {
+          gsap.fromTo(panel, { y: 18 }, {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: panel,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: .6
+            }
+          });
+        });
+
+        gsap.utils.toArray('.stage-3d__plate').forEach(function (plate) {
+          gsap.fromTo(plate, { y: 10 }, {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: plate.closest('.stage-3d'),
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: .6
+            }
+          });
+        });
+      }
+
+      /* Stage3D: panggung hero mengikuti pointer dengan sudut kecil.
+         Hanya untuk penunjuk presisi — di layar sentuh tidak ada hover, dan
+         goyangan mengikuti jari justru mengganggu. */
+      var stage = document.querySelector('.stage-3d');
+      if (stage && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var resetTilt = function () {
+          stage.style.setProperty('--tilt-y', '0deg');
+          stage.style.setProperty('--tilt-x', '0deg');
+        };
+        stage.addEventListener('pointermove', function (e) {
+          var r = stage.getBoundingClientRect();
+          var dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+          var dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+          stage.style.setProperty('--tilt-y', (dx * 3).toFixed(2) + 'deg');
+          stage.style.setProperty('--tilt-x', (dy * -2).toFixed(2) + 'deg');
+        });
+        stage.addEventListener('pointerleave', resetTilt);
+        stage.addEventListener('blur', resetTilt);
+      }
     }
   } else {
     revealAll();
@@ -210,7 +262,9 @@
     var faq = document.querySelector('.faq-slider');
     if (faq) {
       new Swiper(faq, {
-        autoHeight: true,
+        /* autoHeight mematikan perataan: tiap slide setinggi isinya sendiri,
+           jadi tiga kartu FAQ bersebelahan tampil dengan garis bawah berbeda.
+           Tanpa autoHeight slide mengikuti tinggi tertinggi dan kartunya rata. */
         pagination: {
           el: pagination('faq'),
           type: 'bullets',

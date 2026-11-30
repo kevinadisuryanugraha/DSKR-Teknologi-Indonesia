@@ -27,6 +27,12 @@
   --line: #E4E8EE;
   --surface: #F6F8FB;
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* elevasi: dua lapis (kontak + ambient) supaya bayangan tidak berhenti jadi kabut abu-abu */
+  --shadow-1: 0 1px 2px rgba(0, 21, 46, .06), 0 10px 24px -14px rgba(0, 21, 46, .22);
+  --shadow-2: 0 2px 4px rgba(0, 21, 46, .06), 0 28px 56px -24px rgba(0, 21, 46, .30);
+  --radius-card: 12px;
+  /* 300ms ease-out: standar state change, tanpa bounce */
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
 }
 
 /* ---------- Tipografi ---------- */
@@ -163,22 +169,51 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 .pagination.swiper-pagination-bullets { margin-top: 0; }
 
 /* ---------- Kartu fitur / layanan ---------- */
+/* Kartu dibuat rata kiri dan berbingkai-bayang, bukan grid kartu seragam
+   berbingkai 1px: nomor layanan jadi penanda hierarki, isi rata kiri lebih
+   cepat dipindai daripada teks tengah. */
 .feature-card {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  /* bawaan kit 4rem 1.75rem membuat kartu 452px terlalu berongga */
-  padding: 3rem 1.75rem;
-  background-color: #fff;
+  padding: 2.25rem 1.75rem;
+  background-color: var(--surface);
+  border: 0;
+  text-align: left;
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
 }
 .feature-card:hover {
-  border-color: var(--peach);
-  box-shadow: none;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+/* Slide Swiper setinggi isi, jadi kartu di dalamnya tidak otomatis rata.
+   Slide dibuat flex dan kartu memenuhi sisa tinggi supaya deretan kartu
+   punya garis bawah yang sama walaupun panjang teksnya berbeda. */
+.swiper-slide { display: flex; height: auto; }
+.swiper-slide > .feature-card,
+.swiper-slide > .faq-card { flex: 1 1 auto; width: 100%; }
+
+.feature-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.feature-card__num {
+  color: var(--red);
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
 }
 .feature-card-icon {
   position: relative;
   overflow: hidden;
-  margin-inline: auto;
+  flex: 0 0 auto;
+  margin-inline: 0;
   color: var(--red);
-  border-color: var(--peach);
+  border-color: var(--red-soft);
   background-color: transparent;
 }
 .feature-card-icon:before {
@@ -194,12 +229,14 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 }
 .feature-card:hover .feature-card-icon:before { height: 100%; }
 .feature-card-icon svg { position: relative; z-index: 1; }
-.feature-card h3 { color: var(--navy); font-size: 1.25rem; }
+.feature-card h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: .75rem; }
+.feature-card p { font-size: .9375rem; }
 .feature-card .feature-link {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
   font-size: .875rem;
   font-weight: 600;
   color: var(--red);
@@ -208,7 +245,7 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
 
 .feature-card,
 .step-card,
-.info-card { border-radius: 8px; }
+.info-card { border-radius: var(--radius-card); }
 
 /* ---------- Langkah kerja ---------- */
 .step-card {
@@ -217,6 +254,12 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
   padding: 1.75rem 1.5rem;
   background-color: #fff;
   border: 1px solid var(--line);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s var(--ease-out);
+}
+.step-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--red-soft);
+  box-shadow: var(--shadow-1);
 }
 .step-num {
   display: inline-flex;
@@ -240,6 +283,12 @@ h3, .h3, .h4, .h5 { line-height: 1.35; }
   padding: 1.75rem 1.5rem;
   background-color: #fff;
   border: 1px solid var(--line);
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s var(--ease-out);
+}
+.info-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--red-soft);
+  box-shadow: var(--shadow-1);
 }
 .info-card h3 { font-size: 1.0625rem; margin-bottom: .5rem; }
 .info-card p { font-size: .9375rem; }
@@ -448,3 +497,124 @@ select:focus-visible,
 .breadcrumb a { display: inline-flex; align-items: center; min-height: 26px; }
 .section ul li a,
 .leading-10 li a { display: inline-block; min-height: 26px; }
+
+/* =========================================================================
+   Lapisan kedalaman: hero asimetris, panggung 3D, panel berlapis
+   Semua transform di sini hanya menyentuh lapisan dekoratif (panggung,
+   panel gambar, bingkai). Teks tidak pernah diparalaks atau diputar —
+   badan teks yang bergerak merusak kenyamanan baca.
+   ========================================================================= */
+
+/* ---------- Hero asimetris ----------
+   Pola "hero tengah" (eyebrow pil + judul tengah + dua tombol) adalah cetakan
+   yang dipakai semua template AI. Kolom kiri untuk pesan, kolom kanan untuk
+   bukti visual memberi hierarki yang bisa dibaca, bukan simetris datar. */
+.banner-content--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  text-align: left;
+}
+.hero-copy { min-width: 0; }
+.hero-stage { min-width: 0; }
+.banner-content--split .banner-note { margin-inline: 0; max-width: 48ch; }
+.banner-content--split .eyebrow-rule { margin-inline: 0; }
+
+/* Garis pendek sebelum label: penanda editorial, bukan pil dekoratif */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+}
+.eyebrow-rule:before {
+  content: "";
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2px;
+  background-color: var(--red);
+}
+
+.hero-actions { justify-content: flex-start; align-items: flex-start; }
+@media (min-width: 540px) {
+  .hero-actions { align-items: center; }
+}
+
+@media (min-width: 992px) {
+  .banner-content--split {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .banner-content--split .banner-note { max-width: 44ch; }
+}
+
+/* ---------- Panggung 3D (hero) ----------
+   Satu panggung, dua lapisan: pelat warna di belakang dan ilustrasi di depan,
+   dipisah perspective + rotate. Sudut kecil (8°/5°) cukup untuk memberi
+   kedalaman tanpa membuat ilustrasi sulit dibaca. */
+.stage-3d {
+  position: relative;
+  perspective: 1200px;
+  perspective-origin: 55% 45%;
+}
+.stage-3d__inner {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(-8deg + var(--tilt-y, 0deg))) rotateX(calc(5deg + var(--tilt-x, 0deg)));
+  transition: transform .4s var(--ease-out);
+}
+.stage-3d__plate {
+  position: absolute;
+  z-index: 0;
+  inset: 10% -5% -9% 7%;
+  border-radius: 22px;
+  background-color: var(--red-soft);
+}
+.stage-3d .banner-img {
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+}
+
+/* ---------- Panel berlapis (gambar segmen & ilustrasi) ---------- */
+.depth-panel {
+  position: relative;
+  isolation: isolate;
+}
+.depth-panel:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 26px -26px -26px 26px;
+  border-radius: 18px;
+  background-color: var(--peach);
+}
+.depth-panel img {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  box-shadow: var(--shadow-1);
+}
+@media (max-width: 767px) {
+  .depth-panel:before { inset: 14px -14px -14px 14px; border-radius: 14px; }
+  .depth-panel img { border-radius: 10px; }
+}
+@media (max-width: 767px) {
+  .stage-3d__inner { transform: rotateY(calc(-4deg + var(--tilt-y, 0deg))); }
+}
+
+/* ---------- Teks ---------- */
+h2, .h2 { line-height: 1.2; text-wrap: balance; }
+body p { text-wrap: pretty; }
+
+/* ---------- Hormati preferensi gerak & perangkat sentuh ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .stage-3d__inner { transform: none; }
+  .stage-3d__inner,
+  .feature-card,
+  .step-card,
+  .info-card { transition: none; }
+  .feature-card:hover,
+  .step-card:hover,
+  .info-card:hover { transform: none; }
+}

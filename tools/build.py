@@ -332,15 +332,18 @@ def service_cards(cfg):
     for svc in cfg["services"]:
         out.append(
             """            <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  %s
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    %s
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">%s</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">%s</h3>
+                <h3 class="h4">%s</h3>
                 <p>%s</p>
                 <a class="feature-link" href="{{root}}layanan/%s/index.html">Detail layanan<span class="visually-hidden">: %s</span></a>
-              </div>
-            </div>""" % (svc["icon"], svc["title"], svc["card"], svc["slug"], svc["title"])
+              </article>
+            </div>""" % (svc["icon"], svc["num"], svc["title"], svc["card"], svc["slug"], svc["title"])
         )
     return "\n".join(out)
 

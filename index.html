@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
 <link rel="stylesheet" href="assets/site/andromeda.css?v=60aea54c">
 <link rel="stylesheet" href="assets/site/dskr-decor.css?v=6fadea77">
-<link rel="stylesheet" href="assets/site/dskr.css?v=3883f2b6">
+<link rel="stylesheet" href="assets/site/dskr.css?v=c70b9069">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -205,19 +205,26 @@
         <div class="row overflow-hidden rounded-2xl">
           <div class="col-12">
             <div class="row relative justify-center pb-10">
-              <div class="banner-content col-10 pb-10 pt-20 text-center">
-                <p class="eyebrow-label">Satu Mitra, Semua Layanan IT</p>
-                <h1 class="mb-8 banner-title opacity-0">Dari Sistem hingga Server —<br> Kami Urus Semuanya</h1>
-                <div class="banner-btn opacity-0">
-                  <p class="banner-note mx-auto mt-6">Mitra IT satu pintu untuk sekolah, yayasan, dan perkantoran. Tujuh layanan yang saling terhubung: sistem custom, infrastruktur, hardware, hosting, AI, dan colocation.</p>
-                  <div class="mt-8 btn-row">
-                    <a class="btn btn-primary" href="kontak/index.html">Konsultasi Gratis</a>
-                    <a class="btn btn-outline-primary" href="layanan/index.html">Lihat Tujuh Layanan</a>
+              <div class="banner-content banner-content--split col-10 pb-10 pt-20">
+                <div class="hero-copy">
+                  <p class="eyebrow-label eyebrow-rule">Satu Mitra, Semua Layanan IT</p>
+                  <h1 class="banner-title mt-6 mb-8 opacity-0">Dari Sistem hingga Server —<br> Kami Urus Semuanya</h1>
+                  <div class="banner-btn opacity-0">
+                    <p class="banner-note">Mitra IT satu pintu untuk sekolah, yayasan, dan perkantoran. Tujuh layanan yang saling terhubung: sistem custom, infrastruktur, hardware, hosting, AI, dan colocation.</p>
+                    <div class="mt-8 btn-row hero-actions">
+                      <a class="btn btn-primary" href="kontak/index.html">Konsultasi Gratis</a>
+                      <a class="btn btn-outline-primary" href="layanan/index.html">Lihat Tujuh Layanan</a>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="col-10">
-                <img class="banner-img opacity-0 w-full" src="assets/img/hero-dskr.svg" width="1170" height="666" loading="eager" fetchpriority="high" decoding="async" alt="Tampilan sistem informasi sekolah dan server DSKR pada laptop dan ponsel">
+                <div class="hero-stage">
+                  <div class="stage-3d">
+                    <div class="stage-3d__plate" aria-hidden="true"></div>
+                    <div class="stage-3d__inner">
+                      <img class="banner-img opacity-0 w-full" src="assets/img/hero-dskr.svg" width="1170" height="666" loading="eager" fetchpriority="high" decoding="async" alt="Tampilan sistem informasi sekolah dan server DSKR pada laptop dan ponsel">
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -254,74 +261,95 @@
         <div class="swiper features-slider" role="region" aria-roledescription="carousel" aria-label="Tujuh layanan DSKR">
           <div class="swiper-wrapper">
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">01</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">Sistem Custom</h3>
+                <h3 class="h4">Sistem Custom</h3>
                 <p>Website profil, PPDB online, absensi, inventaris, dan panel admin yang dibuat mengikuti alur kerja institusi Anda.</p>
                 <a class="feature-link" href="layanan/sistem-custom/index.html">Detail layanan<span class="visually-hidden">: Sistem Custom</span></a>
-              </div>
+              </article>
             </div>
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">02</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">Pelatihan Staf</h3>
+                <h3 class="h4">Pelatihan Staf</h3>
                 <p>Staf dilatih memakai sistem yang baru dan memanfaatkan AI untuk pekerjaan harian, bukan sekadar menerima akun.</p>
                 <a class="feature-link" href="layanan/pelatihan-staf/index.html">Detail layanan<span class="visually-hidden">: Pelatihan Staf</span></a>
-              </div>
+              </article>
             </div>
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">03</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">Infrastruktur IT</h3>
+                <h3 class="h4">Infrastruktur IT</h3>
                 <p>Server, jaringan internet, WiFi, dan CCTV. Semua pemasangan disertai dokumentasi titik dan konfigurasi.</p>
                 <a class="feature-link" href="layanan/infrastruktur-it/index.html">Detail layanan<span class="visually-hidden">: Infrastruktur IT</span></a>
-              </div>
+              </article>
             </div>
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">04</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">Pengadaan Hardware</h3>
+                <h3 class="h4">Pengadaan Hardware</h3>
                 <p>Perangkat IT beserta instalasi, dari pemilihan spesifikasi sampai perangkat menyala dan terhubung.</p>
                 <a class="feature-link" href="layanan/pengadaan-hardware/index.html">Detail layanan<span class="visually-hidden">: Pengadaan Hardware</span></a>
-              </div>
+              </article>
             </div>
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">05</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">Domain & Hosting</h3>
+                <h3 class="h4">Domain & Hosting</h3>
                 <p>Shared hosting, VPS, dan dedicated server. Domain, sertifikat, dan pembaruan dikelola agar tidak kedaluwarsa tanpa kabar.</p>
                 <a class="feature-link" href="layanan/domain-hosting/index.html">Detail layanan<span class="visually-hidden">: Domain & Hosting</span></a>
-              </div>
+              </article>
             </div>
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">06</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">API Key AI</h3>
+                <h3 class="h4">API Key AI</h3>
                 <p>Akses AI untuk tim lewat reseller atau gateway, dengan pemakaian yang terkontrol dan bisa diukur per pengguna.</p>
                 <a class="feature-link" href="layanan/api-key-ai/index.html">Detail layanan<span class="visually-hidden">: API Key AI</span></a>
-              </div>
+              </article>
             </div>
             <div class="swiper-slide">
-              <div class="feature-card m-4 rounded-md border border-transparent px-7 py-16 shadow-[0px_4px_25px_rgba(0,0,0,.05)] transition-all duration-300 hover:border-[#ffece4] hover:shadow-none">
-                <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              <article class="feature-card">
+                <div class="feature-card__top">
+                  <div class="feature-card-icon inline-flex h-20 w-20 items-center justify-center rounded-md border">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                  </div>
+                  <span class="feature-card__num" aria-hidden="true">07</span>
                 </div>
-                <h3 class="h4 mb-5 mt-6">Colocation</h3>
+                <h3 class="h4">Colocation</h3>
                 <p>Sewa rack server dengan maintenance rutin, cocok untuk institusi yang butuh server sendiri tanpa ruang server.</p>
                 <a class="feature-link" href="layanan/colocation/index.html">Detail layanan<span class="visually-hidden">: Colocation</span></a>
-              </div>
+              </article>
             </div>
           </div>
         </div>
@@ -392,7 +420,9 @@
     <div class="container">
       <div class="row items-center justify-center">
         <div class="animate lg:col-6 lg:order-2">
-          <img alt="Sistem PPDB online dan administrasi sekolah" loading="lazy" width="575" height="511" class="mx-auto w-full" src="assets/img/segmen-sekolah.svg">
+          <div class="depth-panel">
+            <img alt="Sistem PPDB online dan administrasi sekolah" loading="lazy" width="575" height="511" class="mx-auto w-full" src="assets/img/segmen-sekolah.svg">
+          </div>
         </div>
         <div class="animate lg:col-5 lg:order-1">
           <p class="eyebrow-label">Sekolah</p>
@@ -408,7 +438,9 @@
       </div>
       <div class="row items-center">
         <div class="animate lg:col-6">
-          <img alt="Konsolidasi data multi-unit yayasan" loading="lazy" width="575" height="511" class="mx-auto w-full" src="assets/img/segmen-yayasan.svg">
+          <div class="depth-panel">
+            <img alt="Konsolidasi data multi-unit yayasan" loading="lazy" width="575" height="511" class="mx-auto w-full" src="assets/img/segmen-yayasan.svg">
+          </div>
         </div>
         <div class="animate lg:col-5">
           <p class="eyebrow-label">Yayasan</p>
@@ -424,7 +456,9 @@
       </div>
       <div class="row items-center justify-center">
         <div class="animate lg:col-6 lg:order-2">
-          <img alt="Instalasi jaringan dan CCTV perkantoran" loading="lazy" width="575" height="511" class="mx-auto w-full" src="assets/img/segmen-kantor.svg">
+          <div class="depth-panel">
+            <img alt="Instalasi jaringan dan CCTV perkantoran" loading="lazy" width="575" height="511" class="mx-auto w-full" src="assets/img/segmen-kantor.svg">
+          </div>
         </div>
         <div class="animate lg:col-5 lg:order-1">
           <p class="eyebrow-label">Perkantoran</p>
@@ -572,6 +606,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/swiper-bundle.min.js"></script>
-<script src="assets/site/dskr.js?v=0369f01a"></script>
+<script src="assets/site/dskr.js?v=e71f5593"></script>
 </body>
 </html>

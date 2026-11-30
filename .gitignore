@@ -1,3 +1,6 @@
 tools/shots/
 referensi/
 __pycache__/
+
+# artefak kerja audit visual (screenshot + metrik DOM)
+.taste-skill/
