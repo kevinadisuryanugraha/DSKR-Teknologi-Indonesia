@@ -159,7 +159,7 @@ export function HomeBottomSections() {
           <div className="flex flex-col justify-between bg-background p-5 lg:col-span-7 lg:p-6">
             <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl border border-hairline bg-card">
               <img
-                src="/images/hero-architecture.jpg"
+                src="/images/hero-architecture.webp"
                 alt="DSKR Enterprise Engineering & Infrastructure"
                 className="size-full object-cover"
                 loading="lazy"
@@ -273,10 +273,10 @@ export function HomeBottomSections() {
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {selectedService.subItems.slice(0, 4).map((sub) => (
                   <div
-                    key={sub.name}
+                    key={sub.name.en}
                     className="rounded-md border border-hairline bg-background p-3"
                   >
-                    <p className="text-xs font-medium text-foreground">{sub.name}</p>
+                    <p className="text-xs font-medium text-foreground">{sub.name[lang]}</p>
                     <p className="mt-1 text-[11px] leading-[1.4] text-foreground/60">
                       {sub.desc[lang]}
                     </p>

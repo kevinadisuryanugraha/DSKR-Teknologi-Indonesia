@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Mail, MessageSquare } from "lucide-react";
+import { Check, Copy, Mail, MessageSquare, Printer } from "lucide-react";
 import { SERVICES, SITE_INFO, WORKFLOW_STEPS } from "@/data/site";
 import { useApp } from "@/components/Providers";
 import { ArchStack3D, SpatialCard3D } from "@/components/Arch3D";
@@ -78,8 +78,8 @@ export default function KontakPage() {
   )}&body=${encodeURIComponent(formattedBrief)}`;
 
   return (
-    <div className="pt-28 pb-16">
-      <div className="px-4 pb-10 sm:px-6 lg:px-8">
+    <div className="pt-28 pb-16 print:pt-0 print:pb-0">
+      <div className="px-4 pb-10 sm:px-6 lg:px-8 print:hidden">
         <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
           {lang === "id" ? "TAHAP 01 · KONSULTASI PROYEK" : "STAGE 01 · PROJECT CONSULTATION"}
         </span>
@@ -95,7 +95,7 @@ export default function KontakPage() {
         </p>
       </div>
 
-      <div className="grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12">
+      <div className="grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12 print:hidden">
         {/* Interactive Consultation Brief Builder */}
         <div className="bg-background p-6 lg:col-span-7 lg:p-8">
           <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">
@@ -232,6 +232,14 @@ export default function KontakPage() {
                   ? "Salin Ringkasan"
                   : "Copy Brief"}
               </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-hairline bg-card px-4 text-xs font-medium text-foreground hover:bg-accent"
+              >
+                <Printer className="size-3.5" />
+                {lang === "id" ? "Cetak / Simpan PDF Brief" : "Print / Save PDF Brief"}
+              </button>
             </div>
           </div>
         </div>
@@ -286,7 +294,7 @@ export default function KontakPage() {
       </div>
 
       {/* 3D Delivery Architecture + 7-Step Flow */}
-      <div className="px-4 pt-12 sm:px-6 lg:px-8">
+      <div className="px-4 pt-12 sm:px-6 lg:px-8 print:hidden">
         <ParallaxLayer range={14}>
           <ParallaxSectionReveal>
             <ArchStack3D context="contact" />
@@ -294,7 +302,7 @@ export default function KontakPage() {
         </ParallaxLayer>
       </div>
 
-      <div className="px-4 pt-12 sm:px-6 lg:px-8">
+      <div className="px-4 pt-12 sm:px-6 lg:px-8 print:hidden">
         <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">
           {lang === "id" ? "Alur Kerja Sama 7 Tahap" : "7-Stage Collaboration Workflow"}
         </h2>
@@ -306,6 +314,87 @@ export default function KontakPage() {
               <p className="mt-1.5 text-xs leading-[1.45] text-foreground/70">{st.desc[lang]}</p>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Print-Only Formal A4 Meeting Brief */}
+      <div className="hidden print:block text-[#111111] space-y-6 pt-4">
+        <div className="flex items-start justify-between border-b-2 border-[#111111] pb-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-[#555555]">
+              {SITE_INFO.brand}
+            </p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+              {lang === "id"
+                ? "Ringkasan Kebutuhan Konsultasi IT (Project Brief)"
+                : "Executive IT Consultation Brief"}
+            </h2>
+          </div>
+          <span className="rounded border border-[#111111] px-2.5 py-1 font-mono text-xs font-semibold">
+            {lang === "id" ? "TAHAP 01 · KONSULTASI" : "STAGE 01 · CONSULTATION"}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 border border-[#e4e4e4] p-4 text-sm">
+          <div>
+            <p className="font-mono text-[10px] uppercase text-[#666666]">
+              {lang === "id" ? "PIC / Pemohon" : "Requester"}
+            </p>
+            <p className="mt-1 font-medium">{name || "-"}</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] uppercase text-[#666666]">
+              {lang === "id" ? "Institusi / Perusahaan" : "Organization"}
+            </p>
+            <p className="mt-1 font-medium">{org || "-"}</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] uppercase text-[#666666]">
+              {lang === "id" ? "Sektor" : "Sector"}
+            </p>
+            <p className="mt-1 font-medium">
+              {lang === "en"
+                ? sector === "Pendidikan"
+                  ? "Education"
+                  : sector === "UMKM"
+                  ? "MSME"
+                  : "Philanthropy"
+                : sector}
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] uppercase text-[#666666]">
+              {lang === "id" ? "Kontak DSKR" : "DSKR Contact"}
+            </p>
+            <p className="mt-1 font-mono text-xs">
+              {SITE_INFO.contact.email} · {SITE_INFO.contact.whatsappDisplay}
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#555555]">
+            {lang === "id" ? "Layanan yang Diminati" : "Selected Service Scopes"}
+          </h3>
+          <ul className="mt-2 space-y-2 border border-[#e4e4e4] p-4 text-sm">
+            {SERVICES.filter((s) => selectedServices.includes(s.title.id)).map((srv) => (
+              <li key={srv.slug} className="border-b border-[#eeeeee] pb-2 last:border-b-0 last:pb-0">
+                <span className="font-semibold">
+                  {srv.num}. {srv.title[lang]}
+                </span>
+                <p className="text-xs text-[#444444]">{srv.tagline[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#555555]">
+            {lang === "id" ? "Catatan Masalah & Target Operasional" : "Operational Notes & Goals"}
+          </h3>
+          <div className="mt-2 whitespace-pre-wrap border border-[#e4e4e4] p-4 text-sm leading-relaxed">
+            {notes || (lang === "id" ? "(Tidak ada catatan tambahan)" : "(No additional notes)")}
+          </div>
         </div>
       </div>
     </div>

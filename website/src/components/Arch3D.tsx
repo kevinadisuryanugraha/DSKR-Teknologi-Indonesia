@@ -277,13 +277,14 @@ export function ArchStack3D({
     {
       code: "01",
       icon: Server,
+      tabLabel: lang === "id" ? "Studio" : "Studio",
       badge: lang === "id" ? "STUDIO & INFRASTRUKTUR" : "STUDIO & INFRASTRUCTURE",
       title: lang === "id" ? "Arsitektur Sistem & Infrastruktur IT" : "System & IT Infrastructure Architecture",
       sub:
         lang === "id"
           ? "Perancangan sistem informasi, manajemen server, keamanan jaringan, dan layanan colocation terintegrasi."
           : "Integrated information systems, server infrastructure, network security, and colocation services.",
-      image: "/images/hero-architecture.jpg",
+      image: "/images/hero-architecture.webp",
       imageCaption: "DSKR Engineering Command & Infrastructure",
       link: "/layanan/it-infrastructure/",
       nodes: ["Custom Systems", "Network Sec", "Server Colocation"],
@@ -291,13 +292,14 @@ export function ArchStack3D({
     {
       code: "02",
       icon: Layers,
+      tabLabel: lang === "id" ? "Pendidikan" : "Education",
       badge: lang === "id" ? "IMPLEMENTASI PENDIDIKAN" : "EDUCATION DEPLOYMENT",
       title: lang === "id" ? "Platform Produktivitas & Portal Sekolah" : "EdTech & School Portal Platforms",
       sub:
         lang === "id"
           ? "Tampilan produksi nyata KLASSA Edutech & sistem digital institusi pendidikan untuk guru dan siswa."
           : "Live production interface of KLASSA Edutech and institutional school platforms.",
-      image: "/images/showcase-edtech.jpg",
+      image: "/images/showcase-edtech.webp",
       imageCaption: "klassa-edutech.com — Live Production",
       link: "https://klassa-edutech.com/",
       external: true,
@@ -306,13 +308,14 @@ export function ArchStack3D({
     {
       code: "03",
       icon: Cpu,
+      tabLabel: lang === "id" ? "AI & API" : "Applied AI",
       badge: lang === "id" ? "AI & OTOMASI REAL-TIME" : "APPLIED AI & AUTOMATION",
       title: lang === "id" ? "Integrasi AI, API & Telemetri Operasional" : "Applied AI, APIs & Real-Time Telemetry",
       sub:
         lang === "id"
           ? "Eksplorasi langsung sistem berbasis AI, dashboard data real-time, dan otomasi alur kerja."
           : "Live AI-driven workflows, real-time analytics dashboards, and API automation.",
-      image: "/images/showcase-ai.jpg",
+      image: "/images/showcase-ai.webp",
       imageCaption: "vikoagent.xyz — Live Telemetry UI",
       link: "https://vikoagent.xyz/",
       external: true,
@@ -352,7 +355,7 @@ export function ArchStack3D({
                   : "border-hairline bg-background text-foreground/65 hover:text-foreground"
               )}
             >
-              {l.code} · {l.badge.split(" ")[0]}
+              {l.code} · {l.tabLabel}
             </button>
           ))}
         </div>

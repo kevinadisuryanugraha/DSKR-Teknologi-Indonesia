@@ -219,7 +219,7 @@ export function ExecutiveCTA({
                 {/* Right: Real Studio Architecture Visual Preview */}
                 <div className="relative min-h-[240px] border-t border-white/10 lg:col-span-5 lg:border-l lg:border-t-0">
                   <img
-                    src="/images/hero-architecture.jpg"
+                    src="/images/hero-architecture.webp"
                     alt="DSKR Engineering Studio"
                     className="size-full object-cover"
                     loading="lazy"

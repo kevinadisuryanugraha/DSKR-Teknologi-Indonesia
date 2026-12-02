@@ -12,7 +12,7 @@ export interface ServiceItem {
   shortTitle: BiText;
   tagline: BiText;
   summary: BiText;
-  subItems: { name: string; desc: BiText }[];
+  subItems: { name: BiText; desc: BiText }[];
   fits: BiText[];
   deliverables: BiText[];
   codeSnippetTitle: string;
@@ -85,21 +85,21 @@ export const SERVICES: ServiceItem[] = [
     },
     subItems: [
       {
-        name: "Portal Institusi & Profil Bisnis",
+        name: { id: "Portal Institusi & Profil Bisnis", en: "Institutional & Corporate Portals" },
         desc: {
           id: "Website resmi sekolah, pesantren, UMKM, dan lembaga sosial dengan struktur SEO rapi dan performa muat cepat.",
           en: "Credible institutional portals for schools, MSMEs, and nonprofits engineered for speed and clean SEO.",
         },
       },
       {
-        name: "Sistem Akademik & Operasional",
+        name: { id: "Sistem Akademik & Operasional", en: "Academic & Operational Systems" },
         desc: {
           id: "Platform PPDB online, CBT, monitoring ibadah & konsumsi santri, HRIS kepegawaian, inventaris, serta manajemen kas.",
           en: "Admissions, CBT assessments, boarding-school tracking, HRIS, inventory, and cash-flow control systems.",
         },
       },
       {
-        name: "Pemeliharaan & Evolusi Sistem",
+        name: { id: "Pemeliharaan & Evolusi Sistem", en: "System Evolution & Maintenance" },
         desc: {
           id: "Pembaruan fitur berkala, penanganan bug cepat, dan penyesuaian modul seiring pertumbuhan organisasi.",
           en: "Continuous feature updates, rapid fixes, and modular expansion as your organization scales.",
@@ -142,14 +142,14 @@ export const SERVICES: ServiceItem[] = [
     },
     subItems: [
       {
-        name: "Pelatihan AI Terapan (AI Training)",
+        name: { id: "Pelatihan AI Terapan (AI Training)", en: "Applied AI Productivity Training" },
         desc: {
           id: "Pemanfaatan kecerdasan buatan untuk penyusunan materi ajar, ringkasan administrasi, dan efisiensi kerja harian.",
           en: "Applied AI workshops for lesson preparation, admin summaries, and daily operational productivity.",
         },
       },
       {
-        name: "Pelatihan Operator Sistem (System Training)",
+        name: { id: "Pelatihan Operator Sistem (System Training)", en: "Hands-On System Onboarding" },
         desc: {
           id: "Pendampingan intensif penggunaan aplikasi yang dibangun DSKR agar transisi menuju sistem berjalan mulus.",
           en: "Hands-on operator onboarding for systems engineered by DSKR to prevent manual fallbacks.",
@@ -191,35 +191,35 @@ sessions:
     },
     subItems: [
       {
-        name: "Arsitektur Jaringan (LAN & Wi-Fi)",
+        name: { id: "Arsitektur Jaringan (LAN & Wi-Fi)", en: "LAN & Wi-Fi Architecture" },
         desc: {
           id: "Perencanaan jangkauan, penataan jalur kabel rapi, dan optimasi konektivitas antargedung.",
           en: "Structured cabling, coverage planning, and reliable multi-building connectivity.",
         },
       },
       {
-        name: "CCTV & Sistem Pengawasan",
+        name: { id: "CCTV & Sistem Pengawasan", en: "CCTV & Area Surveillance" },
         desc: {
           id: "Pengadaan, instalasi kamera, dan konfigurasi NVR terpusat untuk keamanan area operasional.",
           en: "End-to-end IP-CCTV deployment and centralized NVR monitoring setup.",
         },
       },
       {
-        name: "Infrastruktur Server Lokal",
+        name: { id: "Infrastruktur Server Lokal", en: "On-Premise Server Infrastructure" },
         desc: {
           id: "Instalasi server fisik, virtualisasi internal, dan manajemen penyimpanan terpusat.",
           en: "On-premise server provisioning, virtualization, and shared storage control.",
         },
       },
       {
-        name: "Pemeliharaan Berkala (IT Maintenance)",
+        name: { id: "Pemeliharaan Berkala (IT Maintenance)", en: "Preventive IT Maintenance" },
         desc: {
           id: "Inspeksi rutin, pembersihan konfigurasi, dan perbaikan cepat saat terjadi kendala fisik.",
           en: "Preventive inspections and rapid troubleshooting for hardware and network faults.",
         },
       },
       {
-        name: "Keamanan Jaringan (Network Security)",
+        name: { id: "Keamanan Jaringan (Network Security)", en: "VLAN & Firewall Security" },
         desc: {
           id: "Segmentasi akses berbasis VLAN, kebijakan firewall, dan penyaringan trafik mencurigakan.",
           en: "VLAN access isolation, firewall policies, and traffic filtering controls.",
@@ -260,49 +260,49 @@ surveillance = "IP-CCTV + NVR Redundant"`,
     },
     subItems: [
       {
-        name: "Perangkat Komputasi Kerja",
+        name: { id: "Perangkat Komputasi Kerja", en: "Computing Workstations & Laptops" },
         desc: {
           id: "Komputer desktop, laptop admin, dan workstation dengan rasio performa-harga terukur.",
           en: "Desktops, staff laptops, and workstations matched to real workload profiles.",
         },
       },
       {
-        name: "Server & Penyimpanan Data",
+        name: { id: "Server & Penyimpanan Data", en: "Servers & NAS Storage" },
         desc: {
           id: "Server rack/tower, NAS backup lokal, serta komponen penyimpanan berkeandalan tinggi.",
           en: "Physical rack/tower servers, NAS units, and redundant storage drives.",
         },
       },
       {
-        name: "Perangkat Jaringan Enterprise",
+        name: { id: "Perangkat Jaringan Enterprise", en: "Enterprise Networking Gear" },
         desc: {
           id: "Router, managed switch, access point, dan perlengkapan rak jaringan terstandar.",
           en: "Routers, managed switches, enterprise access points, and rack gear.",
         },
       },
       {
-        name: "Perangkat Keamanan Fisik",
+        name: { id: "Perangkat Keamanan Fisik", en: "Physical Security Hardware" },
         desc: {
           id: "Kamera CCTV, unit NVR/DVR, dan perangkat pencatatan pengawasan area.",
           en: "IP/analog cameras, NVRs, DVRs, and physical access hardware.",
         },
       },
       {
-        name: "Periferal & Perlengkapan Kantor",
+        name: { id: "Periferal & Perlengkapan Kantor", en: "Office Peripherals & Monitors" },
         desc: {
           id: "Printer, scanner dokumen, monitor kerja, dan perangkat penunjang administrasi.",
           en: "Printers, high-speed scanners, monitors, and daily office peripherals.",
         },
       },
       {
-        name: "Teknologi Kelas Digital",
+        name: { id: "Teknologi Kelas Digital", en: "Smart Classroom Technology" },
         desc: {
           id: "Proyektor, smart board, dan interactive flat panel untuk pembelajaran modern.",
           en: "Projectors, smart boards, and interactive classroom flat panels.",
         },
       },
       {
-        name: "Daya Cadangan & Pelengkap",
+        name: { id: "Daya Cadangan & Pelengkap", en: "UPS Backup & Server Racks" },
         desc: {
           id: "UPS pelindung lonjakan listrik, rack server, dan manajemen kelistrikan ruang IT.",
           en: "UPS backup power units, cabinets, and power distribution equipment.",
@@ -343,49 +343,49 @@ Interactive Flat Panel,Educational Technology,Installed`,
     },
     subItems: [
       {
-        name: "Registrasi Domain Resmi",
+        name: { id: "Registrasi Domain Resmi", en: "Official Domain Stewardship" },
         desc: {
           id: "Pengurusan domain pendidikan, yayasan, dan bisnis (.sch.id, .or.id, .co.id, .id) beserta DNS rapi.",
           en: "Official institutional domain registration, renewal, and structured DNS setup.",
         },
       },
       {
-        name: "Web Hosting Terkelola",
+        name: { id: "Web Hosting Terkelola", en: "Managed Web Hosting" },
         desc: {
           id: "Layanan hosting ringan berkecepatan tinggi untuk website profil dan portal informasi.",
           en: "Managed high-speed hosting tuned for official portals and company websites.",
         },
       },
       {
-        name: "Cloud Hosting & VPS",
+        name: { id: "Cloud Hosting & VPS", en: "Cloud Hosting & VPS" },
         desc: {
           id: "Server virtual dengan sumber daya terisolasi yang siap menahan lonjakan trafik seperti masa PPDB.",
           en: "Dedicated-resource cloud VPS scaled for seasonal admissions and app peaks.",
         },
       },
       {
-        name: "Email Resmi Institusi",
+        name: { id: "Email Resmi Institusi", en: "Institutional Branded Email" },
         desc: {
           id: "Alamat email profesional berdomain resmi lengkap dengan proteksi SPF dan DKIM.",
           en: "Branded organizational email configured with SPF/DKIM deliverability records.",
         },
       },
       {
-        name: "Sertifikat Keamanan SSL",
+        name: { id: "Sertifikat Keamanan SSL", en: "Automated SSL/TLS Security" },
         desc: {
           id: "Enkripsi koneksi HTTPS otomatis guna menjaga kredibilitas dan keamanan pertukaran data.",
           en: "Automated TLS/SSL encryption keeping every user session verified.",
         },
       },
       {
-        name: "Pemeliharaan & Backup Rutin",
+        name: { id: "Pemeliharaan & Backup Rutin", en: "Managed Backups & Monitoring" },
         desc: {
           id: "Pemantauan ketersediaan server, pembaruan keamanan, dan pencadangan data terjadwal.",
           en: "Uptime monitoring, security patching, and automated backup verification.",
         },
       },
       {
-        name: "Migrasi Website & Server",
+        name: { id: "Migrasi Website & Server", en: "Zero-Downtime Migrations" },
         desc: {
           id: "Pemindahan file, database, dan DNS dari penyedia lama secara bersih tanpa kehilangan data.",
           en: "Clean zero-loss migrations across legacy hosts and cloud servers.",
@@ -428,49 +428,49 @@ Interactive Flat Panel,Educational Technology,Installed`,
     },
     subItems: [
       {
-        name: "Integrasi AI ke Aplikasi",
+        name: { id: "Integrasi AI ke Aplikasi", en: "Applied AI App Integration" },
         desc: {
           id: "Menambahkan kemampuan ringkasan, klasifikasi, atau asisten cerdas langsung ke sistem yang sudah ada.",
           en: "Embedding summarization, classification, and smart assistants into existing apps.",
         },
       },
       {
-        name: "Chatbot & Asisten Informasi",
+        name: { id: "Chatbot & Asisten Informasi", en: "24/7 AI Service Assistants" },
         desc: {
           id: "Layanan jawab otomatis 24/7 untuk informasi PPDB, layanan pelanggan, maupun helpdesk internal.",
           en: "24/7 automated information assistants for admissions, support, and internal helpdesks.",
         },
       },
       {
-        name: "Otomasi Alur Kerja",
+        name: { id: "Otomasi Alur Kerja", en: "Workflow & Alert Automation" },
         desc: {
           id: "Memangkas tugas administratif berulang seperti notifikasi status, rekap formulir, dan sinkronisasi data.",
           en: "Automating repetitive notifications, form intake routing, and status updates.",
         },
       },
       {
-        name: "Pengembangan API Custom",
+        name: { id: "Pengembangan API Custom", en: "Custom API Engineering" },
         desc: {
           id: "Membangun antarmuka pertukaran data terstruktur yang aman dan terdokumentasi antarlayanan.",
           en: "Engineering structured, access-controlled REST/GraphQL API endpoints.",
         },
       },
       {
-        name: "Integrasi Pihak Ketiga",
+        name: { id: "Integrasi Pihak Ketiga", en: "Third-Party System Sync" },
         desc: {
           id: "Menghubungkan sistem internal dengan payment gateway, WhatsApp API, maupun aplikasi mitra.",
           en: "Connecting payment gateways, messaging APIs, and external databases.",
         },
       },
       {
-        name: "AI Knowledge Base Internal",
+        name: { id: "AI Knowledge Base Internal", en: "SOP-Grounded AI Knowledge Base" },
         desc: {
           id: "Pencarian jawaban instan berbasis arsip dokumen SOP, panduan akademik, dan regulasi lembaga.",
           en: "Document-grounded internal search across institutional SOPs and handbooks.",
         },
       },
       {
-        name: "Pemrosesan Dokumen Cerdas",
+        name: { id: "Pemrosesan Dokumen Cerdas", en: "Intelligent Document Extraction" },
         desc: {
           id: "Ekstraksi serta pengelompokan data formulir dan dokumen administratif secara terstruktur.",
           en: "Structured AI data extraction and classification from operational forms.",
@@ -512,49 +512,49 @@ Interactive Flat Panel,Educational Technology,Installed`,
     },
     subItems: [
       {
-        name: "Penempatan Server Colocation",
+        name: { id: "Penempatan Server Colocation", en: "Physical Server Colocation" },
         desc: {
           id: "Penempatan perangkat server milik institusi Anda pada rak fasilitas pusat data mitra tepercaya.",
           en: "Dedicated housing for client-owned server hardware in partner data center facilities.",
         },
       },
       {
-        name: "Alokasi Ruang Rack",
+        name: { id: "Alokasi Ruang Rack", en: "Dedicated Rack Unit Space" },
         desc: {
           id: "Pilihan ruang 1U, 2U, 4U, hingga half/full rack sesuai ukuran sasis perangkat.",
           en: "Flexible 1U/2U/4U or dedicated rack unit allocations matched to chassis size.",
         },
       },
       {
-        name: "Daya Cadangan & Pendinginan",
+        name: { id: "Daya Cadangan & Pendinginan", en: "Redundant Power & Cooling" },
         desc: {
           id: "Pasokan listrik tercadang dan sistem tata udara presisi 24 jam standar pusat data.",
           en: "Redundant power feeds and precision data-center HVAC cooling.",
         },
       },
       {
-        name: "Konektivitas Jaringan Stabil",
+        name: { id: "Konektivitas Jaringan Stabil", en: "High-Availability Uplinks" },
         desc: {
           id: "Akses uplink pusat data dengan IP publik terdedikasi dan kestabilan trafik tinggi.",
           en: "High-availability network uplinks with dedicated public IP allocation.",
         },
       },
       {
-        name: "Keamanan Akses Fisik",
+        name: { id: "Keamanan Akses Fisik", en: "24/7 Physical Facility Security" },
         desc: {
           id: "Kontrol akses fisik terbatas dan pengawasan fasilitas pusat data setiap waktu.",
           en: "Strict physical access control and round-the-clock facility monitoring.",
         },
       },
       {
-        name: "Pemantauan Kesehatan Server",
+        name: { id: "Pemantauan Kesehatan Server", en: "Continuous Server Monitoring" },
         desc: {
           id: "Pengecekan status ketersediaan dan peringatan dini apabila terjadi anomali layanan.",
           en: "Continuous uptime tracking and proactive anomaly alerts.",
         },
       },
       {
-        name: "Dukungan Remote Hands",
+        name: { id: "Dukungan Remote Hands", en: "On-Site Remote Hands Support" },
         desc: {
           id: "Bantuan teknis fisik langsung di lokasi rak pusat data bila server butuh intervensi perangkat keras.",
           en: "On-site physical rack intervention when hardware maintenance is required.",
@@ -840,7 +840,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "KLASSA Edutech",
     url: "https://klassa-edutech.com/",
     domain: "klassa-edutech.com",
-    image: "/images/portfolio/01.jpg",
+    image: "/images/portfolio/01.webp",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -853,7 +853,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Lextera Law Firm",
     url: "https://lexteralawfirm.id/",
     domain: "lexteralawfirm.id",
-    image: "/images/portfolio/02.jpg",
+    image: "/images/portfolio/02.webp",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -866,7 +866,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "HRIS Zamzami",
     url: "https://hris.zamzami.or.id/login",
     domain: "hris.zamzami.or.id",
-    image: "/images/portfolio/03.jpg",
+    image: "/images/portfolio/03.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -880,7 +880,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Sekolah Akhwat Shofiyyah",
     url: "https://sekolahakhwatshofiyyah.sch.id/",
     domain: "sekolahakhwatshofiyyah.sch.id",
-    image: "/images/portfolio/04.jpg",
+    image: "/images/portfolio/04.webp",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -893,7 +893,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "CBT System",
     url: "https://cbt-system-9p8.pages.dev/",
     domain: "cbt-system-9p8.pages.dev",
-    image: "/images/portfolio/05.jpg",
+    image: "/images/portfolio/05.webp",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -906,7 +906,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SantriMeal AI",
     url: "https://santrimeal-ai.pages.dev/",
     domain: "santrimeal-ai.pages.dev",
-    image: "/images/portfolio/06.jpg",
+    image: "/images/portfolio/06.webp",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -919,7 +919,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SholTrack",
     url: "https://sholtrack.pages.dev/",
     domain: "sholtrack.pages.dev",
-    image: "/images/portfolio/07.jpg",
+    image: "/images/portfolio/07.webp",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -932,7 +932,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SISQUR",
     url: "https://sisqur.pages.dev/",
     domain: "sisqur.pages.dev",
-    image: "/images/portfolio/08.jpg",
+    image: "/images/portfolio/08.webp",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -945,7 +945,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Recruitment Zamzami",
     url: "https://recruitment.zamzami.or.id/",
     domain: "recruitment.zamzami.or.id",
-    image: "/images/portfolio/09.jpg",
+    image: "/images/portfolio/09.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -958,7 +958,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Inventaris HaramainKU",
     url: "https://inventaris.haramainku.co.id/login",
     domain: "inventaris.haramainku.co.id",
-    image: "/images/portfolio/10.jpg",
+    image: "/images/portfolio/10.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -971,7 +971,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "KelolaDKM",
     url: "https://keloladkm.pages.dev/",
     domain: "keloladkm.pages.dev",
-    image: "/images/portfolio/11.jpg",
+    image: "/images/portfolio/11.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -984,7 +984,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Laundry RFID",
     url: "https://laundry-rfid.pages.dev/",
     domain: "laundry-rfid.pages.dev",
-    image: "/images/portfolio/12.jpg",
+    image: "/images/portfolio/12.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -997,7 +997,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Sistem Penerimaan Paket",
     url: "https://sistem-penerimaan-paket-satpam.pages.dev/",
     domain: "sistem-penerimaan-paket-satpam.pages.dev",
-    image: "/images/portfolio/13.jpg",
+    image: "/images/portfolio/13.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1010,7 +1010,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "KWH Monitoring",
     url: "https://kwhmonitoring.edgeone.dev/",
     domain: "kwhmonitoring.edgeone.dev",
-    image: "/images/portfolio/14.jpg",
+    image: "/images/portfolio/14.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1023,7 +1023,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Klinik Pratama ANF",
     url: "https://klinikpratamaanf.edgeone.dev/",
     domain: "klinikpratamaanf.edgeone.dev",
-    image: "/images/portfolio/15.jpg",
+    image: "/images/portfolio/15.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1036,7 +1036,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Aplikasi Nuxt",
     url: "https://nuxt-flame.vercel.app/",
     domain: "nuxt-flame.vercel.app",
-    image: "/images/portfolio/16.jpg",
+    image: "/images/portfolio/16.webp",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1049,7 +1049,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Panggonan Resto",
     url: "https://panggonanresto.com/",
     domain: "panggonanresto.com",
-    image: "/images/portfolio/17.jpg",
+    image: "/images/portfolio/17.webp",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1062,7 +1062,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Homie Cozie",
     url: "https://homie-cozie.pages.dev/",
     domain: "homie-cozie.pages.dev",
-    image: "/images/portfolio/18.jpg",
+    image: "/images/portfolio/18.webp",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1075,7 +1075,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Pictum Coffee",
     url: "https://pictumcoffe.edgeone.dev/",
     domain: "pictumcoffe.edgeone.dev",
-    image: "/images/portfolio/19.jpg",
+    image: "/images/portfolio/19.webp",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1088,7 +1088,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SyariahMas",
     url: "https://syariahmas.com/",
     domain: "syariahmas.com",
-    image: "/images/portfolio/20.jpg",
+    image: "/images/portfolio/20.webp",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1101,7 +1101,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "HaramainKU",
     url: "https://haramainku.co.id/",
     domain: "haramainku.co.id",
-    image: "/images/portfolio/21.jpg",
+    image: "/images/portfolio/21.webp",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1115,7 +1115,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Cinta Sedekah",
     url: "https://cintasedekah.org/",
     domain: "cintasedekah.org",
-    image: "/images/portfolio/22.jpg",
+    image: "/images/portfolio/22.webp",
     category: "philanthropy",
     categoryLabel: { id: "Philanthropy & Social", en: "Philanthropy & Social" },
     summary: {
@@ -1129,7 +1129,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Bimbingan Islam",
     url: "https://bimbinganislam.com/",
     domain: "bimbinganislam.com",
-    image: "/images/portfolio/23.jpg",
+    image: "/images/portfolio/23.webp",
     category: "philanthropy",
     categoryLabel: { id: "Philanthropy & Social", en: "Philanthropy & Social" },
     summary: {
@@ -1143,7 +1143,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Viko Agent",
     url: "https://vikoagent.xyz/",
     domain: "vikoagent.xyz",
-    image: "/images/portfolio/24.jpg",
+    image: "/images/portfolio/24.webp",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {
@@ -1156,7 +1156,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Orven",
     url: "https://www.useorvent.xyz/",
     domain: "useorvent.xyz",
-    image: "/images/portfolio/25.jpg",
+    image: "/images/portfolio/25.webp",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {
@@ -1169,7 +1169,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "ArcumPool",
     url: "https://arcumpool.xyz/",
     domain: "arcumpool.xyz",
-    image: "/images/portfolio/26.jpg",
+    image: "/images/portfolio/26.webp",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {
@@ -1182,7 +1182,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "AvenorFi",
     url: "https://www.avenorfi.xyz/",
     domain: "avenorfi.xyz",
-    image: "/images/portfolio/27.jpg",
+    image: "/images/portfolio/27.webp",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {

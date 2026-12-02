@@ -17,7 +17,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-background pb-20 lg:pb-0">
+    <footer className="bg-background pb-20 lg:pb-0 print:hidden">
       <div className="mx-auto w-[calc(100%-16px)] max-w-[1280px] border-x border-t border-hairline sm:w-[calc(100%-24px)]">
         <div className="flex flex-col gap-12 px-4 py-12 sm:px-5 sm:py-14 lg:flex-row lg:justify-between">
           {/* Left Brand Block */}

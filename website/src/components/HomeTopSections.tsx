@@ -412,9 +412,9 @@ export function HomeTopSections() {
           <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-3">
             {TARGET_MARKETS.map((m, idx) => {
               const sectorImages = [
-                "/images/showcase-school.jpg",
-                "/images/showcase-business.jpg",
-                "/images/showcase-philanthropy.jpg",
+                "/images/showcase-school.webp",
+                "/images/showcase-business.webp",
+                "/images/showcase-philanthropy.webp",
               ];
               return (
                 <ParallaxLayer key={m.tier.en} range={idx === 1 ? 14 : 8} className="h-full">

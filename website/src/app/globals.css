@@ -285,3 +285,20 @@
     transition-delay: 0s !important;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+}

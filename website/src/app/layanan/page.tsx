@@ -75,10 +75,10 @@ export default function LayananPage() {
 
               <ul className="mt-5 space-y-2 border-t border-hairline pt-4">
                 {srv.subItems.map((sub) => (
-                  <li key={sub.name} className="flex items-start gap-2 text-xs text-foreground/80">
+                  <li key={sub.name.en} className="flex items-start gap-2 text-xs text-foreground/80">
                     <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-foreground/60" />
                     <span>
-                      <strong className="font-medium text-foreground">{sub.name}</strong> —{" "}
+                      <strong className="font-medium text-foreground">{sub.name[lang]}</strong> —{" "}
                       {sub.desc[lang]}
                     </span>
                   </li>

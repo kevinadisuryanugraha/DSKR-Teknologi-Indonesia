@@ -15,15 +15,15 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
   const others = SERVICES.filter((s) => s.slug !== service.slug);
 
   const previewImageMap: Record<string, string> = {
-    "custom-system-development": "/images/showcase-edtech.jpg",
-    "it-training-development": "/images/showcase-school.jpg",
-    "it-infrastructure": "/images/hero-architecture.jpg",
-    "hardware-procurement": "/images/hero-architecture.jpg",
-    "domain-hosting": "/images/showcase-business.jpg",
-    "ai-integration-api": "/images/showcase-ai.jpg",
-    "server-colocation": "/images/hero-architecture.jpg",
+    "custom-system-development": "/images/showcase-edtech.webp",
+    "it-training-development": "/images/showcase-school.webp",
+    "it-infrastructure": "/images/hero-architecture.webp",
+    "hardware-procurement": "/images/hero-architecture.webp",
+    "domain-hosting": "/images/showcase-business.webp",
+    "ai-integration-api": "/images/showcase-ai.webp",
+    "server-colocation": "/images/hero-architecture.webp",
   };
-  const previewImage = previewImageMap[service.slug] || "/images/hero-architecture.jpg";
+  const previewImage = previewImageMap[service.slug] || "/images/hero-architecture.webp";
 
   return (
     <div className="pt-28 pb-16">
@@ -85,9 +85,9 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {service.subItems.map((sub) => (
-              <SpatialCard3D key={sub.name} maxTilt={5} className="h-full rounded-lg">
+              <SpatialCard3D key={sub.name.en} maxTilt={5} className="h-full rounded-lg">
                 <div className="min-w-0 h-full rounded-lg border border-hairline bg-card p-4">
-                  <p className="text-sm font-medium text-foreground">{sub.name}</p>
+                  <p className="text-sm font-medium text-foreground">{sub.name[lang]}</p>
                   <p className="mt-1.5 text-xs leading-[1.5] text-foreground/70">{sub.desc[lang]}</p>
                 </div>
               </SpatialCard3D>

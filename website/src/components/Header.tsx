@@ -33,7 +33,7 @@ export function Header() {
   };
 
   return (
-    <header className="[--nav-gutter:calc((100%-min(100%-24px,1280px))/2)] pointer-events-none fixed inset-x-0 top-0 z-50 text-foreground">
+    <header className="[--nav-gutter:calc((100%-min(100%-24px,1280px))/2)] pointer-events-none fixed inset-x-0 top-0 z-50 text-foreground print:hidden">
       <div className="mx-auto flex w-[calc(100%-16px)] max-w-[1280px] items-start justify-between gap-2 sm:w-[calc(100%-24px)]">
         {/* Left Floating Brand Pill */}
         <Link
