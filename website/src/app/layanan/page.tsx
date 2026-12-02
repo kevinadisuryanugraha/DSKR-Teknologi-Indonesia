@@ -8,6 +8,7 @@ import { useApp } from "@/components/Providers";
 import { EndpointPixelGrid, KineticText, SectionHeader } from "@/components/CodexPrimitives";
 import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+import { ExecutiveCTA } from "@/components/ExecutiveCTA";
 
 export default function LayananPage() {
   const { lang } = useApp();
@@ -129,13 +130,15 @@ export default function LayananPage() {
             </div>
             <Link prefetch={false}
               href="/kontak/"
-              className="mt-4 inline-flex h-9 items-center justify-center rounded bg-primary text-xs font-medium text-primary-foreground"
+              className="mt-4 inline-flex h-10 items-center justify-center rounded bg-primary px-4 text-xs font-semibold text-primary-foreground"
             >
-              {lang === "id" ? "Hubungi Tim DSKR" : "Contact DSKR Team"}
+              {lang === "id" ? "Jadwalkan Konsultasi →" : "Book Consultation →"}
             </Link>
           </div>
         </div>
       </section>
+
+      <ExecutiveCTA context="services" />
     </div>
   );
 }

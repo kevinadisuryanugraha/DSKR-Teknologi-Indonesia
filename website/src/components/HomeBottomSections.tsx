@@ -22,6 +22,7 @@ import {
 } from "./CodexPrimitives";
 import { SpatialCard3D } from "./Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "./ScrollParallax";
+import { ExecutiveCTA } from "./ExecutiveCTA";
 
 export function HomeBottomSections() {
   const { lang } = useApp();
@@ -359,13 +360,13 @@ export function HomeBottomSections() {
 
                   <Link prefetch={false}
                     href={`/kontak/?paket=${pkg.id}&sektor=${selectedSector}&layanan=${selectedModules.join(",")}`}
-                    className={`mt-7 flex h-10 items-center justify-center rounded-md text-xs font-medium transition-opacity hover:opacity-90 ${
+                    className={`mt-7 flex h-11 items-center justify-center rounded-md text-xs font-semibold transition-opacity hover:opacity-90 ${
                       pkg.highlighted
                         ? "bg-primary text-primary-foreground"
                         : "border border-hairline bg-card text-foreground hover:bg-accent"
                     }`}
                   >
-                    {lang === "id" ? "Diskusikan Skema Ini →" : "Discuss This Scope →"}
+                    {lang === "id" ? "Ajukan Konsultasi Skema Ini →" : "Request Scope Consultation →"}
                   </Link>
                   </div>
                   </SpatialCard3D>
@@ -526,37 +527,10 @@ export function HomeBottomSections() {
         </div>
       </section>
 
-      {/* SECTION 12: MARQUEE HIGHLIGHTS + FINAL CTA */}
+      {/* SECTION 12: MARQUEE HIGHLIGHTS + EXECUTIVE FINAL CTA */}
       <section className="bg-background pt-20">
         <MarqueeBanner items={marqueeItems} />
-
-        <div className="px-5 py-20 text-center lg:py-28">
-          <h2 className="mx-auto max-w-[720px] text-balance text-[2.25rem] font-medium leading-[0.98] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-[3.5rem]">
-            {lang === "id"
-              ? "Siap membangun sistem dan infrastruktur IT yang bekerja untuk institusi Anda?"
-              : "Ready to build IT systems and infrastructure that truly work for your organization?"}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[520px] text-base leading-[1.5] text-foreground/70">
-            {lang === "id"
-              ? "Mulai dari sesi Consultation & Requirement Analysis gratis bersama tim pendiri DSKR."
-              : "Start with a free Consultation & Requirement Analysis session with the DSKR founding team."}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link prefetch={false}
-              href="/kontak/"
-              className="group inline-flex h-11 items-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              <span className="size-1.5 rounded-full bg-brand" />
-              <KineticText text={lang === "id" ? "Jadwalkan Konsultasi" : "Schedule Consultation"} />
-            </Link>
-            <Link prefetch={false}
-              href="/portofolio/"
-              className="inline-flex h-11 items-center rounded-md border border-hairline bg-background px-6 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-            >
-              {lang === "id" ? "Periksa 27 Karya Pendiri" : "Inspect 27 Projects"}
-            </Link>
-          </div>
-        </div>
+        <ExecutiveCTA context="home" />
       </section>
     </>
   );

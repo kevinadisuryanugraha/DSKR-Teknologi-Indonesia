@@ -8,10 +8,22 @@ import { useApp } from "@/components/Providers";
 import { KineticText } from "@/components/CodexPrimitives";
 import { ArchStack3D, SpatialCard3D } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+import { ExecutiveCTA } from "@/components/ExecutiveCTA";
 
 export function ServiceDetailClient({ service }: { service: ServiceItem }) {
   const { lang } = useApp();
   const others = SERVICES.filter((s) => s.slug !== service.slug);
+
+  const previewImageMap: Record<string, string> = {
+    "custom-system-development": "/images/showcase-edtech.jpg",
+    "it-training-development": "/images/showcase-school.jpg",
+    "it-infrastructure": "/images/hero-architecture.jpg",
+    "hardware-procurement": "/images/hero-architecture.jpg",
+    "domain-hosting": "/images/showcase-business.jpg",
+    "ai-integration-api": "/images/showcase-ai.jpg",
+    "server-colocation": "/images/hero-architecture.jpg",
+  };
+  const previewImage = previewImageMap[service.slug] || "/images/hero-architecture.jpg";
 
   return (
     <div className="pt-28 pb-16">
@@ -43,17 +55,25 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link prefetch={false}
             href={`/kontak/?layanan=${service.slug}`}
-            className="group inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
+            className="group inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
           >
             <span className="size-1.5 rounded-full bg-brand" />
-            <KineticText text={lang === "id" ? "Konsultasikan Layanan Ini" : "Consult on This Service"} />
+            <KineticText text={lang === "id" ? "Jadwalkan Konsultasi Layanan" : "Book Service Consultation"} />
           </Link>
           <Link prefetch={false}
             href="/portofolio/"
-            className="inline-flex h-10 items-center rounded-md border border-hairline px-5 text-sm font-medium text-foreground hover:bg-accent"
+            className="inline-flex h-11 items-center rounded-md border border-hairline px-5 text-sm font-medium text-foreground hover:bg-accent"
           >
-            {lang === "id" ? "Lihat Rekam Jejak Pendiri" : "View Founder Track Record"}
+            {lang === "id" ? "Tinjau 27 Karya Terverifikasi" : "Inspect 27 Live Works"}
           </Link>
+        </div>
+
+        <div className="mt-8 overflow-hidden rounded-xl border border-hairline bg-card">
+          <img
+            src={previewImage}
+            alt={service.title[lang]}
+            className="aspect-[21/9] w-full object-cover object-top"
+          />
         </div>
       </div>
 
@@ -157,6 +177,12 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
           ))}
         </div>
       </div>
+
+      <ExecutiveCTA
+        context="service-detail"
+        serviceName={service.title[lang]}
+        serviceSlug={service.slug}
+      />
     </div>
   );
 }

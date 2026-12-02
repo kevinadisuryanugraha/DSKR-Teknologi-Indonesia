@@ -8,6 +8,7 @@ import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/data/site";
 import { useApp } from "@/components/Providers";
 import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+import { ExecutiveCTA } from "@/components/ExecutiveCTA";
 
 type FilterKey = "all" | PortfolioProject["category"];
 
@@ -169,15 +170,7 @@ export default function PortofolioPage() {
         </div>
       ) : null}
 
-      <div className="px-6 pt-12 text-center">
-        <Link prefetch={false}
-          href="/kontak/"
-          className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
-        >
-          <span className="size-1.5 rounded-full bg-brand" />
-          {lang === "id" ? "Diskusikan Kebutuhan Proyek Anda" : "Discuss Your Project"}
-        </Link>
-      </div>
+      <ExecutiveCTA context="portfolio" />
     </div>
   );
 }

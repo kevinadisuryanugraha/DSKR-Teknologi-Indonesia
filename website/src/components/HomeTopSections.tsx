@@ -103,16 +103,19 @@ export function HomeTopSections() {
               <div className="reveal-body mt-7 flex flex-wrap items-center justify-center gap-3">
                 <Link prefetch={false}
                   href="/kontak/"
-                  className="group inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium tracking-[-0.02em] text-primary-foreground transition-opacity hover:opacity-90"
+                  className="group inline-flex h-11 items-center gap-2.5 rounded-md bg-primary px-5 text-sm font-semibold tracking-[-0.02em] text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   <span className="size-1.5 rounded-full bg-brand" />
-                  <KineticText text={lang === "id" ? "Konsultasi Gratis" : "Start Consultation"} />
+                  <KineticText
+                    text={lang === "id" ? "Jadwalkan Konsultasi Eksekutif" : "Book Executive Consultation"}
+                  />
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link prefetch={false}
                   href="/layanan/"
                   className="group inline-flex h-11 items-center gap-2 rounded-md border border-hairline bg-background px-5 text-sm font-medium tracking-[-0.02em] text-foreground transition-colors hover:bg-accent"
                 >
-                  <KineticText text={lang === "id" ? "Jelajahi 7 Layanan" : "Explore 7 Services"} />
+                  <KineticText text={lang === "id" ? "Tinjau 7 Solusi & Karya" : "Explore 7 Solutions"} />
                   <ArrowUpRight className="size-4 text-foreground/60" />
                 </Link>
               </div>
@@ -195,7 +198,7 @@ export function HomeTopSections() {
             </ParallaxLayer>
           </div>
 
-          {/* Right Bento Stack */}
+          {/* Right Bento Stack with Real Visual Previews */}
           <div className="flex min-w-0 flex-col divide-y divide-hairline lg:min-h-[580px]">
             <div className="flex-1 overflow-hidden px-4 py-6 lg:px-7">
               <div className="flex items-center justify-between">
@@ -204,26 +207,40 @@ export function HomeTopSections() {
                 </h3>
                 <span className="font-mono text-[11px] text-foreground/50">03 · 04 · 05 · 07</span>
               </div>
-              <p className="mt-2.5 text-sm leading-[1.45] text-foreground/75">
+              <p className="mt-2 text-sm leading-[1.45] text-foreground/75">
                 {lang === "id"
                   ? "LAN/Wi-Fi, CCTV, pengadaan perangkat keras, cloud VPS, hingga penempatan server fisik di data center mitra."
                   : "LAN/Wi-Fi, CCTV, hardware procurement, cloud VPS, and partner data-center colocation."}
               </p>
-              <div className="mt-5 grid grid-cols-2 gap-2">
-                {[
-                  { icon: Server, label: "Server & Colocation" },
-                  { icon: ShieldCheck, label: "Network Security" },
-                  { icon: Cpu, label: "Hardware & Smartboard" },
-                  { icon: Layers, label: "Domain, SSL & VPS" },
-                ].map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="flex items-center gap-2 rounded-md border border-hairline bg-card px-3 py-2.5 text-xs font-medium text-foreground"
-                  >
-                    <Icon className="size-3.5 shrink-0 text-foreground/70" />
-                    <span className="truncate">{label}</span>
-                  </div>
-                ))}
+              <div className="mt-4 overflow-hidden rounded-xl border border-hairline bg-card">
+                <div className="relative aspect-[16/7] w-full overflow-hidden">
+                  <img
+                    src="/images/hero-architecture.jpg"
+                    alt="DSKR Enterprise Engineering & Infrastructure"
+                    className="size-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-2.5 left-3 rounded bg-black/70 px-2 py-0.5 font-mono text-[10px] text-brand">
+                    INFRASTRUCTURE &amp; COMMAND
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 p-2.5">
+                  {[
+                    { icon: Server, label: "Server & Colocation" },
+                    { icon: ShieldCheck, label: "Network Security" },
+                    { icon: Cpu, label: "Hardware & Smartboard" },
+                    { icon: Layers, label: "Domain, SSL & VPS" },
+                  ].map(({ icon: Icon, label }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-2 rounded-md border border-hairline bg-background px-2.5 py-2 text-[11px] font-medium text-foreground"
+                    >
+                      <Icon className="size-3.5 shrink-0 text-foreground/70" />
+                      <span className="truncate">{label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -234,7 +251,7 @@ export function HomeTopSections() {
                 </h3>
                 <span className="font-mono text-[11px] text-foreground/50">02 · SUPPORT</span>
               </div>
-              <p className="mt-2.5 text-sm leading-[1.45] text-foreground/75">
+              <p className="mt-2 text-sm leading-[1.45] text-foreground/75">
                 {lang === "id"
                   ? "Pelatihan AI & pengoperasian sistem memastikan teknologi benar-benar dipakai oleh guru, admin, dan staf."
                   : "AI & system training guarantees your teachers, admins, and staff adopt every tool smoothly."}
@@ -484,31 +501,48 @@ export function HomeTopSections() {
           }
         />
 
-        {/* 3 Target Market Pillars */}
+        {/* 3 Target Market Pillars with Real Sector Previews */}
         <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-3">
-          {TARGET_MARKETS.map((m) => (
-            <div key={m.tier.en} className="flex flex-col justify-between bg-background p-5 lg:p-6">
-              <div>
-                <span className="inline-block rounded bg-secondary px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground/70">
-                  {m.tier[lang]}
-                </span>
-                <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-foreground">
-                  {m.title[lang]}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.5] text-foreground/70">{m.desc[lang]}</p>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
-                {m.examples.map((ex) => (
-                  <span
-                    key={ex}
-                    className="rounded border border-hairline bg-card px-2 py-0.5 font-mono text-[11px] text-foreground/75"
-                  >
-                    {ex}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+          {TARGET_MARKETS.map((m, idx) => {
+            const sectorImages = [
+              "/images/showcase-school.jpg",
+              "/images/showcase-business.jpg",
+              "/images/showcase-philanthropy.jpg",
+            ];
+            return (
+              <SpatialCard3D key={m.tier.en} maxTilt={4} className="h-full bg-background">
+                <div className="flex h-full flex-col justify-between bg-background p-5 lg:p-6">
+                  <div>
+                    <div className="mb-4 overflow-hidden rounded-lg border border-hairline bg-card">
+                      <img
+                        src={sectorImages[idx]}
+                        alt={m.title[lang]}
+                        className="aspect-[16/9] w-full object-cover object-top"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span className="inline-block rounded bg-secondary px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground/70">
+                      {m.tier[lang]}
+                    </span>
+                    <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-foreground">
+                      {m.title[lang]}
+                    </h3>
+                    <p className="mt-2 text-sm leading-[1.5] text-foreground/70">{m.desc[lang]}</p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
+                    {m.examples.map((ex) => (
+                      <span
+                        key={ex}
+                        className="rounded border border-hairline bg-card px-2 py-0.5 font-mono text-[11px] text-foreground/75"
+                      >
+                        {ex}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </SpatialCard3D>
+            );
+          })}
         </div>
 
         {/* 8 Featured Portfolio Grid (Codex 4x2 logo/app grid) */}

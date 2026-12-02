@@ -8,6 +8,7 @@ import { FAQ_ITEMS } from "@/data/site";
 import { useApp } from "@/components/Providers";
 import { ArchStack3D } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+import { ExecutiveCTA } from "@/components/ExecutiveCTA";
 
 export default function FaqPage() {
   const { lang } = useApp();
@@ -78,15 +79,7 @@ export default function FaqPage() {
         </ParallaxLayer>
       </div>
 
-      <div className="px-6 pt-12 text-center">
-        <Link prefetch={false}
-          href="/kontak/"
-          className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
-        >
-          <span className="size-1.5 rounded-full bg-brand" />
-          {lang === "id" ? "Masih Ada Pertanyaan? Konsultasi Gratis" : "Still Have Questions? Let's Talk"}
-        </Link>
-      </div>
+      <ExecutiveCTA context="faq" />
     </div>
   );
 }

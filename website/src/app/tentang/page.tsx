@@ -13,6 +13,7 @@ import { useApp } from "@/components/Providers";
 import { SectionHeader } from "@/components/CodexPrimitives";
 import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+import { ExecutiveCTA } from "@/components/ExecutiveCTA";
 
 export default function TentangPage() {
   const { lang } = useApp();
@@ -186,15 +187,7 @@ export default function TentangPage() {
         </div>
       </section>
 
-      <div className="px-6 pt-14 text-center">
-        <Link prefetch={false}
-          href="/kontak/"
-          className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
-        >
-          <span className="size-1.5 rounded-full bg-brand" />
-          {lang === "id" ? "Mulai Percakapan dengan Tim DSKR" : "Start a Conversation"}
-        </Link>
-      </div>
+      <ExecutiveCTA context="about" />
     </div>
   );
 }

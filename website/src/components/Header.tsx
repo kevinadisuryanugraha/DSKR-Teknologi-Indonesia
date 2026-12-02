@@ -24,7 +24,7 @@ export function Header() {
     portfolio: lang === "id" ? "Portofolio" : "Portfolio",
     about: lang === "id" ? "Tentang" : "About",
     faq: "FAQ",
-    cta: lang === "id" ? "Konsultasi" : "Get started",
+    cta: lang === "id" ? "Konsultasi Proyek" : "Book Strategy Call",
     allServices: lang === "id" ? "Lihat semua 7 kategori layanan" : "Explore all 7 service categories",
     allServicesSub:
       lang === "id"

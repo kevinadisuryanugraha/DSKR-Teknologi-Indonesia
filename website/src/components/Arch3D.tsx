@@ -2,13 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
   useSpring,
 } from "motion/react";
 import { animate, stagger } from "animejs";
-import { Box, Cpu, Layers, Server, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Box, Cpu, Layers, Server, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp } from "./Providers";
 import { ShadcnBadge } from "./ui/shadcn-primitives";
@@ -195,9 +196,9 @@ export type ArchSceneContext =
   | "not-found";
 
 /**
- * 3D Isometric Architectural Stack Scene
- * Combines Anime.js node pulse + Motion.dev 3D perspective planes +
- * KokonutUI/21st.dev interactive angle controls + ui.shadcn badges.
+ * Real-Visual 3D Architectural Showcase Stage
+ * Replaces synthetic floating wireframe layers with genuine DSKR photography &
+ * live production screenshots inside a 3D tilt-enabled architectural deck.
  */
 export function ArchStack3D({
   context = "home",
@@ -210,7 +211,6 @@ export function ArchStack3D({
 }) {
   const { lang } = useApp();
   const sceneRef = useRef<HTMLDivElement | null>(null);
-  const [viewMode, setViewMode] = useState<"perspective" | "stack" | "blueprint">("perspective");
   const [activeLayer, setActiveLayer] = useState<number>(0);
 
   useEffect(() => {
@@ -220,8 +220,8 @@ export function ArchStack3D({
 
     const nodes = el.querySelectorAll(".arch-pulse-node");
     const animNodes = animate(nodes, {
-      scale: [0.85, 1.3],
-      opacity: [0.4, 1],
+      scale: [0.85, 1.25],
+      opacity: [0.5, 1],
       duration: 1300,
       delay: stagger(140),
       ease: "inOutSine",
@@ -229,50 +229,39 @@ export function ArchStack3D({
       alternate: true,
     });
 
-    const packets = el.querySelectorAll(".arch-signal-packet");
-    const animPackets = animate(packets, {
-      translateY: [0, 26],
-      opacity: [0, 1, 0],
-      duration: 1500,
-      delay: stagger(280),
-      ease: "inOutQuad",
-      loop: true,
-    });
-
     return () => {
       animNodes.pause();
-      animPackets.pause();
     };
   }, []);
 
   const contextHeader: Record<ArchSceneContext, { id: string; en: string }> = {
     home: {
-      id: "ARSITEKTUR EKOSISTEM 3D · 7 LAYANAN",
-      en: "3D ECOSYSTEM ARCHITECTURE · 7 SERVICES",
+      id: "ARSITEKTUR SOLUSI NYATA · 7 LAYANAN",
+      en: "REAL SOLUTION ARCHITECTURE · 7 SERVICES",
     },
     services: {
-      id: "PETA LAPISAN TEKNOLOGI DSKR",
-      en: "DSKR TECHNOLOGY LAYER STACK",
+      id: "ETALASE IMPLEMENTASI LAYANAN DSKR",
+      en: "DSKR REAL IMPLEMENTATION SHOWCASE",
     },
     "service-detail": {
-      id: `ARSITEKTUR MODUL · ${highlightTitle || "LAYANAN"}`,
-      en: `MODULE ARCHITECTURE · ${highlightTitle || "SERVICE"}`,
+      id: `VISUAL MODUL · ${highlightTitle || "LAYANAN"}`,
+      en: `MODULE PREVIEW · ${highlightTitle || "SERVICE"}`,
     },
     portfolio: {
-      id: "TOPOLOGI 27 REKAM JEJAK PENDIRI",
-      en: "27 FOUNDER BUILDS TOPOLOGY",
+      id: "PRATINJAU KARYA NYATA PENDIRI",
+      en: "LIVE FOUNDER WORK PREVIEW",
     },
     about: {
-      id: "KOLABORASI 4 PENDIRI · 3 NILAI INTI",
-      en: "4 FOUNDERS · 3 CORE VALUES ARCHITECTURE",
+      id: "STUDIO REKAYASA & KOLABORASI 4 PENDIRI",
+      en: "ENGINEERING STUDIO & 4 FOUNDERS",
     },
     faq: {
-      id: "MODEL KEPATUHAN & DUKUNGAN",
-      en: "SUPPORT & GOVERNANCE MODEL",
+      id: "STANDAR IMPLEMENTASI & DUKUNGAN",
+      en: "DELIVERY & SUPPORT STANDARDS",
     },
     contact: {
-      id: "ARSITEKTUR DELIVERY 7 TAHAP",
-      en: "7-STAGE DELIVERY ARCHITECTURE",
+      id: "TAHAP 01–07 · DARI DISKUSI KE PRODUKSI",
+      en: "STAGES 01–07 · DISCOVERY TO PRODUCTION",
     },
     privacy: {
       id: "ARSITEKTUR STATIS ZERO-TRACKING",
@@ -286,44 +275,53 @@ export function ArchStack3D({
 
   const layers = [
     {
-      code: "L3",
-      icon: Layers,
-      badge: "FRONTEND & PORTAL",
-      title: lang === "id" ? "Lapisan Aplikasi & Pengalaman" : "Experience & Application Layer",
-      sub:
-        lang === "id"
-          ? "Custom Web, PPDB, CBT, HRIS, Portal Filantropi & PWA"
-          : "Custom Web, Admissions, CBT, HRIS, Nonprofit Portals & PWA",
-      nodes: ["Next.js SSG", "Custom Apps", "PWA Ready"],
-      metric: "UX · 100%",
-    },
-    {
-      code: "L2",
-      icon: Cpu,
-      badge: "INTELLIGENCE & API",
-      title: lang === "id" ? "Lapisan AI, API & Pelatihan" : "AI, API & Enablement Layer",
-      sub:
-        lang === "id"
-          ? "AI Knowledge Base, Chatbot 24/7, Automasi API & AI Training"
-          : "AI Knowledge Base, 24/7 Chatbot, API Automation & AI Training",
-      nodes: ["AI Agent", "API Gateway", "Staff Training"],
-      metric: "AUTO · 24/7",
-    },
-    {
-      code: "L1",
+      code: "01",
       icon: Server,
-      badge: "CORE INFRASTRUCTURE",
-      title: lang === "id" ? "Lapisan Infrastruktur & Colocation" : "Infrastructure & Colocation Layer",
+      badge: lang === "id" ? "STUDIO & INFRASTRUKTUR" : "STUDIO & INFRASTRUCTURE",
+      title: lang === "id" ? "Arsitektur Sistem & Infrastruktur IT" : "System & IT Infrastructure Architecture",
       sub:
         lang === "id"
-          ? "LAN/Wi-Fi, Security, Hardware, Cloud VPS & Rack Colocation"
-          : "LAN/Wi-Fi, Security, Hardware, Cloud VPS & Rack Colocation",
-      nodes: ["Proxmox/VPS", "Network Sec", "Data Center"],
-      metric: "SLA · CORE",
+          ? "Perancangan sistem informasi, manajemen server, keamanan jaringan, dan layanan colocation terintegrasi."
+          : "Integrated information systems, server infrastructure, network security, and colocation services.",
+      image: "/images/hero-architecture.jpg",
+      imageCaption: "DSKR Engineering Command & Infrastructure",
+      link: "/layanan/it-infrastructure/",
+      nodes: ["Custom Systems", "Network Sec", "Server Colocation"],
+    },
+    {
+      code: "02",
+      icon: Layers,
+      badge: lang === "id" ? "IMPLEMENTASI PENDIDIKAN" : "EDUCATION DEPLOYMENT",
+      title: lang === "id" ? "Platform Produktivitas & Portal Sekolah" : "EdTech & School Portal Platforms",
+      sub:
+        lang === "id"
+          ? "Tampilan produksi nyata KLASSA Edutech & sistem digital institusi pendidikan untuk guru dan siswa."
+          : "Live production interface of KLASSA Edutech and institutional school platforms.",
+      image: "/images/showcase-edtech.jpg",
+      imageCaption: "klassa-edutech.com — Live Production",
+      link: "https://klassa-edutech.com/",
+      external: true,
+      nodes: ["KLASSA Edutech", "PPDB & CBT", "IT Training"],
+    },
+    {
+      code: "03",
+      icon: Cpu,
+      badge: lang === "id" ? "AI & OTOMASI REAL-TIME" : "APPLIED AI & AUTOMATION",
+      title: lang === "id" ? "Integrasi AI, API & Telemetri Operasional" : "Applied AI, APIs & Real-Time Telemetry",
+      sub:
+        lang === "id"
+          ? "Eksplorasi langsung sistem berbasis AI, dashboard data real-time, dan otomasi alur kerja."
+          : "Live AI-driven workflows, real-time analytics dashboards, and API automation.",
+      image: "/images/showcase-ai.jpg",
+      imageCaption: "vikoagent.xyz — Live Telemetry UI",
+      link: "https://vikoagent.xyz/",
+      external: true,
+      nodes: ["AI Knowledge Base", "API Solutions", "Workflow Auto"],
     },
   ];
 
-  const SelectedIcon = layers[activeLayer].icon;
+  const current = layers[activeLayer];
+  const SelectedIcon = current.icon;
 
   return (
     <div
@@ -335,163 +333,76 @@ export function ArchStack3D({
     >
       <div className="flex flex-col gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-2">
-          <ShadcnBadge variant="brand">3D ARCH</ShadcnBadge>
+          <ShadcnBadge variant="brand">LIVE VISUAL</ShadcnBadge>
           <span className="truncate font-mono text-[11px] font-medium uppercase tracking-wider text-foreground/75">
             {contextHeader[context][lang]}
           </span>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {(
-            [
-              { id: "perspective", label: { id: "Perspektif 3D", en: "3D Depth" } },
-              { id: "stack", label: { id: "Tumpukan", en: "Stacked" } },
-              { id: "blueprint", label: { id: "Blueprint", en: "Blueprint" } },
-            ] as const
-          ).map((mode) => (
+          {layers.map((l, idx) => (
             <button
-              key={mode.id}
+              key={l.code}
               type="button"
-              onClick={() => setViewMode(mode.id)}
+              onClick={() => setActiveLayer(idx)}
               className={cn(
                 "min-h-[34px] rounded border px-2.5 py-1 font-mono text-[11px] transition-colors",
-                viewMode === mode.id
+                activeLayer === idx
                   ? "border-foreground bg-primary text-primary-foreground"
                   : "border-hairline bg-background text-foreground/65 hover:text-foreground"
               )}
             >
-              {mode.label[lang]}
+              {l.code} · {l.badge.split(" ")[0]}
             </button>
           ))}
         </div>
       </div>
 
       <div className="mt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-        {/* Crisp Multi-Plane 3D Engineering Architecture Stage */}
-        <div
-          style={{ perspective: 1200 }}
-          className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0e0e10] p-4 sm:p-7 lg:col-span-7"
-        >
-          {/* Subtle Architectural Grid & Ambient Spotlight */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-45"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(229,255,93,0.09),transparent_65%)]"
-          />
-
-          <motion.div
-            animate={{
-              rotateX: viewMode === "perspective" ? 8 : viewMode === "stack" ? 4 : 0,
-              rotateY: viewMode === "perspective" ? -7 : viewMode === "stack" ? 0 : 0,
-            }}
-            transition={{ type: "spring", stiffness: 150, damping: 20 }}
-            style={{ transformStyle: "preserve-3d" }}
-            className="relative z-10 w-full max-w-[490px]"
-          >
-            {layers.map((layer, idx) => {
-              const isActive = activeLayer === idx;
-              const LayerIcon = layer.icon;
-              return (
-                <React.Fragment key={layer.code}>
-                  <motion.button
-                    type="button"
-                    onClick={() => setActiveLayer(idx)}
-                    whileHover={{ translateZ: 18, scale: 1.01 }}
-                    animate={{
-                      translateZ: isActive ? 22 : (2 - idx) * (viewMode === "perspective" ? 8 : 2),
-                      x: viewMode === "perspective" ? (idx - 1) * -6 : 0,
-                    }}
-                    transition={{ type: "spring", stiffness: 240, damping: 24 }}
-                    style={{ transformStyle: "preserve-3d" }}
-                    className={cn(
-                      "group relative flex w-full cursor-pointer flex-col gap-2.5 rounded-xl border p-3.5 sm:p-4 text-left transition-colors",
-                      isActive
-                        ? "border-brand/80 bg-[#1a1a1d] text-white shadow-[0_18px_36px_-14px_rgba(229,255,93,0.28)]"
-                        : "border-white/12 bg-[#141416]/95 text-white/80 hover:border-white/30 hover:bg-[#19191c]"
-                    )}
+        {/* Left: Real Framed Image Stage inside 3D Tilt Container */}
+        <SpatialCard3D maxTilt={4} className="lg:col-span-7 rounded-xl">
+          <div className="illo-frame relative overflow-hidden rounded-xl border border-hairline bg-[#111111]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current.image}
+                  src={current.image}
+                  alt={current.imageCaption}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                  className="size-full object-cover object-top"
+                  loading="lazy"
+                />
+              </AnimatePresence>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(to_top,rgba(17,17,17,0.88)_0%,transparent_100%)]"
+              />
+              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded bg-black/75 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
+                  <span className="arch-pulse-node size-2 rounded-full bg-brand" />
+                  {current.imageCaption}
+                </span>
+                {current.external ? (
+                  <a
+                    href={current.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded bg-brand px-2.5 py-1 font-mono text-[10px] font-semibold uppercase text-brand-foreground"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span
-                          className={cn(
-                            "flex size-7 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold",
-                            isActive
-                              ? "bg-brand text-brand-foreground"
-                              : "bg-white/10 text-white"
-                          )}
-                        >
-                          {layer.code}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-[9px] uppercase tracking-wider text-white/45">
-                              {layer.badge}
-                            </span>
-                          </div>
-                          <p className="truncate text-xs sm:text-sm font-medium text-white">
-                            {layer.title}
-                          </p>
-                        </div>
-                      </div>
+                    Live
+                    <ArrowUpRight className="size-3" />
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </SpatialCard3D>
 
-                      <div className="flex shrink-0 items-center gap-2">
-                        <span className="hidden rounded border border-white/10 bg-black/40 px-2 py-0.5 font-mono text-[10px] text-white/65 sm:inline">
-                          {layer.metric}
-                        </span>
-                        <span
-                          className={cn(
-                            "flex size-7 items-center justify-center rounded-md border",
-                            isActive
-                              ? "border-brand/40 bg-brand/15 text-brand"
-                              : "border-white/10 bg-white/5 text-white/55"
-                          )}
-                        >
-                          <LayerIcon className="size-3.5" />
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2">
-                      <div className="flex flex-wrap gap-1.5">
-                        {layer.nodes.map((n) => (
-                          <span
-                            key={n}
-                            className="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-white/70"
-                          >
-                            {n}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="arch-pulse-node size-2 rounded-full bg-brand" />
-                    </div>
-                  </motion.button>
-
-                  {/* Animated Signal Bus Connector between Layers */}
-                  {idx < layers.length - 1 ? (
-                    <div
-                      aria-hidden="true"
-                      className="relative mx-auto flex h-7 w-full items-center justify-center"
-                    >
-                      <div className="h-full w-px bg-gradient-to-b from-white/25 via-brand/40 to-white/25" />
-                      <span className="arch-signal-packet absolute top-0 size-1.5 rounded-full bg-brand shadow-[0_0_8px_#e5ff5d]" />
-                    </div>
-                  ) : null}
-                </React.Fragment>
-              );
-            })}
-          </motion.div>
-        </div>
-
-        {/* Active Layer Inspector */}
-        <div className="flex min-w-0 flex-col justify-between space-y-4 lg:col-span-5">
+        {/* Right: Architectural Details & Layer Switcher */}
+        <div className="flex min-w-0 flex-col justify-between space-y-3 lg:col-span-5">
           <div className="rounded-xl border border-hairline bg-background p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -499,21 +410,21 @@ export function ArchStack3D({
                   <SelectedIcon className="size-4" />
                 </span>
                 <span className="font-mono text-xs font-semibold text-foreground/60">
-                  LAYER {layers[activeLayer].code}
+                  {current.badge}
                 </span>
               </div>
               <Box className="size-4 text-foreground/40" />
             </div>
 
             <h3 className="mt-4 text-lg font-medium tracking-[-0.02em] text-foreground">
-              {layers[activeLayer].title}
+              {current.title}
             </h3>
             <p className="mt-1.5 text-sm leading-[1.5] text-foreground/70">
-              {layers[activeLayer].sub}
+              {current.sub}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5 border-t border-hairline pt-3">
-              {layers[activeLayer].nodes.map((node) => (
+              {current.nodes.map((node) => (
                 <span
                   key={node}
                   className="inline-flex items-center gap-1.5 rounded border border-hairline bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/80"
@@ -525,11 +436,28 @@ export function ArchStack3D({
             </div>
           </div>
 
-          <p className="font-mono text-[11px] text-foreground/55">
-            {lang === "id"
-              ? "Klik lapisan 3D di sebelah kiri untuk menginspeksi arsitektur tiap tingkat."
-              : "Click any 3D layer plane to inspect each architectural tier."}
-          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {layers.map((l, idx) => (
+              <button
+                key={l.code}
+                type="button"
+                onClick={() => setActiveLayer(idx)}
+                className={cn(
+                  "overflow-hidden rounded-lg border p-1 transition-all",
+                  activeLayer === idx
+                    ? "border-foreground ring-2 ring-brand"
+                    : "border-hairline opacity-70 hover:opacity-100"
+                )}
+              >
+                <img
+                  src={l.image}
+                  alt={l.title}
+                  className="aspect-[16/10] w-full rounded object-cover object-top"
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
