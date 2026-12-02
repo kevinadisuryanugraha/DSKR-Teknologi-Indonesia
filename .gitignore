@@ -4,3 +4,10 @@ __pycache__/
 
 # artefak kerja audit visual (screenshot + metrik DOM)
 .taste-skill/
+
+# Next.js build & dependencies
+website/node_modules/
+website/.next/
+website/out/
+website/tsconfig.tsbuildinfo
+.vercel/

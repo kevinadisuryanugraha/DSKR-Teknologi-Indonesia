@@ -1,0 +1,141 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { SERVICES, WORKFLOW_STEPS } from "@/data/site";
+import { useApp } from "@/components/Providers";
+import { EndpointPixelGrid, KineticText, SectionHeader } from "@/components/CodexPrimitives";
+import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
+import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+
+export default function LayananPage() {
+  const { lang } = useApp();
+
+  return (
+    <div className="pt-28 pb-16">
+      <div className="px-4 pb-10 sm:px-6 lg:px-8">
+        <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
+          {lang === "id" ? "05 · PRODUK & LAYANAN" : "05 · PRODUCTS & SERVICES"}
+        </span>
+        <h1 className="mt-5 max-w-[820px] text-[clamp(2.2rem,4.5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
+          {lang === "id"
+            ? "Tujuh kategori layanan IT dalam satu kemitraan."
+            : "Seven integrated IT service categories under one roof."}
+        </h1>
+        <p className="mt-5 max-w-[620px] text-base leading-[1.55] text-foreground/75">
+          {lang === "id"
+            ? "Setiap kategori dapat digunakan secara terpisah maupun digabungkan menjadi solusi menyeluruh bagi institusi pendidikan, UMKM, dan lembaga filantropi."
+            : "Each category works standalone or combined into an end-to-end technology ecosystem for schools, MSMEs, and nonprofits."}
+        </p>
+
+        <ParallaxSectionReveal className="mt-8 space-y-4">
+          <ParallaxLayer range={10}>
+            <BklitTelemetryHUD
+              title="DSKR // 7-SERVICE INFRASTRUCTURE MATRIX"
+              metrics={[
+                { label: lang === "id" ? "Kategori Layanan" : "Service Tiers", value: "07", delta: "MODULAR" },
+                { label: lang === "id" ? "Alur Kerja Sama" : "Delivery Stages", value: "07", delta: "SLA" },
+                { label: lang === "id" ? "Dukungan Teknis" : "Support", value: "Continuous", delta: "24/7" },
+              ]}
+            />
+          </ParallaxLayer>
+          <ParallaxLayer range={14}>
+            <ArchStack3D context="services" />
+          </ParallaxLayer>
+        </ParallaxSectionReveal>
+      </div>
+
+      {/* 7 Services Matrix */}
+      <div className="grid grid-cols-1 gap-px border-y border-hairline bg-hairline md:grid-cols-2">
+        {SERVICES.map((srv, idx) => (
+          <SpatialCard3D key={srv.slug} maxTilt={4} className="h-full bg-background">
+            <div
+              className="group relative flex h-full flex-col justify-between overflow-hidden bg-background p-6 lg:p-8 [--cell:#f4f4f5] [--scrim:#ffffff] hover:bg-[#f7f7f7] hover:[--cell:#e5ff5d] hover:[--scrim:#f7f7f7] dark:[--cell:#1f1f22] dark:[--scrim:#181818] dark:hover:bg-[#1d1d1d] dark:hover:[--cell:#e5ff5d] dark:hover:[--scrim:#1d1d1d]"
+            >
+            <EndpointPixelGrid seed={idx + 3} />
+            <div className="relative z-10">
+              <div className="flex items-center justify-between">
+                <span className="flex size-8 items-center justify-center rounded bg-[#181818] font-mono text-xs font-semibold text-brand dark:bg-[#292929]">
+                  {srv.num}
+                </span>
+                <Link prefetch={false}
+                  href={`/layanan/${srv.slug}/`}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-xs uppercase text-foreground/75 hover:text-foreground"
+                >
+                  <KineticText text={lang === "id" ? "Buka Detail" : "Open Spec"} />
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+              </div>
+              <h2 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-foreground">
+                {srv.title[lang]}
+              </h2>
+              <p className="mt-2.5 text-sm leading-[1.5] text-foreground/75">{srv.summary[lang]}</p>
+
+              <ul className="mt-5 space-y-2 border-t border-hairline pt-4">
+                {srv.subItems.map((sub) => (
+                  <li key={sub.name} className="flex items-start gap-2 text-xs text-foreground/80">
+                    <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-foreground/60" />
+                    <span>
+                      <strong className="font-medium text-foreground">{sub.name}</strong> —{" "}
+                      {sub.desc[lang]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
+              <Link prefetch={false}
+                href={`/layanan/${srv.slug}/`}
+                className="inline-flex min-h-[40px] items-center font-mono text-xs font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4"
+              >
+                {lang === "id" ? "Lihat ruang lingkup & alur →" : "View full scope →"}
+              </Link>
+              <Link prefetch={false}
+                href={`/kontak/?layanan=${srv.slug}`}
+                className="inline-flex min-h-[40px] items-center rounded bg-primary px-4 py-2 text-xs font-medium text-primary-foreground"
+              >
+                {lang === "id" ? "Konsultasi" : "Consult"}
+              </Link>
+            </div>
+            </div>
+          </SpatialCard3D>
+        ))}
+      </div>
+
+      {/* Workflow Recap */}
+      <section className="pt-20">
+        <SectionHeader
+          line1={lang === "id" ? "Tujuh langkah yang sama" : "The same seven-step"}
+          line2={lang === "id" ? "untuk setiap layanan" : "delivery discipline"}
+        />
+        <div className="mt-8 grid grid-cols-1 gap-px border-y border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {WORKFLOW_STEPS.map((st) => (
+            <div key={st.step} className="bg-background p-5">
+              <span className="font-mono text-xs font-semibold text-foreground/45">{st.step}</span>
+              <h3 className="mt-2 text-base font-medium text-foreground">{st.title[lang]}</h3>
+              <p className="mt-1.5 text-xs leading-[1.45] text-foreground/70">{st.desc[lang]}</p>
+            </div>
+          ))}
+          <div className="flex flex-col justify-between bg-card p-5">
+            <div>
+              <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold text-brand-foreground">
+                READY
+              </span>
+              <h3 className="mt-2 text-base font-medium text-foreground">
+                {lang === "id" ? "Mulai dari Consultation" : "Start at Consultation"}
+              </h3>
+            </div>
+            <Link prefetch={false}
+              href="/kontak/"
+              className="mt-4 inline-flex h-9 items-center justify-center rounded bg-primary text-xs font-medium text-primary-foreground"
+            >
+              {lang === "id" ? "Hubungi Tim DSKR" : "Contact DSKR Team"}
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

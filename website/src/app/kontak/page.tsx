@@ -1,0 +1,313 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { Check, Copy, Mail, MessageSquare } from "lucide-react";
+import { SERVICES, SITE_INFO, WORKFLOW_STEPS } from "@/data/site";
+import { useApp } from "@/components/Providers";
+import { ArchStack3D, SpatialCard3D } from "@/components/Arch3D";
+import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
+
+export default function KontakPage() {
+  const { lang } = useApp();
+  const [name, setName] = useState("");
+  const [org, setOrg] = useState("");
+  const [sector, setSector] = useState("Pendidikan");
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    "Custom System Development",
+  ]);
+  const [notes, setNotes] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sec = params.get("sektor");
+      if (sec === "edu") setSector("Pendidikan");
+      else if (sec === "umkm") setSector("UMKM");
+      else if (sec === "philanthropy") setSector("Filantropi");
+
+      const layananParam = params.get("layanan");
+      if (layananParam) {
+        const slugs = layananParam.split(",").map((s) => s.trim()).filter(Boolean);
+        const matched = SERVICES.filter((srv) => slugs.includes(srv.slug)).map((srv) => srv.title.id);
+        if (matched.length > 0) setSelectedServices(matched);
+      }
+
+      const paket = params.get("paket");
+      if (paket) {
+        setNotes((prev) =>
+          prev || (lang === "id" ? `Tertarik dengan skema: ${paket}.` : `Interested in scope package: ${paket}.`)
+        );
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
+  }, [lang]);
+
+  const toggleService = (title: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
+    );
+  };
+
+  const formattedBrief = useMemo(() => {
+    const lines = [
+      `Halo Tim DSKR Teknologi Indonesia,`,
+      `Nama: ${name || "(belum diisi)"}`,
+      `Institusi / Usaha: ${org || "(belum diisi)"}`,
+      `Sektor: ${sector}`,
+      `Layanan diminati: ${selectedServices.join(", ") || "Konsultasi Umum"}`,
+      `Ringkasan kebutuhan: ${notes || "(belum diisi)"}`,
+    ];
+    return lines.join("\n");
+  }, [name, org, sector, selectedServices, notes]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(formattedBrief);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const waLink = `${SITE_INFO.contact.whatsappHref}?text=${encodeURIComponent(formattedBrief)}`;
+  const mailLink = `mailto:${SITE_INFO.contact.email}?subject=${encodeURIComponent(
+    `Konsultasi IT DSKR — ${org || name || "Prospek Baru"}`
+  )}&body=${encodeURIComponent(formattedBrief)}`;
+
+  return (
+    <div className="pt-28 pb-16">
+      <div className="px-4 pb-10 sm:px-6 lg:px-8">
+        <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
+          {lang === "id" ? "10–11 · KONSULTASI & KONTAK" : "10–11 · CONSULTATION & CONTACT"}
+        </span>
+        <h1 className="mt-5 max-w-[820px] text-[clamp(2.2rem,4.5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
+          {lang === "id"
+            ? "Mulai dari percakapan, bukan penawaran kaku."
+            : "Start with a conversation, not a rigid quote."}
+        </h1>
+        <p className="mt-4 max-w-[640px] text-base leading-[1.55] text-foreground/75">
+          {lang === "id"
+            ? "Susun ringkasan kebutuhan institusi Anda di bawah ini untuk langsung dikirim melalui WhatsApp, email, atau disalin untuk rapat awal (data kontak saat ini menggunakan placeholder dummy)."
+            : "Draft your initial project brief below to open directly via WhatsApp, email, or clipboard (contact endpoints currently use dummy placeholders)."}
+        </p>
+      </div>
+
+      <div className="grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12">
+        {/* Interactive Consultation Brief Builder */}
+        <div className="bg-background p-6 lg:col-span-7 lg:p-8">
+          <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">
+            {lang === "id" ? "Penyusun Ringkasan Konsultasi" : "Consultation Brief Builder"}
+          </h2>
+
+          <div className="mt-6 space-y-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="font-mono text-[11px] uppercase text-foreground/60">
+                  {lang === "id" ? "Nama Anda" : "Your Name"}
+                </span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={lang === "id" ? "Misal: Ust. Ahmad / Budi" : "e.g. Ahmad / Sarah"}
+                  className="mt-1.5 h-10 w-full rounded-md border border-hairline bg-card px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </label>
+
+              <label className="block">
+                <span className="font-mono text-[11px] uppercase text-foreground/60">
+                  {lang === "id" ? "Institusi / UMKM" : "Organization / MSME"}
+                </span>
+                <input
+                  type="text"
+                  value={org}
+                  onChange={(e) => setOrg(e.target.value)}
+                  placeholder={lang === "id" ? "Misal: Pondok Pesantren / Toko" : "e.g. Boarding School / Company"}
+                  className="mt-1.5 h-10 w-full rounded-md border border-hairline bg-card px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                />
+              </label>
+            </div>
+
+            <div>
+              <span className="font-mono text-[11px] uppercase text-foreground/60">
+                {lang === "id" ? "Sektor Organisasi" : "Sector"}
+              </span>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {[
+                  { id: "Pendidikan", en: "Education" },
+                  { id: "UMKM", en: "MSME" },
+                  { id: "Filantropi", en: "Philanthropy" },
+                ].map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSector(s.id)}
+                    className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      sector === s.id
+                        ? "border-foreground bg-primary text-primary-foreground"
+                        : "border-hairline bg-card text-foreground/75"
+                    }`}
+                  >
+                    {lang === "id" ? s.id : s.en}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span className="font-mono text-[11px] uppercase text-foreground/60">
+                {lang === "id" ? "Pilih Layanan yang Dibutuhkan" : "Select Needed Services"}
+              </span>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {SERVICES.map((srv) => {
+                  const title = srv.title.id;
+                  const active = selectedServices.includes(title);
+                  return (
+                    <button
+                      key={srv.slug}
+                      type="button"
+                      onClick={() => toggleService(title)}
+                      className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                        active
+                          ? "border-foreground bg-brand text-brand-foreground"
+                          : "border-hairline bg-card text-foreground/75"
+                      }`}
+                    >
+                      {srv.num} · {srv.shortTitle[lang]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="block">
+              <span className="font-mono text-[11px] uppercase text-foreground/60">
+                {lang === "id" ? "Ceritakan Masalah atau Target Anda" : "Describe Your Goal or Challenge"}
+              </span>
+              <textarea
+                rows={4}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder={
+                  lang === "id"
+                    ? "Misal: Butuh sistem PPDB online, penataan Wi-Fi asrama, dan pelatihan AI untuk guru..."
+                    : "e.g. We need an online admissions portal, dormitory Wi-Fi setup, and AI training..."
+                }
+                className="mt-1.5 w-full rounded-md border border-hairline bg-card p-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              />
+            </label>
+
+            {/* Static-Safe Dispatch Actions */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground"
+              >
+                <MessageSquare className="size-3.5 text-brand" />
+                {lang === "id" ? "Kirim via WhatsApp" : "Send via WhatsApp"}
+              </a>
+              <a
+                href={mailLink}
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-hairline bg-card px-4 text-xs font-medium text-foreground hover:bg-accent"
+              >
+                <Mail className="size-3.5" />
+                {lang === "id" ? "Buka Draft Email" : "Open Email Draft"}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-hairline bg-background px-4 text-xs font-medium text-foreground hover:bg-accent"
+              >
+                {copied ? <Check className="size-3.5 text-pos" /> : <Copy className="size-3.5" />}
+                {copied
+                  ? lang === "id"
+                    ? "Tersalin!"
+                    : "Copied!"
+                  : lang === "id"
+                  ? "Salin Ringkasan"
+                  : "Copy Brief"}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Dummy Contact Details + Live 3D Preview */}
+        <div className="flex min-w-0 flex-col justify-between bg-card p-6 lg:col-span-5 lg:p-8">
+          <div className="space-y-5">
+            <div className="flex items-center justify-between border-b border-hairline pb-3">
+              <h2 className="text-base font-medium text-foreground">
+                {lang === "id" ? "Kanal Resmi (Dummy)" : "Official Channels (Dummy)"}
+              </h2>
+              <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
+                PLACEHOLDER
+              </span>
+            </div>
+
+            <div className="space-y-4 text-sm">
+              <div>
+                <p className="font-mono text-[10px] uppercase text-foreground/50">
+                  {lang === "id" ? "ALAMAT KANTOR" : "OFFICE ADDRESS"}
+                </p>
+                <p className="mt-1 text-foreground">{SITE_INFO.contact.address[lang]}</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase text-foreground/50">WHATSAPP</p>
+                <p className="mt-1 font-mono text-foreground">{SITE_INFO.contact.whatsappDisplay}</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase text-foreground/50">EMAIL</p>
+                <p className="mt-1 font-mono text-foreground">{SITE_INFO.contact.email}</p>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase text-foreground/50">
+                  {lang === "id" ? "JAM OPERASIONAL" : "HOURS"}
+                </p>
+                <p className="mt-1 text-foreground/80">{SITE_INFO.contact.hours[lang]}</p>
+              </div>
+            </div>
+          </div>
+
+          <SpatialCard3D maxTilt={4} className="mt-8 rounded-lg">
+            <div className="rounded-lg border border-hairline bg-[#111111] p-4 text-white">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-brand">
+                {lang === "id" ? "Pratinjau Pesan" : "Message Preview"}
+              </p>
+              <pre className="mt-2 whitespace-pre-wrap font-mono text-[11px] leading-[1.5] text-white/85">
+                {formattedBrief}
+              </pre>
+            </div>
+          </SpatialCard3D>
+        </div>
+      </div>
+
+      {/* 3D Delivery Architecture + 7-Step Flow */}
+      <div className="px-4 pt-12 sm:px-6 lg:px-8">
+        <ParallaxLayer range={14}>
+          <ParallaxSectionReveal>
+            <ArchStack3D context="contact" />
+          </ParallaxSectionReveal>
+        </ParallaxLayer>
+      </div>
+
+      <div className="px-4 pt-12 sm:px-6 lg:px-8">
+        <h2 className="text-xl font-medium tracking-[-0.02em] text-foreground">
+          {lang === "id" ? "Alur Kerja Sama 7 Tahap" : "7-Stage Collaboration Workflow"}
+        </h2>
+        <div className="mt-5 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {WORKFLOW_STEPS.map((st) => (
+            <div key={st.step} className="bg-background p-5">
+              <span className="font-mono text-xs text-foreground/45">{st.step}</span>
+              <h3 className="mt-2 text-sm font-medium text-foreground">{st.title[lang]}</h3>
+              <p className="mt-1.5 text-xs leading-[1.45] text-foreground/70">{st.desc[lang]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

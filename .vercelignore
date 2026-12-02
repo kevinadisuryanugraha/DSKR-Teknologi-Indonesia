@@ -1,0 +1,11 @@
+referensi/
+website/node_modules/
+website/.next/
+website/out/
+.git/
+_bmad/
+_bmad-output/
+dokumen-internal.html
+source/*.pdf
+source/*.txt
+source/logo/
