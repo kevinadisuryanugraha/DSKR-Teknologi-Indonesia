@@ -17,17 +17,17 @@ export default function LayananPage() {
     <div className="pt-28 pb-16">
       <div className="px-4 pb-10 sm:px-6 lg:px-8">
         <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
-          {lang === "id" ? "05 · PRODUK & LAYANAN" : "05 · PRODUCTS & SERVICES"}
+          {lang === "id" ? "EKOSISTEM 7 LAYANAN IT" : "7 CORE IT CAPABILITIES"}
         </span>
         <h1 className="mt-5 max-w-[820px] text-[clamp(2.2rem,4.5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
           {lang === "id"
-            ? "Tujuh kategori layanan IT dalam satu kemitraan."
-            : "Seven integrated IT service categories under one roof."}
+            ? "Tujuh kapabilitas IT dalam satu komando eksekusi."
+            : "Seven core IT disciplines under single-point accountability."}
         </h1>
-        <p className="mt-5 max-w-[620px] text-base leading-[1.55] text-foreground/75">
+        <p className="mt-5 max-w-[640px] text-base leading-[1.55] text-foreground/75">
           {lang === "id"
-            ? "Setiap kategori dapat digunakan secara terpisah maupun digabungkan menjadi solusi menyeluruh bagi institusi pendidikan, UMKM, dan lembaga filantropi."
-            : "Each category works standalone or combined into an end-to-end technology ecosystem for schools, MSMEs, and nonprofits."}
+            ? "Gunakan satu layanan prioritas atau gabungkan aplikasi custom, jaringan, hardware, AI, hingga pelatihan tim menjadi ekosistem utuh yang siap beroperasi."
+            : "Engage one priority discipline or unify custom software, networking, hardware, AI, and staff training into one coherent architecture."}
         </p>
 
         <ParallaxSectionReveal className="mt-8 space-y-4">

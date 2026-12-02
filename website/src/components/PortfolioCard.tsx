@@ -93,7 +93,7 @@ export function PortfolioCard({
             <span className="truncate">{project.domain}</span>
           </span>
           <span className="shrink-0 font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4">
-            {lang === "id" ? "Buka Halaman" : "Open Site"}
+            {lang === "id" ? "Kunjungi Langsung" : "Open Live Site"}
           </span>
         </div>
       </a>

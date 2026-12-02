@@ -42,17 +42,17 @@ export default function PortofolioPage() {
     <div className="pt-28 pb-16">
       <div className="px-4 pb-8 sm:px-6 lg:px-8">
         <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
-          {lang === "id" ? "09 · PORTOFOLIO PENDIRI" : "09 · FOUNDER PORTFOLIO"}
+          {lang === "id" ? "REKAM JEJAK PRODUKSI · 27 KARYA" : "PRODUCTION TRACK RECORD · 27 WORKS"}
         </span>
         <h1 className="mt-5 max-w-[820px] text-[clamp(2.2rem,4.5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
           {lang === "id"
-            ? "27 karya langsung. Semua bisa Anda periksa."
-            : "27 live projects. Click through every one."}
+            ? "27 situs & sistem produksi. Buka dan uji langsung."
+            : "27 live web platforms and systems. Open and inspect every one."}
         </h1>
         <p className="mt-4 max-w-[660px] text-base leading-[1.55] text-foreground/75">
           {lang === "id"
-            ? "Kumpulan proyek pengembangan sistem informasi, website, kecerdasan buatan, dan infrastruktur digital dari rekam jejak profesional para pendiri DSKR."
-            : "Curated web platforms, institutional systems, and emerging-tech builds from the professional track record of DSKR's founders."}
+            ? "Kumpulan implementasi web, portal pendidikan, aplikasi manajemen operasional, AI, dan infrastruktur dari pengalaman profesional para pendiri DSKR."
+            : "Curated web platforms, institutional portals, enterprise management apps, and emerging-tech builds from DSKR founders' professional track record."}
         </p>
 
         {/* Honest Claim Boundary Notice */}

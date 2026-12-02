@@ -81,12 +81,12 @@ export default function KontakPage() {
     <div className="pt-28 pb-16">
       <div className="px-4 pb-10 sm:px-6 lg:px-8">
         <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
-          {lang === "id" ? "10–11 · KONSULTASI & KONTAK" : "10–11 · CONSULTATION & CONTACT"}
+          {lang === "id" ? "TAHAP 01 · KONSULTASI PROYEK" : "STAGE 01 · PROJECT CONSULTATION"}
         </span>
         <h1 className="mt-5 max-w-[820px] text-[clamp(2.2rem,4.5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
           {lang === "id"
-            ? "Mulai dari percakapan, bukan penawaran kaku."
-            : "Start with a conversation, not a rigid quote."}
+            ? "Petakan kebutuhan teknis Anda dalam satu sesi terarah."
+            : "Map your technical scope in one focused consultation."}
         </h1>
         <p className="mt-4 max-w-[640px] text-base leading-[1.55] text-foreground/75">
           {lang === "id"

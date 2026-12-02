@@ -332,12 +332,12 @@ export function HomeBottomSections() {
       {/* SECTION 6: PROOF IN PRODUCTION — CURATED FEATURED 9 + 27 PORTFOLIO CATALOG (#portfolio) */}
       <section id="portfolio" className="bg-background pt-24 lg:pt-36">
         <SectionHeader
-          line1={lang === "id" ? "Karya nyata di lapangan," : "Proven in production,"}
-          line2={lang === "id" ? "semua bisa Anda periksa" : "verifiable live work"}
+          line1={lang === "id" ? "Rekam jejak produksi" : "Proven in production,"}
+          line2={lang === "id" ? "yang dapat Anda uji langsung" : "verifiable live work"}
           description={
             lang === "id"
-              ? "Tinjau pratinjau halaman langsung dari rekam jejak profesional para pendiri DSKR. Pilih tampilan unggulan (9) atau buka seluruh 27 proyek."
-              : "Inspect live webpage previews from DSKR founders' professional track record—curated highlights (9) or expand all 27 live links."
+              ? "Tinjau pratinjau antarmuka langsung dari karya profesional para pendiri DSKR. Mulai dari 9 sorotan sektoral atau buka seluruh 27 proyek aktif."
+              : "Inspect live webpage previews from DSKR founders' professional track record—curated highlights (9) or expand all 27 live works."
           }
         />
 
@@ -615,7 +615,7 @@ export function HomeBottomSections() {
                             : "border border-hairline bg-card text-foreground hover:bg-accent"
                         }`}
                       >
-                        {lang === "id" ? "Ajukan Konsultasi Skema Ini →" : "Request Scope Consultation →"}
+                        {lang === "id" ? "Susun Proposal Skema Ini →" : "Scope This Partnership →"}
                       </Link>
                     </div>
                   </SpatialCard3D>

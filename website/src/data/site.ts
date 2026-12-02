@@ -47,8 +47,8 @@ export const SITE_INFO = {
     en: "One Partner, All IT Solutions.",
   },
   subTagline: {
-    id: "One-Stop IT Solution Provider untuk Pendidikan, UMKM, dan Lembaga Filantropi di Indonesia.",
-    en: "One-Stop IT Solution Provider for Education, MSMEs, and Philanthropic Institutions across Indonesia.",
+    id: "Kami merancang sistem custom, menata infrastruktur jaringan dan server, hingga melatih staf Anda—dalam satu kemitraan yang akuntabel dari hulu ke hilir.",
+    en: "We engineer custom software, harden network and server infrastructure, and train your operational teams—under one accountable engineering partnership.",
   },
   contact: {
     address: {
@@ -74,47 +74,47 @@ export const SERVICES: ServiceItem[] = [
       id: "Custom System Development",
       en: "Custom System Development",
     },
-    shortTitle: { id: "Custom System", en: "Custom Systems" },
+    shortTitle: { id: "Sistem Custom", en: "Custom Systems" },
     tagline: {
-      id: "Website, aplikasi, dan sistem informasi berbasis proyek khusus.",
-      en: "Bespoke websites, web apps, and institutional information systems.",
+      id: "Sistem informasi dan aplikasi kerja khusus yang mengikuti alur unik institusi Anda—bukan sebaliknya.",
+      en: "Bespoke information systems and apps built around your institution's real workflow.",
     },
     summary: {
-      id: "Pengembangan website, aplikasi, dan sistem informasi berbasis proyek (custom project) yang dirancang sesuai kebutuhan, karakteristik, dan proses bisnis masing-masing pelanggan, lengkap dengan dukungan teknis berkelanjutan.",
-      en: "Project-based websites, applications, and information systems tailored to your organization's workflow and operational goals, backed by continuous technical support.",
+      id: "Alih-alih memaksa tim Anda beradaptasi dengan software kaku, kami merancang portal publik, PPDB, CBT, HRIS, hingga dashboard operasional dari nol mengikuti tata kelola lembaga, lengkap dengan dokumentasi dan dukungan pasca-rilis.",
+      en: "Instead of forcing teams into rigid off-the-shelf software, we engineer public portals, admissions, CBT, HRIS, and operational dashboards tailored to your governance with full documentation and post-launch support.",
     },
     subItems: [
       {
-        name: "Institutional & Corporate Web",
+        name: "Portal Institusi & Profil Bisnis",
         desc: {
-          id: "Portal profil resmi sekolah, pesantren, UMKM, dan lembaga sosial dengan performa cepat dan SEO rapi.",
-          en: "Fast, SEO-ready institutional portals for schools, boarding schools, MSMEs, and nonprofits.",
+          id: "Website resmi sekolah, pesantren, UMKM, dan lembaga sosial dengan struktur SEO rapi dan performa muat cepat.",
+          en: "Credible institutional portals for schools, MSMEs, and nonprofits engineered for speed and clean SEO.",
         },
       },
       {
-        name: "Academic & Operational Systems",
+        name: "Sistem Akademik & Operasional",
         desc: {
-          id: "Sistem PPDB, CBT, monitoring ibadah & konsumsi santri, HRIS, inventaris, dan manajemen kas.",
-          en: "Admissions, CBT, student monitoring, HRIS, inventory, and cash-flow management systems.",
+          id: "Platform PPDB online, CBT, monitoring ibadah & konsumsi santri, HRIS kepegawaian, inventaris, serta manajemen kas.",
+          en: "Admissions, CBT assessments, boarding-school tracking, HRIS, inventory, and cash-flow control systems.",
         },
       },
       {
-        name: "Continuous Maintenance",
+        name: "Pemeliharaan & Evolusi Sistem",
         desc: {
-          id: "Pembaruan fitur, perbaikan bug, dan pendampingan teknis setelah sistem berjalan.",
-          en: "Feature iteration, bug fixes, and ongoing technical support post-launch.",
+          id: "Pembaruan fitur berkala, penanganan bug cepat, dan penyesuaian modul seiring pertumbuhan organisasi.",
+          en: "Continuous feature updates, rapid fixes, and modular expansion as your organization scales.",
         },
       },
     ],
     fits: [
       { id: "Sekolah, Madrasah & Pesantren", en: "Schools & Islamic Boarding Schools" },
-      { id: "UMKM yang butuh sistem operasional spesifik", en: "MSMEs needing tailored workflows" },
-      { id: "Yayasan & Lembaga Amil Zakat", en: "Foundations & Zakat Institutions" },
+      { id: "UMKM dengan alur operasional khusus", en: "MSMEs needing tailored workflows" },
+      { id: "Yayasan, DKM & Lembaga Amil Zakat", en: "Foundations & Zakat Institutions" },
     ],
     deliverables: [
-      { id: "Analisis kebutuhan & arsitektur sistem", en: "Requirements brief & system architecture" },
-      { id: "Aplikasi web/mobile siap produksi", en: "Production-ready web/mobile application" },
-      { id: "Dokumentasi & pelatihan operator", en: "Operator documentation & onboarding" },
+      { id: "Dokumen analisis kebutuhan & arsitektur sistem", en: "Requirements brief & system architecture" },
+      { id: "Aplikasi web siap produksi & teruji", en: "Production-tested web application" },
+      { id: "Dokumentasi teknis & pelatihan operator", en: "Technical documentation & operator training" },
     ],
     codeSnippetTitle: "system-blueprint.json",
     codeSnippet: `{
@@ -131,40 +131,40 @@ export const SERVICES: ServiceItem[] = [
       id: "IT Training & Development",
       en: "IT Training & Development",
     },
-    shortTitle: { id: "IT Training", en: "IT Training" },
+    shortTitle: { id: "Pelatihan IT & AI", en: "IT & AI Training" },
     tagline: {
-      id: "Peningkatan kecakapan AI dan penguasaan sistem untuk tim Anda.",
-      en: "Practical AI literacy and system adoption training for your staff.",
+      id: "Menutup kesenjangan adopsi agar teknologi benar-benar dipakai tim Anda di lapangan.",
+      en: "Closing adoption gaps so your staff actually run every system smoothly.",
     },
     summary: {
-      id: "Menjembatani kesenjangan literasi digital melalui pelatihan pemanfaatan AI terapan dan pendampingan pengoperasian sistem agar investasi teknologi langsung berdampak pada produktivitas tim.",
-      en: "Bridging the digital capability gap through applied AI training and hands-on system onboarding so every software investment drives measurable productivity.",
+      id: "Investasi digital gagal ketika staf kembali bekerja manual. Kami melatih guru, admin, dan staf operasional menguasai pemanfaatan AI serta SOP sistem baru melalui praktik langsung berbasis tugas harian mereka.",
+      en: "Digital investments fail when staff revert to spreadsheets. We train teachers, admins, and operations teams on applied AI and new system SOPs through hands-on daily workflow workshops.",
     },
     subItems: [
       {
-        name: "AI Training",
+        name: "Pelatihan AI Terapan (AI Training)",
         desc: {
-          id: "Pelatihan pemanfaatan kecerdasan buatan (AI) untuk meningkatkan produktivitas guru, admin, dan staf usaha.",
-          en: "Practical AI productivity training for educators, admins, and operations teams.",
+          id: "Pemanfaatan kecerdasan buatan untuk penyusunan materi ajar, ringkasan administrasi, dan efisiensi kerja harian.",
+          en: "Applied AI workshops for lesson preparation, admin summaries, and daily operational productivity.",
         },
       },
       {
-        name: "System Training",
+        name: "Pelatihan Operator Sistem (System Training)",
         desc: {
-          id: "Pelatihan penggunaan dan pengoperasian sistem yang dikembangkan DSKR agar dimanfaatkan secara optimal.",
-          en: "Hands-on training for systems built by DSKR to ensure smooth daily adoption.",
+          id: "Pendampingan intensif penggunaan aplikasi yang dibangun DSKR agar transisi menuju sistem berjalan mulus.",
+          en: "Hands-on operator onboarding for systems engineered by DSKR to prevent manual fallbacks.",
         },
       },
     ],
     fits: [
-      { id: "Guru & tenaga kependidikan", en: "Teachers & school administrators" },
-      { id: "Tim operasional UMKM", en: "MSME operational teams" },
-      { id: "Pengelola program lembaga filantropi", en: "Nonprofit program managers" },
+      { id: "Guru, pembina asrama & tata usaha", en: "Teachers, mentors & school administrators" },
+      { id: "Tim admin, gudang & operasional UMKM", en: "MSME admin, inventory & ops teams" },
+      { id: "Pengelola program lembaga filantropi", en: "Nonprofit program coordinators" },
     ],
     deliverables: [
-      { id: "Modul pelatihan kontekstual sesuai peran", en: "Role-specific training modules" },
-      { id: "Sesi praktik langsung & evaluasi", en: "Live workshop & capability check" },
-      { id: "Panduan ringkas & rekaman SOP", en: "Quick-reference SOP & guides" },
+      { id: "Kurikulum praktik sesuai peran pengguna", en: "Role-specific workshop curriculum" },
+      { id: "Sesi praktik langsung & evaluasi operator", en: "Live hands-on session & readiness check" },
+      { id: "Panduan ringkas & dokumen SOP operasional", en: "Quick-reference SOP & operator guide" },
     ],
     codeSnippetTitle: "training-curriculum.yaml",
     codeSnippet: `track: "AI & System Adoption"
@@ -182,59 +182,59 @@ sessions:
     },
     shortTitle: { id: "Infrastruktur IT", en: "IT Infrastructure" },
     tagline: {
-      id: "Jaringan, server lokal, CCTV, pemeliharaan, dan keamanan siber.",
-      en: "Networks, local servers, surveillance, maintenance, and network security.",
+      id: "Menghilangkan jaringan lambat, titik buta Wi-Fi, dan celah keamanan akses.",
+      en: "Eliminating slow networks, Wi-Fi dead zones, and unguarded access points.",
     },
     summary: {
-      id: "Perencanaan, instalasi, pengamanan, dan pemeliharaan infrastruktur jaringan serta server fisik agar operasional kampus, kantor, dan pesantren berjalan stabil tanpa gangguan.",
-      en: "End-to-end design, deployment, security hardening, and maintenance of local networks and servers for reliable daily operations.",
+      id: "Jaringan tidak stabil dan kabel berantakan melumpuhkan produktivitas harian. Kami merancang topologi LAN/Wi-Fi, segmentasi VLAN, firewall, CCTV, hingga server lokal yang rapi, berlabel, dan siap beroperasi jangka panjang.",
+      en: "Unstable networks stall daily operations. We architect LAN/Wi-Fi coverage, VLAN segmentation, firewall hardening, CCTV surveillance, and on-premise servers with labeled cabling and maintenance discipline.",
     },
     subItems: [
       {
-        name: "Network Infrastructure",
+        name: "Arsitektur Jaringan (LAN & Wi-Fi)",
         desc: {
-          id: "Perencanaan, instalasi, dan konfigurasi jaringan LAN, Wi-Fi, serta konektivitas internet.",
-          en: "LAN, enterprise Wi-Fi, and multi-area internet connectivity architecture.",
+          id: "Perencanaan jangkauan, penataan jalur kabel rapi, dan optimasi konektivitas antargedung.",
+          en: "Structured cabling, coverage planning, and reliable multi-building connectivity.",
         },
       },
       {
-        name: "CCTV & Surveillance",
+        name: "CCTV & Sistem Pengawasan",
         desc: {
-          id: "Pengadaan, instalasi, dan konfigurasi sistem pengawasan berbasis CCTV.",
-          en: "End-to-end CCTV monitoring deployment and NVR configuration.",
+          id: "Pengadaan, instalasi kamera, dan konfigurasi NVR terpusat untuk keamanan area operasional.",
+          en: "End-to-end IP-CCTV deployment and centralized NVR monitoring setup.",
         },
       },
       {
-        name: "Server Infrastructure",
+        name: "Infrastruktur Server Lokal",
         desc: {
-          id: "Instalasi, konfigurasi, dan pengembangan infrastruktur server lokal maupun virtualisasi.",
-          en: "On-premise server provisioning, virtualization, and storage setup.",
+          id: "Instalasi server fisik, virtualisasi internal, dan manajemen penyimpanan terpusat.",
+          en: "On-premise server provisioning, virtualization, and shared storage control.",
         },
       },
       {
-        name: "IT Maintenance",
+        name: "Pemeliharaan Berkala (IT Maintenance)",
         desc: {
-          id: "Pemeliharaan berkala dan perbaikan infrastruktur teknologi informasi.",
-          en: "Preventive maintenance and rapid troubleshooting for IT infrastructure.",
+          id: "Inspeksi rutin, pembersihan konfigurasi, dan perbaikan cepat saat terjadi kendala fisik.",
+          en: "Preventive inspections and rapid troubleshooting for hardware and network faults.",
         },
       },
       {
-        name: "Network Security",
+        name: "Keamanan Jaringan (Network Security)",
         desc: {
-          id: "Penerapan sistem pengamanan jaringan dan segmentasi akses infrastruktur IT.",
-          en: "Firewall policies, VLAN segmentation, and infrastructure security controls.",
+          id: "Segmentasi akses berbasis VLAN, kebijakan firewall, dan penyaringan trafik mencurigakan.",
+          en: "VLAN access isolation, firewall policies, and traffic filtering controls.",
         },
       },
     ],
     fits: [
       { id: "Sekolah & pesantren multi-gedung", en: "Multi-building schools & campuses" },
-      { id: "Kantor operasional UMKM", en: "Growing business offices" },
+      { id: "Kantor operasional & cabang UMKM", en: "Growing business offices & branches" },
       { id: "Pusat layanan & gudang logistik", en: "Service hubs & warehouses" },
     ],
     deliverables: [
-      { id: "Topologi jaringan & rencana titik akses", en: "Network topology & coverage plan" },
-      { id: "Instalasi rapi, pelabelan & dokumentasi", en: "Structured cabling, labeling & docs" },
-      { id: "Jadwal maintenance & monitoring", en: "Maintenance schedule & health check" },
+      { id: "Peta topologi jaringan & titik akses", en: "Network topology & access-point map" },
+      { id: "Instalasi rapi, pelabelan kabel & port", en: "Labeled cabling & documented ports" },
+      { id: "Jadwal pemeliharaan & baseline keamanan", en: "Maintenance schedule & security baseline" },
     ],
     codeSnippetTitle: "infra-topology.conf",
     codeSnippet: `[network]
@@ -251,73 +251,73 @@ surveillance = "IP-CCTV + NVR Redundant"`,
     },
     shortTitle: { id: "Pengadaan Hardware", en: "Hardware" },
     tagline: {
-      id: "Pengadaan perangkat IT tepat spesifikasi siap pakai di lokasi.",
-      en: "Specification-matched IT hardware sourcing and ready-to-use deployment.",
+      id: "Mencegah salah beli spesifikasi atau pemborosan anggaran perangkat kerja dan ruang kelas.",
+      en: "Preventing mismatched specs and wasted IT budgets across offices and classrooms.",
     },
     summary: {
-      id: "Pengadaan perangkat keras teknologi informasi yang disesuaikan dengan kebutuhan riil, anggaran, dan spesifikasi teknis pelanggan—mulai dari komputer kerja hingga perangkat pembelajaran interaktif.",
-      en: "Tailored hardware sourcing aligned with real workload requirements and budget—from workstations to smart classroom displays.",
+      id: "Pengadaan perangkat keras berbasis evaluasi beban kerja nyata—mulai dari workstation, server fisik, perangkat jaringan, hingga interactive smartboard bergaransi resmi yang datang terkonfigurasi dan siap pakai.",
+      en: "Workload-calibrated IT hardware procurement—from workstations and rack servers to networking gear and smartboards delivered pre-configured and warranty-backed.",
     },
     subItems: [
       {
-        name: "Computing Devices",
+        name: "Perangkat Komputasi Kerja",
         desc: {
-          id: "Komputer desktop, laptop kerja, dan workstation.",
-          en: "Desktop PCs, laptops, and performance workstations.",
+          id: "Komputer desktop, laptop admin, dan workstation dengan rasio performa-harga terukur.",
+          en: "Desktops, staff laptops, and workstations matched to real workload profiles.",
         },
       },
       {
-        name: "Server & Storage",
+        name: "Server & Penyimpanan Data",
         desc: {
-          id: "Server fisik, NAS, dan perangkat penyimpanan data.",
-          en: "Rack/tower servers, NAS, and enterprise storage.",
+          id: "Server rack/tower, NAS backup lokal, serta komponen penyimpanan berkeandalan tinggi.",
+          en: "Physical rack/tower servers, NAS units, and redundant storage drives.",
         },
       },
       {
-        name: "Networking Devices",
+        name: "Perangkat Jaringan Enterprise",
         desc: {
-          id: "Router, managed switch, access point, dan perangkat jaringan.",
-          en: "Routers, managed switches, and enterprise access points.",
+          id: "Router, managed switch, access point, dan perlengkapan rak jaringan terstandar.",
+          en: "Routers, managed switches, enterprise access points, and rack gear.",
         },
       },
       {
-        name: "Security Devices",
+        name: "Perangkat Keamanan Fisik",
         desc: {
-          id: "CCTV, NVR, DVR, dan perangkat keamanan fisik.",
-          en: "CCTV cameras, NVRs, DVRs, and physical security gear.",
+          id: "Kamera CCTV, unit NVR/DVR, dan perangkat pencatatan pengawasan area.",
+          en: "IP/analog cameras, NVRs, DVRs, and physical access hardware.",
         },
       },
       {
-        name: "Peripheral Devices",
+        name: "Periferal & Perlengkapan Kantor",
         desc: {
-          id: "Printer, scanner, monitor, dan perangkat pendukung kerja.",
-          en: "Printers, scanners, monitors, and office peripherals.",
+          id: "Printer, scanner dokumen, monitor kerja, dan perangkat penunjang administrasi.",
+          en: "Printers, high-speed scanners, monitors, and daily office peripherals.",
         },
       },
       {
-        name: "Educational Technology",
+        name: "Teknologi Kelas Digital",
         desc: {
-          id: "Proyektor, smart board, interactive flat panel, dan perangkat pembelajaran digital.",
-          en: "Projectors, smart boards, and interactive classroom panels.",
+          id: "Proyektor, smart board, dan interactive flat panel untuk pembelajaran modern.",
+          en: "Projectors, smart boards, and interactive classroom flat panels.",
         },
       },
       {
-        name: "Power & Supporting Equipment",
+        name: "Daya Cadangan & Pelengkap",
         desc: {
-          id: "UPS, rack server, dan perangkat pendukung infrastruktur IT.",
-          en: "UPS backup power, server racks, and mounting hardware.",
+          id: "UPS pelindung lonjakan listrik, rack server, dan manajemen kelistrikan ruang IT.",
+          en: "UPS backup power units, cabinets, and power distribution equipment.",
         },
       },
     ],
     fits: [
-      { id: "Laboratorium komputer & kelas digital", en: "Computer labs & smart classrooms" },
+      { id: "Laboratorium komputer & ruang kelas digital", en: "Computer labs & smart classrooms" },
       { id: "Peremajaan perangkat kantor & admin", en: "Office & administrative upgrades" },
       { id: "Pembangunan ruang server internal", en: "In-house server room builds" },
     ],
     deliverables: [
-      { id: "Rekomendasi spesifikasi & perbandingan unit", en: "Spec sheet & unit comparison" },
-      { id: "Pengadaan unit bergaransi resmi", en: "Warranty-backed hardware delivery" },
-      { id: "Instalasi awal & uji fungsi di lokasi", en: "On-site setup & acceptance check" },
+      { id: "Matriks perbandingan spesifikasi & RAB unit", en: "Spec sheet & unit cost comparison" },
+      { id: "Pengadaan perangkat bergaransi resmi", en: "Official warranty-backed delivery" },
+      { id: "Konfigurasi awal & uji fungsi di lokasi", en: "On-site setup & acceptance test" },
     ],
     codeSnippetTitle: "procurement-bom.csv",
     codeSnippet: `item,category,status
@@ -334,73 +334,73 @@ Interactive Flat Panel,Educational Technology,Installed`,
     },
     shortTitle: { id: "Domain & Hosting", en: "Domain & Hosting" },
     tagline: {
-      id: "Identitas domain resmi, cloud VPS, email bisnis, dan migrasi aman.",
-      en: "Official domains, cloud VPS, business email, SSL, and seamless migrations.",
+      id: "Menjaga identitas resmi institusi, performa cloud VPS, dan keamanan email bisnis tanpa henti.",
+      en: "Securing official institutional domains, cloud VPS speed, and branded email reliability.",
     },
     summary: {
-      id: "Pengelolaan penuh fondasi kehadiran digital institusi Anda: registrasi domain resmi (.sch.id, .or.id, .co.id, .id), web hosting, VPS cloud, email institusi, SSL, hingga migrasi tanpa downtime.",
-      en: "Complete management of your digital foundation: official domain registration, web hosting, cloud VPS, branded email, SSL, and zero-stress migrations.",
+      id: "Mengamankan nama domain resmi (.sch.id, .or.id, .co.id), migrasi server lama tanpa gangguan operasional, sertifikat HTTPS otomatis, hingga konfigurasi email institusi dengan kontrol akses tetap dimiliki klien.",
+      en: "Full stewardship of official domains, zero-downtime migrations, cloud VPS provisioning, HTTPS encryption, and SPF/DKIM institutional email—with credentials always owned by the client.",
     },
     subItems: [
       {
-        name: "Domain Registration",
+        name: "Registrasi Domain Resmi",
         desc: {
-          id: "Pendaftaran, perpanjangan, dan pengelolaan domain resmi.",
-          en: "Registration, renewal, and DNS management for institutional domains.",
+          id: "Pengurusan domain pendidikan, yayasan, dan bisnis (.sch.id, .or.id, .co.id, .id) beserta DNS rapi.",
+          en: "Official institutional domain registration, renewal, and structured DNS setup.",
         },
       },
       {
-        name: "Web Hosting",
+        name: "Web Hosting Terkelola",
         desc: {
-          id: "Penyediaan hosting terkelola untuk website dan aplikasi.",
-          en: "Managed hosting tailored for websites and portals.",
+          id: "Layanan hosting ringan berkecepatan tinggi untuk website profil dan portal informasi.",
+          en: "Managed high-speed hosting tuned for official portals and company websites.",
         },
       },
       {
         name: "Cloud Hosting & VPS",
         desc: {
-          id: "Penyediaan server virtual berbasis cloud dengan sumber daya terukur.",
-          en: "Dedicated-resource cloud VPS for growing applications.",
+          id: "Server virtual dengan sumber daya terisolasi yang siap menahan lonjakan trafik seperti masa PPDB.",
+          en: "Dedicated-resource cloud VPS scaled for seasonal admissions and app peaks.",
         },
       },
       {
-        name: "Business Email",
+        name: "Email Resmi Institusi",
         desc: {
-          id: "Email profesional menggunakan nama domain resmi institusi.",
-          en: "Professional email addresses on your organization's domain.",
+          id: "Alamat email profesional berdomain resmi lengkap dengan proteksi SPF dan DKIM.",
+          en: "Branded organizational email configured with SPF/DKIM deliverability records.",
         },
       },
       {
-        name: "SSL Certificate",
+        name: "Sertifikat Keamanan SSL",
         desc: {
-          id: "Penyediaan dan konfigurasi sertifikat keamanan HTTPS.",
-          en: "Automated SSL/TLS certificate provisioning and renewal.",
+          id: "Enkripsi koneksi HTTPS otomatis guna menjaga kredibilitas dan keamanan pertukaran data.",
+          en: "Automated TLS/SSL encryption keeping every user session verified.",
         },
       },
       {
-        name: "Hosting Management",
+        name: "Pemeliharaan & Backup Rutin",
         desc: {
-          id: "Pengelolaan, pemeliharaan, backup rutin, dan monitoring hosting.",
-          en: "Ongoing management, automated backups, and uptime monitoring.",
+          id: "Pemantauan ketersediaan server, pembaruan keamanan, dan pencadangan data terjadwal.",
+          en: "Uptime monitoring, security patching, and automated backup verification.",
         },
       },
       {
-        name: "Website & Server Migration",
+        name: "Migrasi Website & Server",
         desc: {
-          id: "Migrasi website, aplikasi, dan data antarlayanan hosting maupun server.",
-          en: "Clean migration of websites, apps, and databases across hosts.",
+          id: "Pemindahan file, database, dan DNS dari penyedia lama secara bersih tanpa kehilangan data.",
+          en: "Clean zero-loss migrations across legacy hosts and cloud servers.",
         },
       },
     ],
     fits: [
-      { id: "Institusi yang migrasi dari hosting lama", en: "Organizations migrating legacy hosts" },
+      { id: "Institusi yang pindah dari hosting lambat/bermasalah", en: "Organizations migrating legacy hosts" },
       { id: "Sekolah & yayasan yang butuh email resmi", en: "Schools & nonprofits needing branded mail" },
-      { id: "Aplikasi web dengan trafik musiman (PPDB)", en: "Web apps with seasonal traffic spikes" },
+      { id: "Aplikasi web dengan lonjakan trafik musiman", en: "Apps with seasonal registration spikes" },
     ],
     deliverables: [
-      { id: "Domain & DNS terkonfigurasi SPF/DKIM", en: "Configured DNS with SPF/DKIM" },
-      { id: "Server & SSL aktif dengan backup terjadwal", en: "Live server, SSL & scheduled backups" },
-      { id: "Dokumentasi akses milik klien", en: "Client-owned credential handover" },
+      { id: "Domain & DNS terverifikasi SPF/DKIM", en: "Verified DNS with SPF/DKIM" },
+      { id: "Hosting/VPS aktif beserta backup terjadwal", en: "Active server, SSL & scheduled backups" },
+      { id: "Serah terima penuh akun & kredensial milik klien", en: "Client-owned credential handover" },
     ],
     codeSnippetTitle: "dns-hosting-stack.json",
     codeSnippet: `{
@@ -417,75 +417,75 @@ Interactive Flat Panel,Educational Technology,Installed`,
       id: "AI Integration & API Solutions",
       en: "AI Integration & API Solutions",
     },
-    shortTitle: { id: "AI & API", en: "AI & API" },
+    shortTitle: { id: "AI & Otomasi API", en: "AI & API" },
     tagline: {
-      id: "Integrasi kecerdasan buatan, chatbot pengetahuan internal, dan otomasi API.",
-      en: "Applied AI integration, internal knowledge bases, and API workflow automation.",
+      id: "Memotong bottleneck tanya-jawab berulang dan menyatukan sistem yang sebelumnya terpisah.",
+      en: "Eliminating repetitive admin bottlenecks and connecting siloed software systems.",
     },
     summary: {
-      id: "Menghadirkan kemampuan AI praktis ke dalam sistem dan proses kerja harian—mulai dari chatbot layanan informasi, asisten dokumen internal, hingga integrasi API antaraplikasi.",
-      en: "Embedding practical AI directly into your systems and operations—from service chatbots and document knowledge bases to cross-system API automation.",
+      id: "Kami menghadirkan kecerdasan buatan yang terikat ketat pada SOP resmi lembaga—bukan AI asal jawab—serta membangun API penghubung antaraplikasi pembayaran, database, dan notifikasi operasional.",
+      en: "We deploy AI assistants strictly grounded in your verified institutional SOPs—never guesswork—alongside custom API pipelines unifying payments, databases, and notifications.",
     },
     subItems: [
       {
-        name: "AI Integration",
+        name: "Integrasi AI ke Aplikasi",
         desc: {
-          id: "Integrasi kecerdasan buatan ke dalam aplikasi dan sistem informasi pelanggan.",
-          en: "Integrating AI capabilities directly into existing customer applications.",
+          id: "Menambahkan kemampuan ringkasan, klasifikasi, atau asisten cerdas langsung ke sistem yang sudah ada.",
+          en: "Embedding summarization, classification, and smart assistants into existing apps.",
         },
       },
       {
-        name: "AI Chatbot & Assistant",
+        name: "Chatbot & Asisten Informasi",
         desc: {
-          id: "Pengembangan chatbot dan asisten virtual berbasis AI untuk layanan informasi 24/7.",
-          en: "24/7 AI assistants for admissions, customer inquiries, and internal helpdesks.",
+          id: "Layanan jawab otomatis 24/7 untuk informasi PPDB, layanan pelanggan, maupun helpdesk internal.",
+          en: "24/7 automated information assistants for admissions, support, and internal helpdesks.",
         },
       },
       {
-        name: "Workflow Automation",
+        name: "Otomasi Alur Kerja",
         desc: {
-          id: "Otomasi proses kerja dan aktivitas operasional yang berulang.",
-          en: "Automating repetitive operational workflows and notifications.",
+          id: "Memangkas tugas administratif berulang seperti notifikasi status, rekap formulir, dan sinkronisasi data.",
+          en: "Automating repetitive notifications, form intake routing, and status updates.",
         },
       },
       {
-        name: "API Development",
+        name: "Pengembangan API Custom",
         desc: {
-          id: "Pengembangan API terstruktur sesuai kebutuhan sistem pelanggan.",
-          en: "Custom REST/GraphQL API engineering tailored to your platform.",
+          id: "Membangun antarmuka pertukaran data terstruktur yang aman dan terdokumentasi antarlayanan.",
+          en: "Engineering structured, access-controlled REST/GraphQL API endpoints.",
         },
       },
       {
-        name: "API Integration",
+        name: "Integrasi Pihak Ketiga",
         desc: {
-          id: "Integrasi antarsistem dan aplikasi pihak ketiga (pembayaran, notifikasi, data).",
-          en: "Connecting third-party APIs, payment gateways, and internal databases.",
+          id: "Menghubungkan sistem internal dengan payment gateway, WhatsApp API, maupun aplikasi mitra.",
+          en: "Connecting payment gateways, messaging APIs, and external databases.",
         },
       },
       {
-        name: "AI Knowledge Base",
+        name: "AI Knowledge Base Internal",
         desc: {
-          id: "Pengembangan sistem AI berbasis dokumen, SOP, dan sumber pengetahuan internal institusi.",
-          en: "Document-grounded AI search across institutional SOPs and policies.",
+          id: "Pencarian jawaban instan berbasis arsip dokumen SOP, panduan akademik, dan regulasi lembaga.",
+          en: "Document-grounded internal search across institutional SOPs and handbooks.",
         },
       },
       {
-        name: "Intelligent Data Processing",
+        name: "Pemrosesan Dokumen Cerdas",
         desc: {
-          id: "Pemrosesan, ekstraksi, dan analisis data terstruktur berbasis AI.",
-          en: "AI-assisted document extraction, classification, and reporting.",
+          id: "Ekstraksi serta pengelompokan data formulir dan dokumen administratif secara terstruktur.",
+          en: "Structured AI data extraction and classification from operational forms.",
         },
       },
     ],
     fits: [
-      { id: "Tim admin dengan pertanyaan berulang (PPDB/CS)", en: "Teams handling high-volume inquiries" },
-      { id: "Organisasi yang ingin menyatukan banyak sistem", en: "Organizations unifying siloed tools" },
-      { id: "Bisnis yang ingin otomasi laporan & dokumen", en: "Businesses automating document workflows" },
+      { id: "Tim admin dengan ratusan pertanyaan berulang (PPDB/CS)", en: "Teams handling repetitive inquiry spikes" },
+      { id: "Organisasi yang ingin menyatukan aplikasi terpisah", en: "Organizations unifying siloed tools" },
+      { id: "Usaha yang ingin memangkas input data manual berulang", en: "Businesses reducing duplicate manual entry" },
     ],
     deliverables: [
-      { id: "Endpoint API & dokumentasi integrasi", en: "API endpoints & integration docs" },
-      { id: "Asisten AI berbasis dokumen terkurasi", en: "Curated document-grounded AI assistant" },
-      { id: "Guardrail, logging & kontrol kuota", en: "Guardrails, logging & usage controls" },
+      { id: "Endpoint API terstruktur & dokumentasi lengkap", en: "Documented API endpoints & schema" },
+      { id: "Asisten AI terkurasi berbasis dokumen resmi", en: "Curated document-grounded AI assistant" },
+      { id: "Kontrol batas akses, logging & guardrail jawaban", en: "Access guardrails, logging & quota control" },
     ],
     codeSnippetTitle: "knowledge-query.ts",
     codeSnippet: `const answer = await dskrAI.queryKnowledgeBase({
@@ -503,73 +503,73 @@ Interactive Flat Panel,Educational Technology,Installed`,
     },
     shortTitle: { id: "Server Colocation", en: "Colocation" },
     tagline: {
-      id: "Penempatan server fisik Anda di fasilitas pusat data mitra yang andal.",
-      en: "Physical server placement inside partner data centers with full monitoring.",
+      id: "Menempatkan server fisik Anda di pusat data berdaya cadang agar bebas risiko padam kantor.",
+      en: "Placing physical servers in redundant partner data centers beyond office power risks.",
     },
     summary: {
-      id: "Layanan penempatan dan pengelolaan perangkat server milik pelanggan melalui kerja sama dengan penyedia fasilitas pusat data (data center) pihak ketiga untuk menjamin keandalan daya, pendinginan, dan keamanan fisik.",
-      en: "Colocation and managed hands-on support for your dedicated server hardware inside partner data centers with redundant power, cooling, and physical security.",
+      id: "Ruang kantor biasa rentan padam listrik, panas berlebih, dan gangguan akses fisik. Melalui kerja sama pusat data mitra, kami menampung perangkat server milik Anda dengan pendinginan presisi, pemantauan aktif, dan dukungan Remote Hands.",
+      en: "Standard office closets expose critical servers to outages and heat. Through partner data centers, we house your server hardware with redundant power, precision cooling, active health checks, and Remote Hands support.",
     },
     subItems: [
       {
-        name: "Server Colocation",
+        name: "Penempatan Server Colocation",
         desc: {
-          id: "Penempatan server milik pelanggan pada fasilitas pusat data mitra.",
-          en: "Placement of client-owned servers inside partner data centers.",
+          id: "Penempatan perangkat server milik institusi Anda pada rak fasilitas pusat data mitra tepercaya.",
+          en: "Dedicated housing for client-owned server hardware in partner data center facilities.",
         },
       },
       {
-        name: "Rack Space",
+        name: "Alokasi Ruang Rack",
         desc: {
-          id: "Penyediaan ruang rack (1U/2U/4U atau dedicated) untuk perangkat server.",
-          en: "Dedicated rack unit space tailored to your server chassis.",
+          id: "Pilihan ruang 1U, 2U, 4U, hingga half/full rack sesuai ukuran sasis perangkat.",
+          en: "Flexible 1U/2U/4U or dedicated rack unit allocations matched to chassis size.",
         },
       },
       {
-        name: "Power & Cooling",
+        name: "Daya Cadangan & Pendinginan",
         desc: {
-          id: "Penyediaan daya listrik tercadang dan sistem pendinginan pusat data.",
-          en: "Redundant power feeds and precision data center cooling.",
+          id: "Pasokan listrik tercadang dan sistem tata udara presisi 24 jam standar pusat data.",
+          en: "Redundant power feeds and precision data-center HVAC cooling.",
         },
       },
       {
-        name: "Network Connectivity",
+        name: "Konektivitas Jaringan Stabil",
         desc: {
-          id: "Penyediaan konektivitas jaringan internet berkecepatan stabil.",
-          en: "High-availability data center network uplinks.",
+          id: "Akses uplink pusat data dengan IP publik terdedikasi dan kestabilan trafik tinggi.",
+          en: "High-availability network uplinks with dedicated public IP allocation.",
         },
       },
       {
-        name: "Physical Security",
+        name: "Keamanan Akses Fisik",
         desc: {
-          id: "Pengamanan fisik perangkat server pada fasilitas pusat data.",
-          en: "Controlled physical access and 24/7 facility security.",
+          id: "Kontrol akses fisik terbatas dan pengawasan fasilitas pusat data setiap waktu.",
+          en: "Strict physical access control and round-the-clock facility monitoring.",
         },
       },
       {
-        name: "Server Monitoring",
+        name: "Pemantauan Kesehatan Server",
         desc: {
-          id: "Pemantauan kondisi dan ketersediaan server secara berkala.",
-          en: "Continuous server health and uptime monitoring.",
+          id: "Pengecekan status ketersediaan dan peringatan dini apabila terjadi anomali layanan.",
+          en: "Continuous uptime tracking and proactive anomaly alerts.",
         },
       },
       {
-        name: "Remote Hands Support",
+        name: "Dukungan Remote Hands",
         desc: {
-          id: "Dukungan teknis penanganan perangkat server langsung di lokasi pusat data.",
-          en: "On-site technical assistance inside the data center facility.",
+          id: "Bantuan teknis fisik langsung di lokasi rak pusat data bila server butuh intervensi perangkat keras.",
+          en: "On-site physical rack intervention when hardware maintenance is required.",
         },
       },
     ],
     fits: [
-      { id: "Institusi yang memiliki server fisik sendiri", en: "Institutions owning physical servers" },
-      { id: "Sistem akademik/keuangan butuh uptime tinggi", en: "Mission-critical apps needing uptime" },
-      { id: "Perusahaan yang menghindari beban listrik & ruang server kantor", en: "Teams offloading office power & cooling" },
+      { id: "Institusi yang telah memiliki server fisik sendiri", en: "Institutions owning physical servers" },
+      { id: "Sistem akademik/keuangan dengan beban trafik kritis", en: "Mission-critical apps needing steady uptime" },
+      { id: "Lembaga yang ingin bebas beban listrik & AC ruang server", en: "Teams offloading office power & cooling" },
     ],
     deliverables: [
-      { id: "Alokasi rack, IP publik & konektivitas", en: "Rack allocation, IP & uplink setup" },
-      { id: "Konfigurasi monitoring & alerting", en: "Health monitoring & alert channels" },
-      { id: "Prosedur Remote Hands & eskalasi", en: "Remote Hands & escalation SLA" },
+      { id: "Alokasi rack, IP publik & uplink terkonfigurasi", en: "Configured rack space, IP & uplink" },
+      { id: "Sistem pemantauan aktif & jalur notifikasi", en: "Active health monitoring & alerts" },
+      { id: "Prosedur Remote Hands & eskalasi teknis", en: "Remote Hands & escalation protocol" },
     ],
     codeSnippetTitle: "colocation-spec.yaml",
     codeSnippet: `facility: "Partner Data Center Tier"
@@ -581,29 +581,29 @@ support: "Monitoring + Remote Hands"`,
 
 export const TARGET_MARKETS = [
   {
-    tier: { id: "PRIMARY MARKET", en: "PRIMARY MARKET" },
+    tier: { id: "SEKTOR PENDIDIKAN · SEKOLAH & PESANTREN", en: "EDUCATION · SCHOOLS & BOARDING CAMPUSES" },
     title: { id: "Institusi Pendidikan", en: "Educational Institutions" },
     desc: {
-      id: "Sekolah formal dan nonformal, madrasah, pondok pesantren, perguruan tinggi, hingga lembaga kursus yang membutuhkan digitalisasi akademik dan manajemen.",
-      en: "Formal and non-formal schools, madrasahs, boarding schools, universities, and training centers modernizing academic and campus operations.",
+      id: "Dari PPDB online, ujian CBT, monitoring ibadah dan konsumsi santri, hingga produktivitas guru berbasis AI serta perangkat kelas digital.",
+      en: "From admissions and CBT assessments to boarding-school monitoring, educator AI tools, and smart-classroom hardware.",
     },
     examples: ["KLASSA Edutech", "Sekolah Akhwat Shofiyyah", "CBT System", "SantriMeal AI"],
   },
   {
-    tier: { id: "SECONDARY MARKET", en: "SECONDARY MARKET" },
-    title: { id: "Pelaku UMKM", en: "Micro, Small & Medium Enterprises" },
+    tier: { id: "SEKTOR BISNIS · UMKM & KORPORASI", en: "COMMERCE · GROWING MSMEs & ENTERPRISES" },
+    title: { id: "Pelaku UMKM & Usaha", en: "Growing MSMEs & Businesses" },
     desc: {
-      id: "Pelaku usaha berkembang yang membutuhkan website bisnis kredibel, sistem inventaris, kasir, dan otomasi operasional untuk menaikkan daya saing.",
-      en: "Growing MSMEs seeking credible web presence, inventory workflows, operational apps, and automation to compete effectively.",
+      id: "Dari website profil bisnis berkonversi tinggi, aplikasi HRIS, pengendalian stok gudang, hingga integrasi kasir dan otomasi laporan kerja.",
+      en: "From credible corporate web platforms and HRIS to inventory control, POS workflows, and operational automation.",
     },
     examples: ["Panggonan Resto", "SyariahMas", "Laundry RFID", "Lextera Law Firm"],
   },
   {
-    tier: { id: "TERTIARY MARKET", en: "TERTIARY MARKET" },
+    tier: { id: "SEKTOR SOSIAL · YAYASAN, LAZ & WAKAF", en: "PHILANTHROPY · FOUNDATIONS & NONPROFITS" },
     title: { id: "Lembaga Filantropi", en: "Philanthropic Institutions" },
     desc: {
-      id: "Lembaga amil zakat, lembaga wakaf, yayasan sosial, lembaga kemanusiaan, dan organisasi nirlaba yang mengutamakan transparansi tata kelola dan pelayanan donatur.",
-      en: "Zakat agencies, waqf foundations, social nonprofits, and humanitarian organizations strengthening governance transparency and donor service.",
+      id: "Portal penghimpunan dana terpercaya, sistem administrasi DKM atau wakaf, serta penyajian laporan program yang transparan bagi donatur.",
+      en: "Trusted donor portals, mosque/waqf administrative tools, and transparent program reporting systems.",
     },
     examples: ["Cinta Sedekah", "Bimbingan Islam", "KelolaDKM"],
   },
@@ -617,19 +617,19 @@ export const DIGITAL_BENCHMARKS = [
     sub: { id: "235,26 juta pengguna internet aktif", en: "235.26 million active internet users" },
     barPercent: 82,
     note: {
-      id: "Akses internet sudah sangat luas, namun belum otomatis diikuti kesiapan sistem digital.",
-      en: "Connectivity is widespread, yet institutional digital maturity still lags behind.",
+      id: "Mayoritas institusi sudah terhubung internet, namun administrasi harian masih tertahan di spreadsheet terpisah dan kerja manual.",
+      en: "Internet access is widespread, yet daily administration remains trapped in disconnected spreadsheets and manual steps.",
     },
   },
   {
     source: "IMDI / Databoks",
-    label: { id: "Belum Tertarik Layanan Digital", en: "Low Digital Service Adoption" },
+    label: { id: "Hambatan Adopsi Digital", en: "Digital Adoption Gap" },
     value: "28,02%",
-    sub: { id: "17,74% responden belum memahami aktivitas digital", en: "17.74% unfamiliar with productive digital activities" },
+    sub: { id: "17,74% responden belum memahami aktivitas digital", en: "17.74% unfamiliar with productive digital tools" },
     barPercent: 28,
     note: {
-      id: "Solusi teknologi wajib disertai pelatihan (IT Training) agar benar-benar dipakai tim.",
-      en: "Software without hands-on staff training leads to underutilized systems.",
+      id: "Software tercanggih tetap mangkrak bila operator tidak didampingi. Setiap rilisan DSKR wajib disertai pelatihan praktik langsung.",
+      en: "Even well-built systems go unused without training. Every DSKR rollout closes with hands-on staff onboarding.",
     },
   },
   {
@@ -639,8 +639,8 @@ export const DIGITAL_BENCHMARKS = [
     sub: { id: "Level 2 dari skala 5 kematangan digital", en: "Level 2 out of 5 maturity scale" },
     barPercent: 40,
     note: {
-      id: "Keterbatasan SDM, inovasi, dan kesenjangan kompetensi menuntut mitra pendamping menyeluruh.",
-      en: "Skill and operational gaps require an integrated partner rather than fragmented vendors.",
+      id: "Membagi aplikasi, jaringan, dan perangkat keras ke banyak vendor hanya memicu saling lempar tanggung jawab.",
+      en: "Splitting software, networks, and hardware across fragmented vendors creates accountability blind spots.",
     },
   },
 ];
@@ -648,37 +648,43 @@ export const DIGITAL_BENCHMARKS = [
 export const SECURITY_METRICS = [
   {
     value: "8,85%",
-    label: { id: "Meragukan keamanan data pribadi", en: "Concerned about personal data security" },
+    label: {
+      id: "Menghadapi keraguan atas keamanan data pribadi & akses aplikasi",
+      en: "Concerned over personal data privacy and system access risks",
+    },
   },
   {
     value: "5,55%",
-    label: { id: "Mengkhawatirkan keamanan perangkat", en: "Concerned about device security" },
+    label: {
+      id: "Mengkhawatirkan keamanan perangkat serta kesiapan jaringan operasional",
+      en: "Concerned over hardware resilience and network security",
+    },
   },
 ];
 
 export const COMPANY_VALUES = [
   {
     num: "01",
-    title: { id: "Adaptability — Adaptif", en: "Adaptability" },
+    title: { id: "Adaptif Terhadap Konteks", en: "Contextual Adaptability" },
     desc: {
-      id: "Adaptif terhadap perkembangan teknologi serta mampu menyesuaikan solusi dengan kebutuhan dan karakteristik tiap pelanggan.",
-      en: "Adaptive to emerging technologies while tailoring every solution to each client's real context.",
+      id: "Menyesuaikan pilihan teknologi dengan kesiapan tim, tata kelola, dan anggaran riil organisasi Anda.",
+      en: "Aligning technology choices with each organization's real governance, staff readiness, and budget.",
     },
   },
   {
     num: "02",
-    title: { id: "Excellence — Keunggulan", en: "Excellence" },
+    title: { id: "Keunggulan Eksekusi", en: "Engineering Excellence" },
     desc: {
-      id: "Mengutamakan kualitas, profesionalisme, dan perbaikan berkelanjutan dalam setiap produk, layanan, dan pekerjaan.",
-      en: "Prioritizing craft, professionalism, and continuous improvement in every deliverable.",
+      id: "Menjaga kerapian arsitektur kode, pelabelan kabel jaringan, dokumentasi SOP, dan uji kelayakan sebelum rilis.",
+      en: "Enforcing clean software architecture, structured cabling, complete SOP docs, and thorough pre-launch QA.",
     },
   },
   {
     num: "03",
-    title: { id: "Collaboration — Kolaborasi", en: "Collaboration" },
+    title: { id: "Kolaborasi Akuntabel", en: "Accountable Collaboration" },
     desc: {
-      id: "Mengedepankan kerja sama dan sinergi, baik secara internal maupun dengan pelanggan, dalam mencapai tujuan bersama.",
-      en: "Fostering transparent partnership internally and alongside client teams toward shared outcomes.",
+      id: "Bekerja transparan sebagai satu tim pendamping dari sesi analisis kebutuhan hingga sistem stabil beroperasi.",
+      en: "Partnering transparently from initial discovery through long-term operational stability.",
     },
   },
 ];
@@ -686,42 +692,42 @@ export const COMPANY_VALUES = [
 export const ADVANTAGES = [
   {
     num: "01",
-    title: { id: "One-Stop IT Solution", en: "One-Stop IT Solution" },
+    title: { id: "Satu Mitra Hulu ke Hilir", en: "One-Stop Accountability" },
     desc: {
-      id: "Tujuh kategori produk dan jasa IT terintegrasi melalui satu mitra—tanpa repot mengelola banyak vendor terpisah.",
-      en: "Seven integrated IT product and service categories under one accountable partner.",
+      id: "Tujuh layanan IT menyatu di satu koordinasi tunggal—bebas risiko saling lempar antarvendor aplikasi, jaringan, dan server.",
+      en: "Seven integrated IT disciplines under single-point accountability—eliminating cross-vendor friction.",
     },
   },
   {
     num: "02",
-    title: { id: "Customizable Solutions", en: "Customizable Solutions" },
+    title: { id: "Dirancang Ikuti Alur Anda", en: "Workflow-First Engineering" },
     desc: {
-      id: "Setiap sistem, jaringan, dan pelatihan disesuaikan dengan proses bisnis, budaya kerja, dan karakteristik institusi Anda.",
-      en: "Systems, infrastructure, and training tailored to your organization's workflow and constraints.",
+      id: "Setiap modul software, skema jaringan, hingga materi pelatihan dibangun mengikuti proses kerja aktual di organisasi Anda.",
+      en: "Software workflows, network rules, and training modules mirror your institution's real operations.",
     },
   },
   {
     num: "03",
-    title: { id: "Continuous Technical Support", en: "Continuous Technical Support" },
+    title: { id: "Pendampingan Pasca-Rilis", en: "Continuous Technical Support" },
     desc: {
-      id: "Dukungan teknis berkelanjutan menjaga sistem tetap andal, aman, dan relevan setelah serah terima selesai.",
-      en: "Ongoing technical support keeping operations reliable long after initial deployment.",
+      id: "Hubungan kerja tidak berhenti saat serah terima: pemantauan berkala, pemeliharaan, dan koreksi cepat menjaga sistem tetap andal.",
+      en: "Engagement continues beyond handover with scheduled maintenance, health checks, and rapid support.",
     },
   },
   {
     num: "04",
-    title: { id: "Scalable Solutions", en: "Scalable Solutions" },
+    title: { id: "Arsitektur Siap Bertumbuh", en: "Scalable Architecture" },
     desc: {
-      id: "Arsitektur dirancang bertumbuh seiring peningkatan jumlah siswa, cabang usaha, atau kapasitas transaksi lembaga.",
-      en: "Technology foundations built to scale alongside student count, outlets, or transaction volume.",
+      id: "Fondasi database, server, dan struktur modul siap menampung lonjakan jumlah siswa, cabang bisnis, maupun program donasi.",
+      en: "Database, infrastructure, and modular codebases designed to scale with students, outlets, or volume.",
     },
   },
   {
     num: "05",
-    title: { id: "Flexible Partnership", en: "Flexible Partnership" },
+    title: { id: "Skema Kerja Sama Bertahap", en: "Phased Flexible Partnership" },
     desc: {
-      id: "Skema kerja sama fleksibel yang mempertimbangkan kebutuhan, tahapan prioritas, dan kondisi masing-masing mitra.",
-      en: "Flexible collaboration models aligned with your priorities, timeline, and budget stage.",
+      id: "Implementasi disusun bertahap mengikuti prioritas mendesak dan kesiapan anggaran agar dampak terasa paling cepat.",
+      en: "Phased rollout roadmaps paced to your urgent priorities and institutional budget cycle.",
     },
   },
 ];
@@ -732,8 +738,8 @@ export const FOUNDERS: Founder[] = [
     name: "Suhandi",
     role: "Managing Partner",
     bio: {
-      id: "Bertanggung jawab atas arah strategis, pengembangan bisnis, koordinasi antarmitra, serta pengambilan keputusan akhir perusahaan.",
-      en: "Leads corporate strategy, business development, partner alignment, and executive governance.",
+      id: "Mengawal keselarasan antara sasaran strategis lembaga atau bisnis Anda dengan peta jalan teknologi—memastikan setiap proyek berjalan terarah dan terukur.",
+      en: "Aligns your institutional goals with a disciplined technology roadmap—keeping every delivery focused and accountable.",
     },
     focus: ["Strategy", "Partnerships", "Governance"],
   },
@@ -742,8 +748,8 @@ export const FOUNDERS: Founder[] = [
     name: "Dhayu Setiawan",
     role: "Infrastructure Partner",
     bio: {
-      id: "Bertanggung jawab atas perencanaan, pengembangan, dan pengelolaan infrastruktur teknologi informasi serta kesiapan server.",
-      en: "Leads IT infrastructure architecture, network reliability, virtualization, and server operations.",
+      id: "Merancang arsitektur jaringan, virtualisasi server, keamanan akses, hingga penempatan colocation agar sistem produksi tetap stabil saat puncak trafik.",
+      en: "Architects resilient networks, server virtualization, firewall controls, and colocation readiness for peak workloads.",
     },
     focus: ["Network", "Proxmox & Server", "Colocation"],
   },
@@ -752,8 +758,8 @@ export const FOUNDERS: Founder[] = [
     name: "Kevin Sanjaya",
     role: "Software Development Partner",
     bio: {
-      id: "Bertanggung jawab atas perancangan, pengembangan, dan integrasi perangkat lunak, aplikasi web, API, serta sistem informasi.",
-      en: "Leads software architecture, full-stack web engineering, API systems, and AI integration.",
+      id: "Memimpin perancangan aplikasi custom, integrasi API lintas platform, serta penerapan AI praktis yang memangkas beban kerja administratif berulang.",
+      en: "Leads custom full-stack engineering, cross-platform API pipelines, and applied AI eliminating manual bottlenecks.",
     },
     focus: ["Web & Apps", "API Systems", "AI Engineering"],
   },
@@ -762,8 +768,8 @@ export const FOUNDERS: Founder[] = [
     name: "Ridwan Anjasmara",
     role: "Technical Partner",
     bio: {
-      id: "Bertanggung jawab atas instalasi, konfigurasi, pemeliharaan perangkat teknologi, serta dukungan teknis pelanggan di lapangan.",
-      en: "Leads hardware deployment, on-site configuration, preventive maintenance, and client support.",
+      id: "Memastikan instalasi perangkat keras, CCTV, kelas digital, dan pelatihan operator di lokasi berjalan rapi serta langsung siap pakai sejak hari pertama.",
+      en: "Ensures on-site hardware deployments, CCTV networks, smart classrooms, and operator training work smoothly from day one.",
     },
     focus: ["Deployment", "Hardware & CCTV", "Tech Support"],
   },
@@ -772,58 +778,58 @@ export const FOUNDERS: Founder[] = [
 export const WORKFLOW_STEPS = [
   {
     step: "01",
-    title: { id: "Consultation", en: "Consultation" },
+    title: { id: "01 · Konsultasi Kebutuhan", en: "01 · Discovery Consultation" },
     desc: {
-      id: "Konsultasi awal untuk memahami kebutuhan, kondisi lapangan, dan permasalahan utama pelanggan.",
-      en: "Initial discovery conversation to understand operational needs, environment, and core pain points.",
+      id: "Sesi pemetaan awal untuk menggali hambatan operasional, kondisi lapangan, serta target hasil yang ingin dicapai.",
+      en: "Initial discovery conversation mapping operational pain points, site environment, and target outcomes.",
     },
   },
   {
     step: "02",
-    title: { id: "Requirement Analysis", en: "Requirement Analysis" },
+    title: { id: "02 · Analisis Spesifikasi", en: "02 · Requirement Analysis" },
     desc: {
-      id: "Analisis kebutuhan untuk menetapkan spesifikasi teknis, ruang lingkup pekerjaan, dan solusi yang paling tepat.",
-      en: "Technical specification, scope definition, and architecture alignment matched to real constraints.",
+      id: "Penyusunan spesifikasi teknis, pemetaan pengguna, dan rekomendasi arsitektur solusi yang proporsional.",
+      en: "Technical specification, user-role mapping, and right-sized architecture design.",
     },
   },
   {
     step: "03",
-    title: { id: "Proposal & Agreement", en: "Proposal & Agreement" },
+    title: { id: "03 · Proposal & Kesepakatan", en: "03 · Proposal & Agreement" },
     desc: {
-      id: "Pengajuan penawaran resmi berisi ruang lingkup, estimasi biaya, jadwal pengerjaan, dan kesepakatan kerja sama.",
-      en: "Formal proposal detailing deliverables, timeline, investment structure, and mutual agreement.",
+      id: "Dokumen penawaran tertulis berisi rincian deliverables, jadwal pengerjaan realistis, dan struktur investasi transparan.",
+      en: "Written proposal specifying concrete deliverables, realistic milestones, and transparent scope terms.",
     },
   },
   {
     step: "04",
-    title: { id: "Development & Implementation", en: "Development & Implementation" },
+    title: { id: "04 · Pengembangan & Implementasi", en: "04 · Build & Implementation" },
     desc: {
-      id: "Pelaksanaan pengembangan sistem, pengadaan perangkat, instalasi, dan implementasi sesuai kesepakatan.",
-      en: "Iterative software engineering, hardware sourcing, installation, and system integration.",
+      id: "Pengerjaan kode aplikasi, konfigurasi server/jaringan, pengadaan perangkat, hingga integrasi antarsistem.",
+      en: "Iterative engineering, server and network setup, hardware sourcing, and system integration.",
     },
   },
   {
     step: "05",
-    title: { id: "Testing & Evaluation", en: "Testing & Evaluation" },
+    title: { id: "05 · Pengujian & Uji Terima", en: "05 · QA & Acceptance Testing" },
     desc: {
-      id: "Pengujian menyeluruh dan evaluasi hasil kerja untuk memastikan kesesuaian dengan spesifikasi yang disepakati.",
-      en: "Rigorous QA testing and acceptance evaluation against agreed specifications.",
+      id: "Pengujian fungsional, keamanan akses, serta verifikasi bersama perwakilan klien terhadap seluruh spesifikasi.",
+      en: "Functional QA, security checks, and joint client verification against agreed specifications.",
     },
   },
   {
     step: "06",
-    title: { id: "Training & Handover", en: "Training & Handover" },
+    title: { id: "06 · Pelatihan & Serah Terima", en: "06 · Training & Handover" },
     desc: {
-      id: "Pelatihan pengguna, penyerahan dokumentasi operasional, dan serah terima resmi hasil pekerjaan.",
-      en: "Staff training, complete operational documentation, and structured project handover.",
+      id: "Workshop praktik operator, penyerahan buku panduan SOP, serta serah terima penuh seluruh akses kepemilikan klien.",
+      en: "Live operator workshops, SOP documentation handover, and full credential ownership transfer.",
     },
   },
   {
     step: "07",
-    title: { id: "Continuous Support", en: "Continuous Support" },
+    title: { id: "07 · Dukungan Berkelanjutan", en: "07 · Continuous Support" },
     desc: {
-      id: "Penyediaan layanan pemeliharaan berkala, dukungan teknis responsif, dan pengembangan lanjutan.",
-      en: "Ongoing maintenance, responsive technical support, and future capability expansion.",
+      id: "Pemeliharaan preventif, pemantauan server berkala, dukungan teknis saat operasional berjalan, serta pengembangan bertahap.",
+      en: "Preventive maintenance, regular server health checks, live support, and iterative enhancements.",
     },
   },
 ];
@@ -1190,61 +1196,61 @@ export const FAQ_ITEMS = [
   {
     q: {
       id: "Apakah DSKR bisa mengerjakan software sekaligus infrastruktur dan hardware?",
-      en: "Can DSKR handle software, infrastructure, and hardware in one project?",
+      en: "Can DSKR deliver software, network infrastructure, and hardware in one project?",
     },
     a: {
-      id: "Ya. DSKR beroperasi sebagai One-Stop IT Solution Provider dengan 7 kategori layanan yang saling terintegrasi, sehingga institusi tidak perlu membagi tanggung jawab ke banyak vendor berbeda.",
-      en: "Yes. DSKR operates as a One-Stop IT Solution Provider across 7 integrated categories, eliminating vendor fragmentation.",
+      id: "Ya. Ketujuh lini layanan DSKR berada di bawah koordinasi satu tim pendiri—mencakup aplikasi custom, pengadaan perangkat, penataan jaringan, hingga pelatihan staf—sehingga institusi tidak menanggung risiko saling lempar antarvendor.",
+      en: "Yes. All seven service lines operate under one accountable founding team—covering custom software, hardware procurement, network setup, and staff training—eliminating cross-vendor friction.",
     },
   },
   {
     q: {
-      id: "Bagaimana skema biaya atau kerja sama di DSKR?",
-      en: "How does DSKR structure pricing and partnerships?",
+      id: "Bagaimana skema biaya dan penentuan ruang lingkup di DSKR?",
+      en: "How does DSKR structure scope, timelines, and pricing?",
     },
     a: {
-      id: "Kami menerapkan prinsip Flexible Partnership. Ruang lingkup dan penawaran disusun setelah tahap Consultation dan Requirement Analysis agar sesuai kebutuhan riil serta kemampuan institusi.",
-      en: "We follow a Flexible Partnership model. Scope and investment proposals are tailored after Consultation and Requirement Analysis.",
+      id: "Kami menerapkan kemitraan bertahap. Setelah sesi pemetaan kebutuhan dan analisis spesifikasi (Tahap 01–02), Anda menerima proposal tertulis berisi rincian deliverables, jadwal pengerjaan, dan penawaran investasi sebelum mengambil keputusan.",
+      en: "We follow a phased partnership model. After discovery and requirement analysis (Stages 01–02), you receive a formal written scope, milestone schedule, and investment breakdown before any commitment.",
     },
   },
   {
     q: {
-      id: "Apakah portofolio yang ditampilkan merupakan pengalaman resmi perusahaan atau para pendiri?",
-      en: "Are the listed portfolio projects corporate DSKR projects or founder track records?",
+      id: "Apakah 27 portofolio yang ditampilkan merupakan proyek resmi badan usaha DSKR?",
+      en: "Are the 27 showcased projects corporate DSKR contracts or founder track records?",
     },
     a: {
-      id: "Sesuai dokumen profil resmi DSKR, 27+ portofolio yang ditampilkan merupakan rekam jejak profesional dan kontribusi para pendiri sebelum maupun selama membangun DSKR—bukan klaim proyek resmi badan usaha kecuali dinyatakan terpisah.",
-      en: "In full transparency per our company profile, the showcased links represent the professional track record and contributions of DSKR's founders.",
+      id: "Kami menyampaikannya secara transparan: seluruh 27 karya yang ditautkan merupakan rekam jejak profesional serta kontribusi individu para pendiri DSKR. Proyek dengan peran kolaborasi/kontributor turut ditandai secara eksplisit.",
+      en: "To keep attribution completely transparent, all 27 live links represent the individual professional track records and contributions of DSKR's founders. Collaborative contributions are labeled explicitly.",
     },
   },
   {
     q: {
-      id: "Apakah tim non-IT di sekolah atau UMKM mendapat pelatihan penggunaan sistem?",
-      en: "Do non-technical staff at schools or MSMEs receive system training?",
+      id: "Apakah staf atau guru non-IT didampingi sampai benar-benar bisa mengoperasikan sistem?",
+      en: "Do non-technical staff and teachers receive hands-on system training?",
     },
     a: {
-      id: "Tentu. Tahap ke-6 dalam alur kerja sama kami adalah Training & Handover, dan kami juga menyediakan layanan IT Training & Development (AI Training & System Training).",
-      en: "Yes. Stage 6 of our workflow is dedicated to Training & Handover, complemented by our IT Training & Development service.",
+      id: "Ya. Tahap 06 mewajibkan pelatihan praktik langsung bagi operator dan penyerahan dokumen SOP kerja. Kami juga menyediakan sesi AI & System Training khusus bila institusi ingin mempercepat adaptasi kerja harian.",
+      en: "Yes. Stage 06 mandates live operator workshops alongside written SOP handover guides, supplemented by dedicated AI & System Training where needed.",
     },
   },
   {
     q: {
-      id: "Bagaimana dukungan teknis setelah website atau infrastruktur selesai dipasang?",
-      en: "What happens after our website, app, or infrastructure goes live?",
+      id: "Apakah seluruh akun domain, server, dan dokumentasi menjadi milik klien?",
+      en: "Does our organization retain ownership of domains, servers, and documentation?",
     },
     a: {
-      id: "Tahap ke-7 kami adalah Continuous Support—mencakup pemeliharaan berkala, pemantauan server/hosting, serta pengembangan lanjutan sesuai kesepakatan kerja sama.",
-      en: "Stage 7 covers Continuous Support—including preventive maintenance, server monitoring, and iterative feature updates.",
+      id: "Tentu. Pada tahap serah terima, seluruh akses domain institusi, hosting/VPS, serta dokumentasi operasional diserahkan secara penuh agar lembaga tidak terkunci ketergantungan pada pihak ketiga.",
+      en: "Always. Upon project handover, full administrative credentials for domains, cloud hosts, and technical SOP documentation are transferred directly to your organization.",
     },
   },
   {
     q: {
-      id: "Apakah website ini membutuhkan server khusus atau bisa di hosting standar?",
-      en: "Can DSKR deploy lightweight websites for standard shared hosting?",
+      id: "Bagaimana dukungan teknis setelah aplikasi atau infrastruktur resmi beroperasi?",
+      en: "How is post-launch support handled once systems or networks go live?",
     },
     a: {
-      id: "Website ini sendiri dibangun dan diekspor sebagai bundel statis cepat yang berjalan lancar di hosting standar, sementara aplikasi kompleks dapat kami tempatkan di VPS cloud atau colocation.",
-      en: "This site itself is statically exported for standard hosting, while heavier custom systems can be hosted on cloud VPS or server colocation.",
+      id: "Tahap 07 mencakup pemeliharaan berkala, pemantauan kestabilan layanan, perbaikan bug, serta pengembangan fitur lanjutan seiring pertumbuhan organisasi Anda sesuai perjanjian kerja sama.",
+      en: "Stage 07 covers scheduled preventive maintenance, system monitoring, bug resolution, and phased feature expansion under agreed partnership terms.",
     },
   },
 ];
@@ -1254,22 +1260,22 @@ export const SCOPE_PACKAGES = [
     id: "starter",
     name: { id: "Fondasi Digital", en: "Digital Foundation" },
     subtitle: {
-      id: "Untuk sekolah, UMKM, atau yayasan yang mulai membangun kehadiran digital resmi.",
-      en: "For schools, MSMEs, or nonprofits launching an official digital presence.",
+      id: "Untuk sekolah, UMKM, atau yayasan yang membangun kanal resmi dan kredibilitas digital pertama.",
+      en: "For schools, MSMEs, or nonprofits establishing a fast, credible institutional web foundation.",
     },
-    badge: { id: "TAHAP AWAL", en: "STARTER" },
+    badge: { id: "TAHAP AWAL", en: "FOUNDATION" },
     features: {
       id: [
-        "Website profil resmi & domain institusi",
-        "Hosting terkelola + SSL + email bisnis",
-        "Pelatihan admin & serah terima SOP",
-        "Dukungan teknis berkelanjutan",
+        "Website profil resmi & identitas domain institusi",
+        "Hosting terkelola, sertifikat SSL & email resmi",
+        "Pelatihan admin pengelola & buku panduan SOP",
+        "Dukungan pemeliharaan teknis pasca-rilis",
       ],
       en: [
-        "Official profile website & institutional domain",
-        "Managed hosting + SSL + branded business email",
-        "Admin training & SOP handover",
-        "Continuous technical support",
+        "Official institutional website & verified domain",
+        "Managed hosting, TLS encryption & branded email",
+        "Admin hands-on onboarding & written SOPs",
+        "Scheduled post-launch technical maintenance",
       ],
     },
   },
@@ -1277,25 +1283,25 @@ export const SCOPE_PACKAGES = [
     id: "integrated",
     name: { id: "Ekosistem Terpadu", en: "Integrated Ecosystem" },
     subtitle: {
-      id: "Menggabungkan sistem informasi custom, infrastruktur jaringan, dan adopsi AI.",
-      en: "Combining custom information systems, network infrastructure, and applied AI.",
+      id: "Menyatukan sistem informasi custom, infrastruktur jaringan, otomasi AI, dan pelatihan staf dalam satu jalur.",
+      en: "Unifying custom workflows, network infrastructure, applied AI, and staff training in one roadmap.",
     },
-    badge: { id: "PALING RELEVAN", en: "RECOMMENDED" },
+    badge: { id: "PALING DIREKOMENDASIKAN", en: "RECOMMENDED" },
     highlighted: true,
     features: {
       id: [
-        "Custom System Development (PPDB, HRIS, Inventaris)",
-        "AI Knowledge Base / Chatbot informasi 24/7",
-        "Penataan jaringan LAN/Wi-Fi, CCTV & keamanan",
-        "IT & AI Training untuk seluruh staf terkait",
-        "Pendampingan penuh 7 tahap kerja sama",
+        "Aplikasi custom operasional (PPDB, CBT, HRIS, Inventaris)",
+        "Asisten AI & AI Knowledge Base berbasis SOP resmi lembaga",
+        "Penataan topologi LAN/Wi-Fi, VLAN, CCTV & keamanan akses",
+        "Pelatihan praktik IT & AI untuk guru, admin, dan staf",
+        "Pengawalan penuh 7 tahap hingga serah terima dokumentasi",
       ],
       en: [
-        "Custom System Development (Admissions, HRIS, Inventory)",
-        "24/7 AI Knowledge Base / Service Chatbot",
-        "LAN/Wi-Fi, CCTV & network security hardening",
-        "Applied IT & AI Training for your staff",
-        "Full 7-stage collaborative delivery",
+        "Custom operational systems (Admissions, CBT, HRIS, Inventory)",
+        "SOP-grounded AI Knowledge Base & inquiry automation",
+        "Structured LAN/Wi-Fi, VLAN isolation & CCTV hardening",
+        "Applied IT & AI workshops for operational teams",
+        "Full 7-stage engineering delivery & ownership transfer",
       ],
     },
   },
@@ -1303,22 +1309,22 @@ export const SCOPE_PACKAGES = [
     id: "enterprise",
     name: { id: "Infrastruktur & Colocation", en: "Infrastructure & Colocation" },
     subtitle: {
-      id: "Untuk institusi dengan server fisik, pengadaan perangkat keras, dan integrasi API lintas sistem.",
-      en: "For organizations with dedicated servers, hardware rollouts, and API integrations.",
+      id: "Untuk institusi berserver fisik, kebutuhan hardware ruang kerja/kelas, dan sinkronisasi API lintas sistem.",
+      en: "For organizations operating dedicated servers, multi-room hardware rollouts, and API integrations.",
     },
     badge: { id: "SKALA PENUH", en: "FULL SCALE" },
     features: {
       id: [
-        "Server Colocation di pusat data mitra + Remote Hands",
-        "Pengadaan hardware komputer, server & smart classroom",
-        "API Development & sinkronisasi antaraplikasi",
-        "Monitoring server 24/7 & pemeliharaan terjadwal",
+        "Penempatan server colocation di pusat data mitra + Remote Hands",
+        "Pengadaan komputer, server fisik, NAS & smartboard bergaransi",
+        "Pengembangan API & sinkronisasi data antarsistem internal",
+        "Pemantauan ketersediaan layanan & pemeliharaan preventif",
       ],
       en: [
         "Partner data center Server Colocation + Remote Hands",
-        "Workstation, server & smart-classroom procurement",
-        "Custom API Development & cross-app sync",
-        "24/7 server monitoring & scheduled maintenance",
+        "Workstation, server, NAS & smartboard procurement",
+        "Custom API engineering & cross-platform synchronization",
+        "Continuous health monitoring & preventive maintenance",
       ],
     },
   },

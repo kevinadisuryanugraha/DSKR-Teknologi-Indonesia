@@ -96,8 +96,8 @@ export function HomeTopSections() {
                 </span>
                 <span>
                   {lang === "id"
-                    ? "Pendidikan · UMKM · Filantropi · Sistem + Infrastruktur + AI"
-                    : "Education · MSMEs · Philanthropy · Software + Infra + AI"}
+                    ? "7 Kapabilitas Terpadu · Sistem, Infrastruktur, AI & Pendampingan"
+                    : "7 Integrated Disciplines · Software, Infra, AI & Onboarding"}
                 </span>
                 <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
               </a>
@@ -112,7 +112,7 @@ export function HomeTopSections() {
               >
                 <span className="size-1.5 rounded-full bg-brand" />
                 <KineticText
-                  text={lang === "id" ? "Jadwalkan Konsultasi Eksekutif" : "Book Executive Consultation"}
+                  text={lang === "id" ? "Konsultasikan Kebutuhan Sistem" : "Book Technical Consultation"}
                 />
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -120,7 +120,7 @@ export function HomeTopSections() {
                 href="#services"
                 className="group inline-flex h-11 items-center gap-2 rounded-md border border-hairline bg-background px-5 text-sm font-medium tracking-[-0.02em] text-foreground transition-colors hover:bg-accent"
               >
-                <KineticText text={lang === "id" ? "Jelajahi 7 Layanan Utama" : "Explore 7 Core Services"} />
+                <KineticText text={lang === "id" ? "Tinjau 7 Kapabilitas Layanan" : "Inspect 7 Core Services"} />
                 <ArrowUpRight className="size-4 text-foreground/60" />
               </a>
             </div>
@@ -154,12 +154,12 @@ export function HomeTopSections() {
       {/* SECTION 2: PROBLEM & URGENCY (#benchmarks) */}
       <section id="benchmarks" className="bg-background pt-20 lg:pt-32">
         <SectionHeader
-          line1={lang === "id" ? "Sudah online," : "Connected online,"}
-          line2={lang === "id" ? "belum sepenuhnya digital" : "not yet fully digital"}
+          line1={lang === "id" ? "Terkoneksi internet," : "Connected online,"}
+          line2={lang === "id" ? "namun sistem masih berjalan manual" : "yet operations remain manual"}
           description={
             lang === "id"
-              ? "Berdasarkan data rujukan APJII, IMDI (Databoks), dan BRIN dalam profil perusahaan DSKR: akses internet tinggi belum sejalan dengan kecakapan sistem dan keamanan digital."
-              : "Verified indicators from APJII, IMDI, and BRIN show high internet penetration alongside significant digital maturity and security gaps."
+              ? "Data rujukan APJII, IMDI, dan BRIN menunjukkan akar masalah di lapangan: investasi website atau aplikasi sering macet karena sistem terpisah, keamanan rapuh, dan operator tidak didampingi."
+              : "Data from APJII, IMDI, and BRIN highlights why digital rollouts stall: disconnected tools, security blind spots, and unguided staff onboarding."
           }
         />
 
@@ -213,12 +213,12 @@ export function HomeTopSections() {
       {/* SECTION 3: INTRODUCTION, INSTITUTIONAL TRUST & FOUNDERS (#founders) */}
       <section id="founders" className="bg-background pt-24 lg:pt-36">
         <SectionHeader
-          line1={lang === "id" ? "Satu partner ahli," : "Four founders,"}
-          line2={lang === "id" ? "tanggung jawab penuh" : "one accountable team"}
+          line1={lang === "id" ? "Satu mitra ahli," : "Four founders,"}
+          line2={lang === "id" ? "akuntabel hulu ke hilir" : "one accountable partnership"}
           description={
             lang === "id"
-              ? "DSKR Teknologi Indonesia hadir sebagai One-Stop IT Solution Provider: menyatukan pengembangan sistem, infrastruktur server, pengadaan perangkat, hingga pelatihan staf agar teknologi benar-benar dipakai di lapangan."
-              : "DSKR operates as a One-Stop IT Solution Provider—combining software, server infrastructure, hardware procurement, and practical staff training under four accountable founders."
+              ? "DSKR Teknologi Indonesia menyatukan pengembangan sistem informasi, infrastruktur server dan jaringan, pengadaan perangkat keras, serta pelatihan staf dalam satu komando pelaksanaan."
+              : "DSKR Teknologi Indonesia unites software engineering, server infrastructure, hardware procurement, and practical staff onboarding under one accountable team."
           }
         />
 

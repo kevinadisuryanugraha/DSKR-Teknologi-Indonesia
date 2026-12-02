@@ -25,16 +25,16 @@ export function ExecutiveCTA({
   const copyMap: Record<CTAContext, { badge: { id: string; en: string }; title: { id: string; en: string }; sub: { id: string; en: string } }> = {
     home: {
       badge: {
-        id: "TAHAP 01 · CONSULTATION & REQUIREMENT ANALYSIS",
-        en: "STAGE 01 · CONSULTATION & REQUIREMENT ANALYSIS",
+        id: "TAHAP 01 · PEMETAAN KEBUTUHAN & ARSITEKTUR",
+        en: "STAGE 01 · REQUIREMENT MAPPING & ARCHITECTURE",
       },
       title: {
-        id: "Transformasikan Sistem & Infrastruktur IT Institusi Anda Bersama Satu Mitra.",
-        en: "Transform Your Institution's IT Systems & Infrastructure with One Accountable Partner.",
+        id: "Satukan Sistem, Infrastruktur, dan Kesiapan Tim Anda Bersama Satu Mitra Ahli.",
+        en: "Unify Systems, Infrastructure, and Team Readiness with One Accountable Partner.",
       },
       sub: {
-        id: "Mulai dengan sesi pemetaan kebutuhan teknis bersama tim pendiri DSKR. Kami susun ruang lingkup, arsitektur, dan estimasi jadwal yang realistis sebelum komitmen proyek.",
-        en: "Begin with a focused technical discovery session alongside DSKR's founding partners to map scope, architecture, and timeline before any commitment.",
+        id: "Mulai lewat sesi pemetaan teknis langsung bersama tim pendiri DSKR. Anda menerima peta ruang lingkup, arsitektur sistem, serta jadwal pengerjaan realistis sebelum komitmen kontrak.",
+        en: "Start with a technical discovery session alongside DSKR's founding partners. Receive a structured scope, architecture map, and realistic schedule before any commitment.",
       },
     },
     services: {
@@ -43,68 +43,68 @@ export function ExecutiveCTA({
         en: "MODULAR & INTEGRATED SOLUTIONS",
       },
       title: {
-        id: "Butuh Kombinasi Sistem Custom, Jaringan, atau Colocation?",
-        en: "Need Custom Software, Infrastructure, or Colocation Combined?",
+        id: "Perlu Kombinasi Aplikasi Custom, Jaringan, atau Colocation?",
+        en: "Need Custom Software, Network Hardening, or Colocation Combined?",
       },
       sub: {
-        id: "Diskusikan prioritas institusi Anda—kami bantu menyusun paket implementasi bertahap sesuai kesiapan tim dan anggaran.",
-        en: "Share your priorities—we help phase the rollout cleanly around your operational team and budget.",
+        id: "Sampaikan prioritas paling mendesak di lembaga Anda—kami bantu menyusun implementasi bertahap yang selaras dengan kesiapan operator dan anggaran.",
+        en: "Share your most urgent operational priorities—we structure a phased rollout aligned with team readiness and budget.",
       },
     },
     "service-detail": {
       badge: {
-        id: `KONSULTASI LAYANAN · ${(serviceName || "DSKR").toUpperCase()}`,
-        en: `SERVICE CONSULTATION · ${(serviceName || "DSKR").toUpperCase()}`,
+        id: `KONSULTASI TEKNIS · ${(serviceName || "DSKR").toUpperCase()}`,
+        en: `TECHNICAL CONSULTATION · ${(serviceName || "DSKR").toUpperCase()}`,
       },
       title: {
-        id: `Siap Mengimplementasikan ${serviceName || "Layanan Ini"} di Organisasi Anda?`,
-        en: `Ready to Deploy ${serviceName || "This Service"} for Your Organization?`,
+        id: `Siap Menerapkan ${serviceName || "Layanan Ini"} di Organisasi Anda?`,
+        en: `Ready to Deploy ${serviceName || "This Service"} Across Your Organization?`,
       },
       sub: {
-        id: "Sampaikan kondisi lapangan dan target Anda. Tim teknis DSKR akan menyiapkan blueprint solusi beserta rancangan deliverables tertulis.",
-        en: "Tell us your operational baseline and target outcomes. Our technical partners will prepare a tailored architecture brief.",
+        id: "Ceritakan kondisi lapangan dan target Anda. Tim inti DSKR akan menyiapkan rancangan arsitektur solusi beserta rincian deliverables tertulis.",
+        en: "Share your operational baseline and target goals. Our technical partners will prepare an architecture brief with explicit deliverables.",
       },
     },
     portfolio: {
       badge: {
-        id: "REKAM JEJAK NYATA · KONSULTASI PROYEK",
-        en: "PROVEN TRACK RECORD · PROJECT INQUIRY",
+        id: "REKAM JEJAK NYATA · DISKUSI PROYEK",
+        en: "PROVEN TRACK RECORD · PROJECT BRIEFING",
       },
       title: {
-        id: "Ingin Sistem Serupa yang Disesuaikan untuk Institusi Anda?",
-        en: "Want a Tailored System Built to These Standards?",
+        id: "Ingin Sistem Serupa yang Disesuaikan dengan Tata Kelola Institusi Anda?",
+        en: "Want a Comparable System Built to Your Organization's Governance?",
       },
       sub: {
-        id: "Setiap platform di atas lahir dari kebutuhan spesifik di lapangan. Mari rancang arsitektur yang paling tepat untuk lembaga atau usaha Anda.",
-        en: "Every live platform above started with a concrete operational problem. Let's scope the right architecture for your organization.",
+        id: "Setiap platform di atas dibangun dari tantangan operasional nyata di lapangan. Mari petakan arsitektur yang paling tepat untuk lembaga atau usaha Anda.",
+        en: "Every platform above solves real-world operational friction. Let's map the right architecture for your institution or business.",
       },
     },
     about: {
       badge: {
-        id: "KOLABORASI LANGSUNG DENGAN 4 PENDIRI",
-        en: "DIRECT COLLABORATION WITH 4 FOUNDERS",
+        id: "KEMITRAAN LANGSUNG DENGAN 4 PENDIRI",
+        en: "DIRECT ACCOUNTABILITY WITH 4 FOUNDERS",
       },
       title: {
-        id: "Mari Bangun Fondasi Digital yang Stabil dan Berkelanjutan.",
-        en: "Let's Build a Reliable, Long-Term Digital Foundation Together.",
+        id: "Bangun Fondasi Digital yang Stabil, Aman, dan Sepenuhnya Anda Kendalikan.",
+        en: "Build a Reliable, Secure Digital Foundation You Fully Control.",
       },
       sub: {
-        id: "Dari perencanaan strategi hingga dukungan teknis harian, tim pendiri DSKR mendampingi implementasi Anda secara penuh.",
-        en: "From strategic scoping to continuous technical support, DSKR's founding partners stay accountable end to end.",
+        id: "Dari pemetaan awal hingga pelatihan operator dan pemeliharaan pasca-rilis, empat pendiri DSKR mengawal eksekusi secara utuh.",
+        en: "From initial discovery through operator training and post-launch care, DSKR's four founders remain accountable end to end.",
       },
     },
     faq: {
       badge: {
-        id: "DISKUSI TERBUKA & TRANSPARAN",
-        en: "OPEN & TRANSPARENT CONSULTATION",
+        id: "KLARIFIKASI TERBUKA & TANPA KOMITMEN",
+        en: "OPEN & NO-OBLIGATION CLARIFICATION",
       },
       title: {
-        id: "Masih Ada Pertanyaan Teknis atau Skema Kerja Sama?",
-        en: "Have Specific Technical or Partnership Questions?",
+        id: "Ingin Memastikan Kesesuaian Teknis atau Skema Kerja Sama?",
+        en: "Need Clarity on Technical Scope or Partnership Terms?",
       },
       sub: {
-        id: "Tim kami siap menjelaskan alur kerja sama 7 tahap, opsi penyesuaian fitur, maupun kebutuhan infrastruktur secara langsung.",
-        en: "Our team is ready to walk through our 7-stage delivery flow, customization options, or infrastructure specs directly.",
+        id: "Diskusikan alur 7 tahap, kepemilikan akses domain/server, opsi penyesuaian modul, hingga kebutuhan hardware secara langsung dengan tim inti kami.",
+        en: "Walk through our 7-stage delivery process, client credential ownership, custom scope options, and hardware requirements directly with our core team.",
       },
     },
   };
@@ -115,14 +115,14 @@ export function ExecutiveCTA({
   const guarantees =
     lang === "id"
       ? [
-          "Audit kebutuhan & konsultasi awal gratis",
-          "Proposal teknis & timeline tertulis transparan",
-          "Pendampingan langsung tim pendiri hingga pasca-rilis",
+          "Sesi pemetaan kebutuhan teknis awal gratis bersama tim inti",
+          "Proposal ruang lingkup, arsitektur & jadwal tertulis transparan",
+          "Serah terima SOP, pelatihan staf & kontrol akses milik klien",
         ]
       : [
-          "Free initial discovery & requirement mapping",
-          "Transparent technical proposal & clear timeline",
-          "Direct founding-partner support through post-launch",
+          "Free technical discovery session with our core team",
+          "Written scope, architecture brief & transparent milestones",
+          "SOP handover, staff onboarding & full client credential ownership",
         ];
 
   return (
@@ -180,8 +180,8 @@ export function ExecutiveCTA({
                         <KineticText
                           text={
                             lang === "id"
-                              ? "Jadwalkan Konsultasi Eksekutif"
-                              : "Book Executive Consultation"
+                              ? "Konsultasikan Kebutuhan Sistem"
+                              : "Book Technical Consultation"
                           }
                         />
                         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -210,7 +210,7 @@ export function ExecutiveCTA({
                       <span>{SITE_INFO.contact.hours[lang]}</span>
                       <span>•</span>
                       <span>
-                        {lang === "id" ? "Respon < 1 Hari Kerja" : "Response < 1 Business Day"}
+                        {lang === "id" ? "Tanpa Komitmen Awal Mengikat" : "No-Obligation Discovery"}
                       </span>
                     </div>
                   </div>

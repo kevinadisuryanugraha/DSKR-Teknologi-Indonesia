@@ -37,17 +37,17 @@ export default function TentangPage() {
     <div className="pt-28 pb-16">
       <div className="px-4 pb-10 sm:px-6 lg:px-8">
         <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
-          {lang === "id" ? "02–08 · TENTANG DSKR" : "02–08 · ABOUT DSKR"}
+          {lang === "id" ? "PROFIL & TATA KELOLA" : "PROFILE & GOVERNANCE"}
         </span>
         <h1 className="mt-5 max-w-[820px] text-[clamp(2.2rem,4.5vw,4.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
           {lang === "id"
-            ? "Empat kompetensi pendiri, satu arah untuk pemerataan teknologi."
-            : "Four founders, one mission toward equitable technology adoption."}
+            ? "Empat disiplin pendiri, satu standar akuntabilitas."
+            : "Four founding disciplines, one standard of accountability."}
         </h1>
         <p className="mt-5 max-w-[680px] text-base leading-[1.55] text-foreground/75">
           {SITE_INFO.brand} {lang === "id"
-            ? "merupakan penyedia produk dan jasa teknologi informasi terintegrasi (One-Stop IT Solution Provider) yang berfokus membantu institusi pendidikan formal dan nonformal—termasuk pondok pesantren—pelaku UMKM, serta lembaga filantropi."
-            : "is an integrated One-Stop IT Solution Provider focused on empowering formal and non-formal schools, Islamic boarding schools, MSMEs, and philanthropic organizations."}
+            ? "dibangun sebagai mitra IT terpadu untuk menjembatani kesenjangan teknologi di sekolah, pesantren, UMKM berkembang, serta lembaga filantropi tanpa pembengkakan koordinasi banyak vendor."
+            : "unites strategy, software engineering, server infrastructure, and field onboarding to close technology execution gaps across schools, MSMEs, and philanthropic organizations."}
         </p>
       </div>
 
