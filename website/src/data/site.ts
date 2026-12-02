@@ -24,6 +24,7 @@ export interface PortfolioProject {
   name: string;
   url: string;
   domain: string;
+  image: string;
   category: "edtech" | "enterprise" | "business" | "philanthropy" | "emerging";
   categoryLabel: BiText;
   summary: BiText;
@@ -833,6 +834,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "KLASSA Edutech",
     url: "https://klassa-edutech.com/",
     domain: "klassa-edutech.com",
+    image: "/images/portfolio/01.jpg",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -845,6 +847,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Lextera Law Firm",
     url: "https://lexteralawfirm.id/",
     domain: "lexteralawfirm.id",
+    image: "/images/portfolio/02.jpg",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -857,6 +860,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "HRIS Zamzami",
     url: "https://hris.zamzami.or.id/login",
     domain: "hris.zamzami.or.id",
+    image: "/images/portfolio/03.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -870,6 +874,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Sekolah Akhwat Shofiyyah",
     url: "https://sekolahakhwatshofiyyah.sch.id/",
     domain: "sekolahakhwatshofiyyah.sch.id",
+    image: "/images/portfolio/04.jpg",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -882,6 +887,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "CBT System",
     url: "https://cbt-system-9p8.pages.dev/",
     domain: "cbt-system-9p8.pages.dev",
+    image: "/images/portfolio/05.jpg",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -894,6 +900,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SantriMeal AI",
     url: "https://santrimeal-ai.pages.dev/",
     domain: "santrimeal-ai.pages.dev",
+    image: "/images/portfolio/06.jpg",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -906,6 +913,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SholTrack",
     url: "https://sholtrack.pages.dev/",
     domain: "sholtrack.pages.dev",
+    image: "/images/portfolio/07.jpg",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -918,6 +926,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SISQUR",
     url: "https://sisqur.pages.dev/",
     domain: "sisqur.pages.dev",
+    image: "/images/portfolio/08.jpg",
     category: "edtech",
     categoryLabel: { id: "Educational Technology", en: "Educational Technology" },
     summary: {
@@ -930,6 +939,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Recruitment Zamzami",
     url: "https://recruitment.zamzami.or.id/",
     domain: "recruitment.zamzami.or.id",
+    image: "/images/portfolio/09.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -942,6 +952,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Inventaris HaramainKU",
     url: "https://inventaris.haramainku.co.id/login",
     domain: "inventaris.haramainku.co.id",
+    image: "/images/portfolio/10.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -954,6 +965,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "KelolaDKM",
     url: "https://keloladkm.pages.dev/",
     domain: "keloladkm.pages.dev",
+    image: "/images/portfolio/11.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -966,6 +978,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Laundry RFID",
     url: "https://laundry-rfid.pages.dev/",
     domain: "laundry-rfid.pages.dev",
+    image: "/images/portfolio/12.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -978,6 +991,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Sistem Penerimaan Paket",
     url: "https://sistem-penerimaan-paket-satpam.pages.dev/",
     domain: "sistem-penerimaan-paket-satpam.pages.dev",
+    image: "/images/portfolio/13.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -990,6 +1004,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "KWH Monitoring",
     url: "https://kwhmonitoring.edgeone.dev/",
     domain: "kwhmonitoring.edgeone.dev",
+    image: "/images/portfolio/14.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1002,6 +1017,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Klinik Pratama ANF",
     url: "https://klinikpratamaanf.edgeone.dev/",
     domain: "klinikpratamaanf.edgeone.dev",
+    image: "/images/portfolio/15.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1014,6 +1030,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Aplikasi Nuxt",
     url: "https://nuxt-flame.vercel.app/",
     domain: "nuxt-flame.vercel.app",
+    image: "/images/portfolio/16.jpg",
     category: "enterprise",
     categoryLabel: { id: "Enterprise & Management", en: "Enterprise & Management" },
     summary: {
@@ -1026,6 +1043,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Panggonan Resto",
     url: "https://panggonanresto.com/",
     domain: "panggonanresto.com",
+    image: "/images/portfolio/17.jpg",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1038,6 +1056,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Homie Cozie",
     url: "https://homie-cozie.pages.dev/",
     domain: "homie-cozie.pages.dev",
+    image: "/images/portfolio/18.jpg",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1050,6 +1069,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Pictum Coffee",
     url: "https://pictumcoffe.edgeone.dev/",
     domain: "pictumcoffe.edgeone.dev",
+    image: "/images/portfolio/19.jpg",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1062,6 +1082,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "SyariahMas",
     url: "https://syariahmas.com/",
     domain: "syariahmas.com",
+    image: "/images/portfolio/20.jpg",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1074,6 +1095,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "HaramainKU",
     url: "https://haramainku.co.id/",
     domain: "haramainku.co.id",
+    image: "/images/portfolio/21.jpg",
     category: "business",
     categoryLabel: { id: "Website & Business", en: "Website & Business" },
     summary: {
@@ -1087,6 +1109,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Cinta Sedekah",
     url: "https://cintasedekah.org/",
     domain: "cintasedekah.org",
+    image: "/images/portfolio/22.jpg",
     category: "philanthropy",
     categoryLabel: { id: "Philanthropy & Social", en: "Philanthropy & Social" },
     summary: {
@@ -1100,6 +1123,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Bimbingan Islam",
     url: "https://bimbinganislam.com/",
     domain: "bimbinganislam.com",
+    image: "/images/portfolio/23.jpg",
     category: "philanthropy",
     categoryLabel: { id: "Philanthropy & Social", en: "Philanthropy & Social" },
     summary: {
@@ -1113,6 +1137,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Viko Agent",
     url: "https://vikoagent.xyz/",
     domain: "vikoagent.xyz",
+    image: "/images/portfolio/24.jpg",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {
@@ -1125,6 +1150,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "Orven",
     url: "https://www.useorvent.xyz/",
     domain: "useorvent.xyz",
+    image: "/images/portfolio/25.jpg",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {
@@ -1137,6 +1163,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "ArcumPool",
     url: "https://arcumpool.xyz/",
     domain: "arcumpool.xyz",
+    image: "/images/portfolio/26.jpg",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {
@@ -1149,6 +1176,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     name: "AvenorFi",
     url: "https://www.avenorfi.xyz/",
     domain: "avenorfi.xyz",
+    image: "/images/portfolio/27.jpg",
     category: "emerging",
     categoryLabel: { id: "AI & Emerging Tech", en: "AI & Emerging Tech" },
     summary: {

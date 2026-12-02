@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/data/site";
 import { useApp } from "@/components/Providers";
-import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
+import { ArchStack3D, BklitTelemetryHUD } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
 import { ExecutiveCTA } from "@/components/ExecutiveCTA";
+import { PortfolioCard } from "@/components/PortfolioCard";
 
 type FilterKey = "all" | PortfolioProject["category"];
 
@@ -114,51 +113,10 @@ export default function PortofolioPage() {
         </label>
       </div>
 
-      {/* 27-Project Hairline 3D Grid */}
-      <div className="grid grid-cols-1 gap-px border-b border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+      {/* 27-Project Visual Screenshot Grid */}
+      <div className="grid grid-cols-1 gap-4 border-b border-hairline bg-card/30 p-4 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-3 lg:p-8">
         {visible.map((proj) => (
-          <SpatialCard3D key={proj.id} maxTilt={5} className="h-full bg-background">
-            <motion.a
-              layout
-              href={proj.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full min-h-[210px] flex-col justify-between bg-background p-6 transition-colors hover:bg-card"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-foreground/45">
-                      #{proj.id}
-                    </span>
-                    <span className="rounded border border-hairline bg-card px-2 py-0.5 font-mono text-[10px] uppercase text-foreground/65">
-                      {proj.categoryLabel[lang]}
-                    </span>
-                    {proj.contributor ? (
-                      <span className="rounded bg-brand px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
-                        {lang === "id" ? "Kontributor" : "Contributor"}
-                      </span>
-                    ) : null}
-                  </div>
-                  <ArrowUpRight className="size-4 shrink-0 text-foreground/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
-                </div>
-
-                <h2 className="mt-4 text-lg font-medium tracking-[-0.02em] text-foreground">
-                  {proj.name}
-                </h2>
-                <p className="mt-1.5 text-sm leading-[1.45] text-foreground/70">
-                  {proj.summary[lang]}
-                </p>
-              </div>
-
-              <div className="mt-5 flex items-center justify-between border-t border-hairline pt-3 font-mono text-xs text-foreground/50">
-                <span className="truncate">{proj.domain}</span>
-                <span className="shrink-0 text-foreground group-hover:underline">
-                  {lang === "id" ? "Kunjungi" : "Visit"}
-                </span>
-              </div>
-            </motion.a>
-          </SpatialCard3D>
+          <PortfolioCard key={proj.id} project={proj} lang={lang} />
         ))}
       </div>
 

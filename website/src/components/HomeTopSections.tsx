@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, Cpu, Layers, Server, ShieldChec
 import {
   DIGITAL_BENCHMARKS,
   PORTFOLIO_PROJECTS,
+  type PortfolioProject,
   SECURITY_METRICS,
   SERVICES,
   SITE_INFO,
@@ -16,6 +17,7 @@ import {
 import { useApp } from "./Providers";
 import { HeroCanvas, KineticText, SectionHeader } from "./CodexPrimitives";
 import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "./Arch3D";
+import { PortfolioCard } from "./PortfolioCard";
 import {
   ParallaxHeroStage,
   ParallaxLayer,
@@ -27,11 +29,24 @@ export function HomeTopSections() {
   const [activeTab, setActiveTab] = useState(0);
   const [activeSectorFilter, setActiveSectorFilter] = useState<"edu" | "umkm" | "philanthropy">("edu");
   const [activeStep, setActiveStep] = useState(0);
+  const [portfolioFilter, setPortfolioFilter] = useState<"all" | PortfolioProject["category"]>("all");
 
   const tabServices = [SERVICES[0], SERVICES[5], SERVICES[2], SERVICES[3], SERVICES[4]];
   const selectedService = tabServices[activeTab] || SERVICES[0];
 
-  const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 8);
+  const portfolioCategories: { key: "all" | PortfolioProject["category"]; label: { id: string; en: string } }[] = [
+    { key: "all", label: { id: `Semua (${PORTFOLIO_PROJECTS.length})`, en: `All (${PORTFOLIO_PROJECTS.length})` } },
+    { key: "edtech", label: { id: "Pendidikan", en: "EdTech" } },
+    { key: "enterprise", label: { id: "Enterprise & Sistem", en: "Enterprise" } },
+    { key: "business", label: { id: "Website Bisnis", en: "Business Web" } },
+    { key: "philanthropy", label: { id: "Filantropi", en: "Philanthropy" } },
+    { key: "emerging", label: { id: "AI & Web3", en: "AI & Emerging" } },
+  ];
+
+  const visiblePortfolio =
+    portfolioFilter === "all"
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((p) => p.category === portfolioFilter);
 
   const sectorContextNote = {
     edu: {
@@ -545,40 +560,42 @@ export function HomeTopSections() {
           })}
         </div>
 
-        {/* 8 Featured Portfolio Grid (Codex 4x2 logo/app grid) */}
-        <div className="grid grid-cols-1 gap-px border-b border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-          {featuredProjects.map((proj) => (
-            <a
-              key={proj.id}
-              href={proj.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-6 bg-background p-5 transition-colors hover:bg-card"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-medium text-foreground/45">
-                  #{proj.id}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {proj.contributor ? (
-                    <span className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] uppercase text-foreground/70">
-                      {lang === "id" ? "Kontributor" : "Contributor"}
-                    </span>
-                  ) : null}
-                  <ArrowUpRight className="size-4 text-foreground/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
-                </div>
-              </div>
-              <div>
-                <h4 className="text-base font-medium tracking-[-0.02em] text-foreground">
-                  {proj.name}
-                </h4>
-                <p className="mt-1.5 font-manrope text-xs leading-[1.45] text-foreground/65">
-                  {proj.summary[lang]}
-                </p>
-                <p className="mt-3 font-mono text-[11px] text-foreground/45">{proj.domain}</p>
-              </div>
-            </a>
-          ))}
+        {/* Complete 27-Project Live Visual Portfolio Showcase */}
+        <div className="border-b border-hairline bg-card/30">
+          <div className="flex flex-col gap-3 border-b border-hairline bg-background px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
+                {lang === "id" ? "27 KARYA LANGSUNG + PREVIEW HALAMAN" : "27 LIVE WORKS + PAGE PREVIEWS"}
+              </span>
+              <p className="mt-1.5 text-xs text-foreground/70">
+                {lang === "id"
+                  ? "Klik kartu proyek untuk membuka halaman langsung pada tab baru."
+                  : "Click any project card to inspect the live webpage in a new tab."}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {portfolioCategories.map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setPortfolioFilter(cat.key)}
+                  className={`rounded px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
+                    portfolioFilter === cat.key
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-hairline bg-background text-foreground/70 hover:text-foreground"
+                  }`}
+                >
+                  {cat.label[lang]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-3">
+            {visiblePortfolio.map((proj) => (
+              <PortfolioCard key={proj.id} project={proj} lang={lang} />
+            ))}
+          </div>
         </div>
         <div className="flex flex-col gap-3 border-b border-hairline bg-card/60 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <span className="text-foreground/65">
@@ -590,7 +607,7 @@ export function HomeTopSections() {
             href="/portofolio/"
             className="inline-flex min-h-[40px] shrink-0 items-center font-mono font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4"
           >
-            {lang === "id" ? "Lihat semua 27 karya →" : "View all 27 projects →"}
+            {lang === "id" ? "Buka halaman portofolio lengkap →" : "Open full portfolio page →"}
           </Link>
         </div>
       </section>
