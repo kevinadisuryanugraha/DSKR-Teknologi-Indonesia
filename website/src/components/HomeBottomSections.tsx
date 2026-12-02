@@ -1,75 +1,100 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
 import {
-  ADVANTAGES,
-  COMPANY_VALUES,
-  FOUNDERS,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Cpu,
+  Layers,
+  Minus,
+  Plus,
+  Server,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
+import {
+  FAQ_ITEMS,
   PORTFOLIO_PROJECTS,
+  type PortfolioProject,
   SCOPE_PACKAGES,
   SERVICES,
-  TARGET_MARKETS,
+  WORKFLOW_STEPS,
 } from "@/data/site";
 import { useApp } from "./Providers";
-import {
-  EndpointPixelGrid,
-  KineticText,
-  MarqueeBanner,
-  SectionHeader,
-} from "./CodexPrimitives";
-import { SpatialCard3D } from "./Arch3D";
+import { MarqueeBanner, SectionHeader } from "./CodexPrimitives";
+import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "./Arch3D";
+import { PortfolioCard } from "./PortfolioCard";
 import { ParallaxLayer, ParallaxSectionReveal } from "./ScrollParallax";
 import { ExecutiveCTA } from "./ExecutiveCTA";
 
+type HomePortfolioFilter = "featured" | "all" | PortfolioProject["category"];
+
+const FEATURED_NINE_IDS = ["01", "04", "05", "03", "09", "14", "02", "22", "24"];
+
 export function HomeBottomSections() {
   const { lang } = useApp();
-  const [selectedFounder, setSelectedFounder] = useState(0);
+
+  // Section 5: Unified Services & Architecture State
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [activeSectorFilter, setActiveSectorFilter] = useState<"edu" | "umkm" | "philanthropy">("edu");
+  const selectedService = SERVICES[activeServiceIdx] || SERVICES[0];
+
+  // Section 6: Curated Portfolio + Full Category Switcher
+  const [portfolioFilter, setPortfolioFilter] = useState<HomePortfolioFilter>("featured");
+
+  // Section 7: 7-Stage Workflow & Partnership Scope Builder
+  const [activeStep, setActiveStep] = useState(0);
   const [selectedSector, setSelectedSector] = useState<"edu" | "umkm" | "philanthropy">("edu");
   const [selectedModules, setSelectedModules] = useState<string[]>([
     "custom-system-development",
     "domain-hosting",
   ]);
-  const [openCoverage, setOpenCoverage] = useState(0);
+
+  // Section 8: Quick FAQ Accordion
+  const [openFaq, setOpenFaq] = useState(0);
+
+  const sectorContextNote = {
+    edu: {
+      id: "Fokus Pendidikan: PPDB online, CBT, sistem asrama/santri, LMS & AI produktivitas guru.",
+      en: "Education Focus: Online admissions, CBT exams, boarding-school tracking, LMS & educator AI.",
+    },
+    umkm: {
+      id: "Fokus UMKM: Website konversi, inventaris stok, integrasi kasir/ERP & otomasi operasional.",
+      en: "MSME Focus: Conversion websites, inventory tracking, POS/ERP sync & workflow automation.",
+    },
+    philanthropy: {
+      id: "Fokus Filantropi: Portal donasi transparan, manajemen DKM/wakaf & laporan program.",
+      en: "Philanthropy Focus: Transparent donor portals, waqf/mosque operations & program reporting.",
+    },
+  }[activeSectorFilter];
+
+  const portfolioTabs: { key: HomePortfolioFilter; label: { id: string; en: string } }[] = [
+    { key: "featured", label: { id: "Pilihan Unggulan (9)", en: "Featured (9)" } },
+    { key: "all", label: { id: `Semua Karya (${PORTFOLIO_PROJECTS.length})`, en: `All Works (${PORTFOLIO_PROJECTS.length})` } },
+    { key: "edtech", label: { id: "Pendidikan", en: "EdTech" } },
+    { key: "enterprise", label: { id: "Enterprise & Sistem", en: "Enterprise" } },
+    { key: "business", label: { id: "Website Bisnis", en: "Business Web" } },
+    { key: "philanthropy", label: { id: "Filantropi", en: "Philanthropy" } },
+    { key: "emerging", label: { id: "AI & Web3", en: "AI & Emerging" } },
+  ];
+
+  const visiblePortfolio = useMemo(() => {
+    if (portfolioFilter === "featured") {
+      return PORTFOLIO_PROJECTS.filter((p) => FEATURED_NINE_IDS.includes(p.id));
+    }
+    if (portfolioFilter === "all") return PORTFOLIO_PROJECTS;
+    return PORTFOLIO_PROJECTS.filter((p) => p.category === portfolioFilter);
+  }, [portfolioFilter]);
 
   const toggleModule = (slug: string) => {
     setSelectedModules((prev) =>
       prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
     );
   };
-
-  const coverageItems = [
-    {
-      title: lang === "id" ? "7 Kategori Layanan Terintegrasi" : "7 Integrated Service Categories",
-      desc:
-        lang === "id"
-          ? "Custom System Development, IT Training, IT Infrastructure, Hardware Procurement, Domain & Hosting, AI & API Solutions, serta Server Colocation."
-          : "Custom System Development, IT Training, IT Infrastructure, Hardware Procurement, Domain & Hosting, AI & API Solutions, and Server Colocation.",
-    },
-    {
-      title: lang === "id" ? "27+ Rekam Jejak Proyek Nyata" : "27+ Verified Founder Projects",
-      desc:
-        lang === "id"
-          ? "Mencakup EdTech, sistem manajemen operasional, website bisnis, lembaga filantropi, serta eksplorasi teknologi AI dan infrastruktur."
-          : "Spanning EdTech, enterprise management systems, corporate websites, philanthropy portals, and AI/emerging infrastructure.",
-    },
-    {
-      title: lang === "id" ? "4 Pendiri Lintas Kompetensi" : "4 Cross-Disciplinary Founders",
-      desc:
-        lang === "id"
-          ? "Strategi bisnis (Suhandi), infrastruktur server (Dhayu Setiawan), software & AI (Kevin Sanjaya), serta implementasi lapangan (Ridwan Anjasmara)."
-          : "Strategy (Suhandi), infrastructure (Dhayu Setiawan), software & AI (Kevin Sanjaya), and technical operations (Ridwan Anjasmara).",
-    },
-    {
-      title: lang === "id" ? "3 Sektor Dampak Utama" : "3 Core Impact Sectors",
-      desc:
-        lang === "id"
-          ? "Pendidikan (sekolah, madrasah, pesantren), pelaku UMKM berkembang, serta lembaga amil zakat, wakaf, dan yayasan sosial."
-          : "Educational institutions, growing MSMEs, and philanthropic/nonprofit organizations.",
-    },
-  ];
 
   const marqueeItems =
     lang === "id"
@@ -88,169 +113,390 @@ export function HomeBottomSections() {
           "Education · MSMEs · Philanthropy",
         ];
 
-  const activeFounder = FOUNDERS[selectedFounder];
-
   return (
     <>
-      {/* SECTION 7: FOUNDERS EDITORIAL PROOF (Codex powers industry leaders) */}
-      <section id="founders" className="bg-background pt-24 lg:pt-40">
+      {/* SECTION 5: UNIFIED CAPABILITIES & TECHNICAL ARCHITECTURE HUB (#services) */}
+      <section id="services" className="bg-background pt-24 lg:pt-36">
         <SectionHeader
-          line1={lang === "id" ? "Empat pendiri," : "Four founders,"}
-          line2={lang === "id" ? "satu tanggung jawab penuh" : "one accountable team"}
+          line1={lang === "id" ? "Tujuh layanan terpadu" : "Seven core capabilities"}
+          line2={lang === "id" ? "dalam satu arsitektur" : "in one unified stack"}
           description={
             lang === "id"
-              ? "DSKR Teknologi Indonesia dibangun atas kolaborasi empat pendiri dengan keahlian saling melengkapi dari hulu ke hilir."
-              : "DSKR is built by four complementary partners spanning strategy, infrastructure, software engineering, and field support."
+              ? "Pilih kategori layanan untuk meninjau modul teknis, blueprint arsitektur, hasil serah terima, dan dukungan infrastruktur hulu-ke-hilir."
+              : "Switch any of our seven service lines to inspect technical deliverables, blueprints, and end-to-end infrastructure execution."
           }
         />
 
-        <div className="mt-10 border-y border-hairline bg-[#111111] text-white">
-          <div className="grid gap-px bg-white/10 lg:grid-cols-12">
-            {/* Founder Selector Tabs */}
-            <div className="grid min-w-0 grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              {FOUNDERS.map((f, idx) => {
-                const isSelected = selectedFounder === idx;
-                return (
-                  <button
-                    key={f.name}
-                    type="button"
-                    onClick={() => setSelectedFounder(idx)}
-                    className={`flex min-w-0 cursor-pointer items-center justify-between gap-3 px-4 py-4 sm:px-5 sm:py-5 text-left transition-colors ${
-                      isSelected ? "bg-[#1d1d1d]" : "bg-[#111111] hover:bg-[#181818]"
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span
-                        className={`flex size-9 shrink-0 items-center justify-center rounded font-mono text-xs font-bold ${
-                          isSelected
-                            ? "bg-brand text-brand-foreground"
-                            : "bg-white/10 text-white"
-                        }`}
-                      >
-                        {f.initials}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-white">{f.name}</p>
-                        <p className="truncate font-mono text-[11px] uppercase tracking-wider text-white/50">
-                          {f.role}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      className={`size-4 shrink-0 transition-opacity ${
-                        isSelected ? "text-brand opacity-100" : "opacity-30"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Founder Detail Panel */}
-            <div className="flex min-w-0 flex-col justify-between bg-[#141414] p-5 sm:p-6 lg:col-span-7 lg:p-10">
-              <div>
-                <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
-                  {activeFounder.role}
-                </span>
-                <blockquote className="mt-6 max-w-[580px] text-xl font-medium leading-[1.35] tracking-[-0.02em] text-white sm:text-2xl">
-                  “{activeFounder.bio[lang]}”
-                </blockquote>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-                <div className="flex flex-wrap gap-2">
-                  {activeFounder.focus.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/80"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <Link prefetch={false}
-                  href="/tentang/"
-                  className="font-mono text-xs font-medium text-brand underline underline-offset-4"
+        {/* Ecosystem Command Overview + Infrastructure Visual */}
+        <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12">
+          <div className="bg-background p-5 lg:col-span-5 lg:p-6">
+            <BklitTelemetryHUD
+              title="DSKR // ONE-STOP STACK MATRIX"
+              metrics={[
+                { label: lang === "id" ? "Layanan" : "Services", value: "07", delta: "ACTIVE" },
+                { label: lang === "id" ? "Integrasi" : "Stages", value: "07", delta: "SOP" },
+                { label: lang === "id" ? "Sektor" : "Sectors", value: "03", delta: "ID/EN" },
+              ]}
+            />
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              {[
+                { icon: Server, label: "Server & Colocation" },
+                { icon: ShieldCheck, label: "Network Security" },
+                { icon: Cpu, label: "Hardware & Smartboard" },
+                { icon: Layers, label: "Domain, SSL & VPS" },
+              ].map(({ icon: Icon, label }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-2 rounded-lg border border-hairline bg-card px-3 py-2.5 text-xs font-medium text-foreground"
                 >
-                  {lang === "id" ? "Profil lengkap perusahaan →" : "Full company profile →"}
+                  <Icon className="size-3.5 shrink-0 text-foreground/70" />
+                  <span className="truncate">{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between bg-background p-5 lg:col-span-7 lg:p-6">
+            <div className="relative aspect-[16/7] w-full overflow-hidden rounded-xl border border-hairline bg-card">
+              <img
+                src="/images/hero-architecture.jpg"
+                alt="DSKR Enterprise Engineering & Infrastructure"
+                className="size-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="rounded bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">
+                  INFRASTRUCTURE · SOFTWARE · APPLIED AI
+                </span>
+                <Link
+                  prefetch={false}
+                  href="/layanan/"
+                  className="inline-flex items-center gap-1 rounded bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#111] transition-colors hover:bg-brand"
+                >
+                  {lang === "id" ? "Direktori 7 Layanan" : "All 7 Services"}
+                  <ArrowUpRight className="size-3" />
                 </Link>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* SECTION 8: ADVANTAGES & COMPANY VALUES (3-column hairline grid) */}
-      <section className="bg-background pt-24 lg:pt-40">
-        <SectionHeader
-          line1={lang === "id" ? "Fokus pada misi Anda," : "Ship your mission,"}
-          line2={lang === "id" ? "kami urus teknologinya" : "not IT headaches"}
-          description={
-            lang === "id"
-              ? "Lima keunggulan operasional dan tiga nilai inti yang memandu setiap implementasi DSKR."
-              : "Five competitive strengths and three core values guiding every DSKR engagement."
-          }
-        />
-
-        <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-3">
-          {ADVANTAGES.map((adv) => (
-            <div
-              key={adv.num}
-              className="flex min-h-[240px] flex-col justify-between bg-background px-5 py-6"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-xl font-medium leading-[1.3] tracking-[-0.03em] text-foreground">
-                  {adv.title[lang]}
-                </h3>
-                <span className="flex size-7 shrink-0 items-center justify-center rounded bg-[#292929] font-mono text-[11px] font-semibold text-brand">
-                  {adv.num}
+        {/* All 7 Service Tabs */}
+        <div
+          role="tablist"
+          aria-label={lang === "id" ? "Pilih 7 Kategori Layanan" : "Select 7 Service Categories"}
+          className="grid grid-cols-2 gap-px border-b border-hairline bg-hairline sm:grid-cols-4 lg:grid-cols-7"
+        >
+          {SERVICES.map((srv, idx) => {
+            const active = activeServiceIdx === idx;
+            return (
+              <button
+                key={srv.slug}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveServiceIdx(idx)}
+                className={`flex min-w-0 cursor-pointer flex-col items-start justify-between gap-1 px-3.5 py-3.5 text-left transition-colors ${
+                  active
+                    ? "bg-[#111111] text-white"
+                    : "bg-background text-foreground/75 hover:bg-card hover:text-foreground"
+                }`}
+              >
+                <span
+                  className={`font-mono text-[10px] font-semibold ${
+                    active ? "text-brand" : "text-foreground/45"
+                  }`}
+                >
+                  {srv.num}
                 </span>
-              </div>
-              <p className="mt-8 text-sm leading-[1.5] text-foreground/75">{adv.desc[lang]}</p>
-            </div>
-          ))}
+                <span className="line-clamp-2 text-xs font-medium tracking-[-0.02em]">
+                  {srv.shortTitle[lang]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* 6th Cell: 3 Core Company Values Summary */}
-          <div className="flex min-h-[240px] flex-col justify-between bg-card px-5 py-6">
-            <div>
-              <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
-                {lang === "id" ? "3 NILAI PERUSAHAAN" : "3 CORE VALUES"}
-              </span>
-              <div className="mt-4 space-y-2.5">
-                {COMPANY_VALUES.map((val) => (
-                  <div key={val.num} className="flex items-baseline justify-between border-b border-hairline pb-2 last:border-b-0 last:pb-0">
-                    <span className="text-sm font-medium text-foreground">{val.title[lang]}</span>
-                    <span className="font-mono text-[11px] text-foreground/45">{val.num}</span>
+        {/* Active Service Details + Terminal Blueprint */}
+        <div className="border-b border-hairline bg-card/50 p-4 sm:p-6 lg:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: "edu", label: { id: "Pendidikan", en: "Education" } },
+                  { id: "umkm", label: { id: "UMKM", en: "MSMEs" } },
+                  { id: "philanthropy", label: { id: "Filantropi", en: "Philanthropy" } },
+                ] as const
+              ).map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => setActiveSectorFilter(sec.id)}
+                  className={`rounded px-3 py-1.5 font-mono text-xs transition-colors ${
+                    activeSectorFilter === sec.id
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-hairline bg-background text-foreground/65 hover:text-foreground"
+                  }`}
+                >
+                  {sec.label[lang]}
+                </button>
+              ))}
+            </div>
+
+            <Link
+              prefetch={false}
+              href={`/layanan/${selectedService.slug}/`}
+              className="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4"
+            >
+              {lang === "id" ? "Detail lengkap layanan" : "Full service spec"}
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="min-w-0 space-y-4 lg:col-span-6">
+              <div className="flex items-center gap-2">
+                <span className="rounded bg-brand px-2 py-0.5 font-mono text-xs font-semibold text-brand-foreground">
+                  {selectedService.num}
+                </span>
+                <h3 className="text-xl font-medium tracking-[-0.03em] text-foreground">
+                  {selectedService.title[lang]}
+                </h3>
+              </div>
+              <p className="text-sm leading-[1.55] text-foreground/75">
+                {selectedService.summary[lang]}
+              </p>
+              <p className="rounded-md border border-hairline bg-background px-3 py-2 text-xs text-foreground/80">
+                {sectorContextNote[lang]}
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {selectedService.subItems.slice(0, 4).map((sub) => (
+                  <div
+                    key={sub.name}
+                    className="rounded-md border border-hairline bg-background p-3"
+                  >
+                    <p className="text-xs font-medium text-foreground">{sub.name}</p>
+                    <p className="mt-1 text-[11px] leading-[1.4] text-foreground/60">
+                      {sub.desc[lang]}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
-            <Link prefetch={false}
-              href="/tentang/"
-              className="mt-4 font-mono text-xs font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4"
+
+            <SpatialCard3D maxTilt={4} className="h-full rounded-xl lg:col-span-6">
+              <div className="flex h-full min-w-0 flex-col justify-between rounded-xl border border-hairline bg-[#111111] p-4 text-white sm:p-5">
+                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Terminal className="size-4 shrink-0 text-brand" />
+                    <span className="truncate font-mono text-xs text-white/80">
+                      {selectedService.codeSnippetTitle}
+                    </span>
+                  </div>
+                  <span className="shrink-0 rounded bg-brand/20 px-2 py-0.5 font-mono text-[10px] text-brand">
+                    BLUEPRINT
+                  </span>
+                </div>
+                <pre className="my-5 max-w-full overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs leading-[1.6] text-white/90">
+                  <code>{selectedService.codeSnippet}</code>
+                </pre>
+                <div className="border-t border-white/10 pt-3">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                    {lang === "id" ? "Deliverables Utama" : "Key Deliverables"}
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {selectedService.deliverables.map((d, i) => (
+                      <li key={i} className="flex items-center gap-2 text-xs text-white/85">
+                        <CheckCircle2 className="size-3.5 shrink-0 text-brand" />
+                        <span>{d[lang]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </SpatialCard3D>
+          </div>
+        </div>
+
+        {/* 3D Interactive Real Visual Architecture Stack */}
+        <div className="border-b border-hairline p-4 sm:p-6 lg:p-8">
+          <ParallaxLayer range={14}>
+            <ParallaxSectionReveal>
+              <ArchStack3D context="home" />
+            </ParallaxSectionReveal>
+          </ParallaxLayer>
+        </div>
+      </section>
+
+      {/* SECTION 6: PROOF IN PRODUCTION — CURATED FEATURED 9 + 27 PORTFOLIO CATALOG (#portfolio) */}
+      <section id="portfolio" className="bg-background pt-24 lg:pt-36">
+        <SectionHeader
+          line1={lang === "id" ? "Karya nyata di lapangan," : "Proven in production,"}
+          line2={lang === "id" ? "semua bisa Anda periksa" : "verifiable live work"}
+          description={
+            lang === "id"
+              ? "Tinjau pratinjau halaman langsung dari rekam jejak profesional para pendiri DSKR. Pilih tampilan unggulan (9) atau buka seluruh 27 proyek."
+              : "Inspect live webpage previews from DSKR founders' professional track record—curated highlights (9) or expand all 27 live links."
+          }
+        />
+
+        <div className="mt-10 border-y border-hairline bg-card/30">
+          <div className="flex flex-col gap-3 border-b border-hairline bg-background px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap gap-1.5">
+              {portfolioTabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setPortfolioFilter(tab.key)}
+                  className={`rounded px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
+                    portfolioFilter === tab.key
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-hairline bg-background text-foreground/70 hover:text-foreground"
+                  }`}
+                >
+                  {tab.label[lang]}
+                </button>
+              ))}
+            </div>
+
+            <Link
+              prefetch={false}
+              href="/portofolio/"
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
             >
-              {lang === "id" ? "Visi, Misi & Nilai →" : "Vision, Mission & Values →"}
+              {lang === "id" ? "Katalog Lengkap 27 Karya & Pencarian" : "Full 27-Work Catalog & Search"}
+              <ArrowRight className="size-3.5" />
             </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-3">
+            {visiblePortfolio.map((proj) => (
+              <PortfolioCard key={proj.id} project={proj} lang={lang} />
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3 border-t border-hairline bg-card/60 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <span className="text-foreground/65">
+              {lang === "id"
+                ? "Batas klaim transparan: Portofolio di atas merupakan rekam jejak profesional & kontribusi para pendiri (bukan klaim kontrak resmi badan usaha DSKR)."
+                : "Attribution transparency: Portfolio projects represent our founders' professional track records and contributions."}
+            </span>
+            {portfolioFilter === "featured" ? (
+              <button
+                type="button"
+                onClick={() => setPortfolioFilter("all")}
+                className="shrink-0 cursor-pointer font-mono font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
+              >
+                {lang === "id" ? "Tampilkan Semua 27 di Sini →" : "Expand All 27 Here →"}
+              </button>
+            ) : null}
           </div>
         </div>
       </section>
 
-      {/* SECTION 9: INTERACTIVE FLEXIBLE PARTNERSHIP & SCOPE ESTIMATOR (Codex Pricing Slot) */}
-      <section id="partnership" className="bg-background pt-24 lg:pt-40">
+      {/* SECTION 7: ALUR KERJA SAMA 7 TAHAP & SIMULASI SKEMA PROYEK (#workflow + #partnership) */}
+      <section id="workflow" className="bg-background pt-24 lg:pt-36">
         <SectionHeader
-          line1={lang === "id" ? "Skema kerja sama" : "Flexible partnership"}
-          line2={lang === "id" ? "fleksibel & terukur" : "built for your scale"}
+          line1={lang === "id" ? "Alur kerja terstruktur" : "Structured delivery"}
+          line2={lang === "id" ? "& skema kerja sama fleksibel" : "& flexible engagement"}
           description={
             lang === "id"
-              ? "Pilih sektor dan kombinasi layanan untuk menyusun rancangan scope proyek sebelum sesi konsultasi."
-              : "Select your sector and service modules to shape your initial project brief before consulting."
+              ? "Tujuh tahapan kolaboratif yang jelas dari analisis kebutuhan hingga maintenance, dipadukan simulasi paket sesuai kapasitas institusi."
+              : "Seven transparent workflow stages paired with flexible partnership tiers tailored to your budget and timeline."
           }
         />
 
-        <div className="relative mt-10 border-y border-hairline px-4 py-12 lg:px-8 lg:py-16">
+        {/* Part A: 7-Stage Workflow */}
+        <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12">
+          <div className="min-w-0 divide-y divide-hairline bg-background lg:col-span-5">
+            {WORKFLOW_STEPS.map((st, idx) => {
+              const active = activeStep === idx;
+              return (
+                <button
+                  key={st.step}
+                  type="button"
+                  onClick={() => setActiveStep(idx)}
+                  className={`flex w-full cursor-pointer items-start gap-4 px-5 py-4 text-left transition-colors ${
+                    active ? "bg-accent dark:bg-[#242424]" : "bg-background hover:bg-card"
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded font-mono text-[11px] font-semibold ${
+                      active
+                        ? "bg-brand text-brand-foreground"
+                        : "bg-secondary text-foreground/65"
+                    }`}
+                  >
+                    {st.step}
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">{st.title[lang]}</p>
+                    {active ? (
+                      <p className="mt-1 text-xs leading-[1.45] text-foreground/70">
+                        {st.desc[lang]}
+                      </p>
+                    ) : null}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="bg-dash-grid flex flex-col justify-between bg-background p-6 lg:col-span-7 lg:p-10">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-xs font-semibold text-brand-foreground">
+                STAGE {WORKFLOW_STEPS[activeStep].step} / 07
+              </span>
+              <h3 className="mt-5 text-3xl font-medium tracking-[-0.03em] text-foreground">
+                {WORKFLOW_STEPS[activeStep].title[lang]}
+              </h3>
+              <p className="mt-3 max-w-[480px] text-base leading-[1.55] text-foreground/75">
+                {WORKFLOW_STEPS[activeStep].desc[lang]}
+              </p>
+            </div>
+
+            <div className="mt-8 rounded-xl border border-hairline bg-card p-5">
+              <div className="flex items-center justify-between text-xs text-foreground/55">
+                <span className="font-mono uppercase">
+                  {lang === "id" ? "Progres Siklus Proyek" : "Project Lifecycle Progress"}
+                </span>
+                <span className="font-mono">
+                  {Math.round(((activeStep + 1) / WORKFLOW_STEPS.length) * 100)}%
+                </span>
+              </div>
+              <div className="mt-3 grid grid-cols-7 gap-1.5">
+                {WORKFLOW_STEPS.map((s, idx) => (
+                  <div
+                    key={s.step}
+                    className={`h-2 rounded-sm transition-colors ${
+                      idx <= activeStep ? "bg-brand" : "bg-hairline"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="text-xs text-foreground/60">
+                  {lang === "id"
+                    ? "Tahap konsultasi awal tidak mengikat."
+                    : "Initial consultation carries zero obligation."}
+                </span>
+                <Link
+                  prefetch={false}
+                  href="/kontak/"
+                  className="font-mono text-xs font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4"
+                >
+                  {lang === "id" ? "Mulai Tahap 01 →" : "Start Stage 01 →"}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Part B: Interactive Partnership Scope Estimator (#partnership) */}
+        <div id="partnership" className="relative border-b border-hairline px-4 py-12 lg:px-8 lg:py-16">
           <div aria-hidden="true" className="bg-dash-grid-subtle pointer-events-none absolute inset-0" />
 
-          {/* Interactive Scope Selector Pills */}
           <div className="relative mx-auto mb-10 max-w-[960px] rounded-xl border border-hairline bg-background p-4 shadow-sm">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
@@ -307,7 +553,6 @@ export function HomeBottomSections() {
             </div>
           </div>
 
-          {/* 3 Codex-Style 3D Partnership Cards */}
           <ParallaxSectionReveal>
             <div className="relative mx-auto grid max-w-[1040px] grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:gap-7">
               {SCOPE_PACKAGES.map((pkg) => (
@@ -318,57 +563,61 @@ export function HomeBottomSections() {
                 >
                   <SpatialCard3D
                     maxTilt={pkg.highlighted ? 6 : 4}
-                    className="w-full h-full rounded-[16px]"
+                    className="h-full w-full rounded-[16px]"
                   >
-                <div
-                  className={`flex h-full w-full flex-col justify-between rounded-[16px] border px-5 py-6 ${
-                    pkg.highlighted
-                      ? "border-foreground bg-background shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] ring-2 ring-brand"
-                      : "border-hairline bg-background"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground/55">
-                        {pkg.badge[lang]}
-                      </span>
-                      {pkg.highlighted ? (
-                        <span className="size-2.5 rounded-full bg-brand ring-4 ring-brand/30" />
-                      ) : null}
-                    </div>
-                    <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-foreground">
-                      {pkg.name[lang]}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-[1.45] text-foreground/65">
-                      {pkg.subtitle[lang]}
-                    </p>
+                    <div
+                      className={`flex h-full w-full flex-col justify-between rounded-[16px] border px-5 py-6 ${
+                        pkg.highlighted
+                          ? "border-foreground bg-background shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)] ring-2 ring-brand"
+                          : "border-hairline bg-background"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground/55">
+                            {pkg.badge[lang]}
+                          </span>
+                          {pkg.highlighted ? (
+                            <span className="size-2.5 rounded-full bg-brand ring-4 ring-brand/30" />
+                          ) : null}
+                        </div>
+                        <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-foreground">
+                          {pkg.name[lang]}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-[1.45] text-foreground/65">
+                          {pkg.subtitle[lang]}
+                        </p>
 
-                    <div className="mt-5 border-t border-hairline pt-4">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/45">
-                        {lang === "id" ? "Cakupan Utama" : "Included Scope"}
-                      </p>
-                      <ul className="mt-3 space-y-2.5">
-                        {pkg.features[lang].map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5 text-xs leading-[1.45] text-foreground/85">
-                            <Check className="mt-0.5 size-3.5 shrink-0 text-foreground" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
+                        <div className="mt-5 border-t border-hairline pt-4">
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/45">
+                            {lang === "id" ? "Cakupan Utama" : "Included Scope"}
+                          </p>
+                          <ul className="mt-3 space-y-2.5">
+                            {pkg.features[lang].map((feat) => (
+                              <li
+                                key={feat}
+                                className="flex items-start gap-2.5 text-xs leading-[1.45] text-foreground/85"
+                              >
+                                <Check className="mt-0.5 size-3.5 shrink-0 text-foreground" />
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
 
-                  <Link prefetch={false}
-                    href={`/kontak/?paket=${pkg.id}&sektor=${selectedSector}&layanan=${selectedModules.join(",")}`}
-                    className={`mt-7 flex h-11 items-center justify-center rounded-md text-xs font-semibold transition-opacity hover:opacity-90 ${
-                      pkg.highlighted
-                        ? "bg-primary text-primary-foreground"
-                        : "border border-hairline bg-card text-foreground hover:bg-accent"
-                    }`}
-                  >
-                    {lang === "id" ? "Ajukan Konsultasi Skema Ini →" : "Request Scope Consultation →"}
-                  </Link>
-                  </div>
+                      <Link
+                        prefetch={false}
+                        href={`/kontak/?paket=${pkg.id}&sektor=${selectedSector}&layanan=${selectedModules.join(",")}`}
+                        className={`mt-7 flex h-11 items-center justify-center rounded-md text-xs font-semibold transition-opacity hover:opacity-90 ${
+                          pkg.highlighted
+                            ? "bg-primary text-primary-foreground"
+                            : "border border-hairline bg-card text-foreground hover:bg-accent"
+                        }`}
+                      >
+                        {lang === "id" ? "Ajukan Konsultasi Skema Ini →" : "Request Scope Consultation →"}
+                      </Link>
+                    </div>
                   </SpatialCard3D>
                 </ParallaxLayer>
               ))}
@@ -377,65 +626,41 @@ export function HomeBottomSections() {
         </div>
       </section>
 
-      {/* SECTION 10: COMPREHENSIVE COVERAGE MATRIX */}
-      <section className="bg-background pt-24 lg:pt-40">
-        <div className="px-4 sm:px-5">
-          <h2 className="text-[2rem] font-medium leading-none tracking-[-0.04em] sm:text-5xl sm:leading-[92%] lg:text-[3.5rem]">
-            <span className="reveal-line block text-foreground/90">
-              {lang === "id" ? "Cakupan teknologi" : "The most complete"}
-            </span>
-            <span className="reveal-line block text-foreground/50">
-              {lang === "id" ? "paling menyeluruh" : "institutional coverage"}
-            </span>
-          </h2>
-        </div>
-
-        <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:min-h-[460px] lg:grid-cols-[1fr_420px]">
-          {/* Left Visual Summary Canvas */}
-          <div className="bg-dash-grid relative flex flex-col justify-between overflow-hidden bg-background p-6 lg:p-10">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[
-                { num: "07", label: lang === "id" ? "Kategori Layanan" : "Service Categories" },
-                { num: String(PORTFOLIO_PROJECTS.length), label: lang === "id" ? "Karya Terverifikasi" : "Verified Works" },
-                { num: String(FOUNDERS.length), label: lang === "id" ? "Pendiri Ahli" : "Specialist Founders" },
-                { num: String(TARGET_MARKETS.length), label: lang === "id" ? "Sektor Utama" : "Core Sectors" },
-              ].map((stat) => (
-                <div key={stat.label} className="rounded-lg border border-hairline bg-background/95 p-4">
-                  <p className="font-satoshi text-3xl font-medium tracking-[-0.04em] text-foreground">
-                    {stat.num}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-foreground/60">{stat.label}</p>
-                </div>
-              ))}
+      {/* SECTION 8: OBJECTION HANDLING (PRE-FAQ) + MARQUEE + EXECUTIVE CTA */}
+      <section className="bg-background pt-20 lg:pt-28">
+        <div className="px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/50">
+                {lang === "id" ? "Klarifikasi Sebelum Konsultasi" : "Pre-Consultation FAQ"}
+              </span>
+              <h2 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-3xl">
+                {lang === "id" ? "Pertanyaan umum mitra institusi" : "Common partner questions"}
+              </h2>
             </div>
-
-            <div className="mt-8 rounded-xl border border-hairline bg-background/95 p-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/50">
-                {lang === "id" ? "Visi Perusahaan" : "Corporate Vision"}
-              </p>
-              <p className="mt-2 text-lg font-medium leading-[1.4] tracking-[-0.02em] text-foreground">
-                {lang === "id"
-                  ? "“Mewujudkan pemerataan pemanfaatan teknologi digital guna meningkatkan daya saing institusi dan pelaku usaha di Indonesia.”"
-                  : "“Realizing equitable digital technology adoption to elevate the competitiveness of Indonesian institutions and businesses.”"}
-              </p>
-            </div>
+            <Link
+              prefetch={false}
+              href="/faq/"
+              className="font-mono text-xs font-medium text-foreground underline decoration-brand decoration-2 underline-offset-4"
+            >
+              {lang === "id" ? "Lihat semua FAQ →" : "Read full FAQ →"}
+            </Link>
           </div>
 
-          {/* Right Interactive Accordion */}
-          <div className="flex flex-col divide-y divide-hairline bg-background">
-            {coverageItems.map((item, idx) => {
-              const isOpen = openCoverage === idx;
+          <div className="divide-y divide-hairline border-b border-hairline">
+            {FAQ_ITEMS.slice(0, 4).map((item, idx) => {
+              const isOpen = openFaq === idx;
               return (
                 <button
-                  key={item.title}
+                  key={item.q.en}
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenCoverage(idx)}
-                  className="flex flex-1 cursor-pointer flex-col justify-between bg-background p-5 text-left transition-colors hover:bg-card"
+                  onClick={() => setOpenFaq(idx)}
+                  className="flex w-full cursor-pointer flex-col py-4 text-left transition-colors hover:bg-card/50 sm:px-2"
                 >
                   <div className="flex w-full items-center justify-between gap-4">
-                    <span className="text-lg font-medium tracking-[-0.02em] text-foreground">
-                      {item.title}
+                    <span className="text-sm font-medium text-foreground sm:text-base">
+                      {item.q[lang]}
                     </span>
                     <span className="flex size-7 shrink-0 items-center justify-center rounded border border-hairline text-foreground/70">
                       {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
@@ -447,10 +672,10 @@ export function HomeBottomSections() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="mt-3 overflow-hidden text-sm leading-[1.5] text-foreground/70"
+                        transition={{ duration: 0.2 }}
+                        className="mt-3 max-w-[780px] overflow-hidden text-xs leading-[1.55] text-foreground/70 sm:text-sm"
                       >
-                        {item.desc}
+                        {item.a[lang]}
                       </motion.p>
                     ) : null}
                   </AnimatePresence>
@@ -459,77 +684,11 @@ export function HomeBottomSections() {
             })}
           </div>
         </div>
-      </section>
 
-      {/* SECTION 11: ENDPOINT-STYLE SERVICE EXPLORER (4x2 Pixel Matrix Cards) */}
-      <section className="bg-background pt-24 lg:pt-40">
-        <div className="px-4 sm:px-5">
-          <h2 className="text-[2rem] font-medium leading-none tracking-[-0.04em] sm:text-5xl sm:leading-[92%] lg:text-[3.5rem]">
-            <span className="reveal-line block text-foreground/90">
-              {lang === "id" ? "Jelajahi seluruh" : "Explore all"}
-            </span>
-            <span className="reveal-line block text-foreground/50">
-              {lang === "id" ? "layanan & karya kami" : "services & track record"}
-            </span>
-          </h2>
+        <div className="mt-16">
+          <MarqueeBanner items={marqueeItems} />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-px border-y border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((srv, idx) => (
-            <Link prefetch={false}
-              key={srv.slug}
-              href={`/layanan/${srv.slug}/`}
-              className="group relative flex min-h-[210px] sm:h-[260px] flex-col justify-between overflow-hidden bg-background p-[18px] transition-colors [--cell:#f4f4f5] [--scrim:#ffffff] hover:bg-[#f7f7f7] hover:[--cell:#e5ff5d] hover:[--scrim:#f7f7f7] dark:[--cell:#1f1f22] dark:[--scrim:#181818] dark:hover:bg-[#1d1d1d] dark:hover:[--cell:#e5ff5d] dark:hover:[--scrim:#1d1d1d]"
-            >
-              <EndpointPixelGrid seed={idx + 1} />
-              <div className="relative z-10 flex items-center gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[#181818] font-mono text-xs font-semibold text-brand dark:bg-[#292929]">
-                  {srv.num}
-                </span>
-                <span className="text-lg font-medium leading-[1.3] tracking-[-0.02em] text-foreground">
-                  {srv.shortTitle[lang]}
-                </span>
-              </div>
-              <p className="relative z-10 line-clamp-2 text-xs leading-[1.45] text-foreground/70">
-                {srv.tagline[lang]}
-              </p>
-              <span className="relative z-10 inline-flex items-center gap-2 text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground">
-                <KineticText text={lang === "id" ? "Jelajahi" : "Explore"} />
-                <ArrowUpRight className="size-3.5" />
-              </span>
-            </Link>
-          ))}
-
-          {/* 8th Grid Cell -> 27 Portfolio */}
-          <Link prefetch={false}
-            href="/portofolio/"
-            className="group relative flex min-h-[210px] sm:h-[260px] flex-col justify-between overflow-hidden bg-background p-[18px] transition-colors [--cell:#f4f4f5] [--scrim:#ffffff] hover:bg-[#f7f7f7] hover:[--cell:#e5ff5d] hover:[--scrim:#f7f7f7] dark:[--cell:#1f1f22] dark:[--scrim:#181818] dark:hover:bg-[#1d1d1d] dark:hover:[--cell:#e5ff5d] dark:hover:[--scrim:#1d1d1d]"
-          >
-            <EndpointPixelGrid seed={9} />
-            <div className="relative z-10 flex items-center gap-3">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-brand font-mono text-xs font-bold text-brand-foreground">
-                27
-              </span>
-              <span className="text-lg font-medium leading-[1.3] tracking-[-0.02em] text-foreground">
-                {lang === "id" ? "Portofolio Pendiri" : "Founder Portfolio"}
-              </span>
-            </div>
-            <p className="relative z-10 line-clamp-2 text-xs leading-[1.45] text-foreground/70">
-              {lang === "id"
-                ? "27 tautan proyek langsung di sektor EdTech, Enterprise, Bisnis, Filantropi & AI."
-                : "27 live project links across EdTech, Enterprise, Business, Philanthropy & AI."}
-            </p>
-            <span className="relative z-10 inline-flex items-center gap-2 text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground">
-              <KineticText text={lang === "id" ? "Buka Katalog" : "Open Catalog"} />
-              <ArrowUpRight className="size-3.5" />
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* SECTION 12: MARQUEE HIGHLIGHTS + EXECUTIVE FINAL CTA */}
-      <section className="bg-background pt-20">
-        <MarqueeBanner items={marqueeItems} />
         <ExecutiveCTA context="home" />
       </section>
     </>
