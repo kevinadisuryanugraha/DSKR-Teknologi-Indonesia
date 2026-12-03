@@ -444,9 +444,11 @@ export function ArchStack3D({
               <button
                 key={l.code}
                 type="button"
+                aria-label={`${l.code} · ${l.tabLabel}: ${l.title}`}
+                aria-pressed={activeLayer === idx}
                 onClick={() => setActiveLayer(idx)}
                 className={cn(
-                  "overflow-hidden rounded-lg border p-1 transition-all",
+                  "overflow-hidden rounded-lg border p-1 transition-all cursor-pointer",
                   activeLayer === idx
                     ? "border-foreground ring-2 ring-brand"
                     : "border-hairline opacity-70 hover:opacity-100"

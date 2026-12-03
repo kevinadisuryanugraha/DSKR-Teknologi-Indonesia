@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Printer } from "lucide-react";
 import {
   ADVANTAGES,
   COMPANY_VALUES,
   FOUNDERS,
+  SERVICES,
   SITE_INFO,
   TARGET_MARKETS,
+  WORKFLOW_STEPS,
 } from "@/data/site";
 import { useApp } from "@/components/Providers";
 import { SectionHeader } from "@/components/CodexPrimitives";
@@ -21,10 +23,10 @@ export default function TentangPage() {
   const missions =
     lang === "id"
       ? [
-          "Menyediakan produk dan jasa teknologi informasi yang terintegrasi sesuai dengan kebutuhan pelanggan.",
+          "Menyediakan produk dan jasa teknologi informasi yang terintegrasi untuk institusi dan pelaku usaha.",
           "Mendorong percepatan digitalisasi sektor pendidikan, UMKM, dan lembaga filantropi.",
-          "Mengembangkan solusi teknologi yang mampu meningkatkan produktivitas, efisiensi operasional, dan daya saing pelanggan.",
-          "Menyediakan dukungan teknis berkelanjutan untuk memastikan keberlangsungan pemanfaatan teknologi.",
+          "Mengembangkan solusi teknologi yang meningkatkan produktivitas, efisiensi operasional, dan daya saing.",
+          "Menyediakan dukungan teknis berkelanjutan untuk menjaga keberlangsungan pemanfaatan sistem.",
         ]
       : [
           "Provide integrated IT products and services aligned with each client's specific needs.",
@@ -34,8 +36,8 @@ export default function TentangPage() {
         ];
 
   return (
-    <div className="pt-28 pb-16">
-      <div className="px-4 pb-10 sm:px-6 lg:px-8">
+    <div className="pt-28 pb-16 print:pt-0 print:pb-0">
+      <div className="px-4 pb-10 sm:px-6 lg:px-8 print:hidden">
         <span className="inline-flex items-center gap-2 rounded bg-brand px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-foreground">
           {lang === "id" ? "PROFIL & TATA KELOLA" : "PROFILE & GOVERNANCE"}
         </span>
@@ -45,15 +47,31 @@ export default function TentangPage() {
             : "Four founding disciplines, one standard of accountability."}
         </h1>
         <p className="mt-5 max-w-[680px] text-base leading-[1.55] text-foreground/75">
-          {SITE_INFO.brand} {lang === "id"
+          {SITE_INFO.brand}{" "}
+          {lang === "id"
             ? "dibangun sebagai mitra IT terpadu untuk menjembatani kesenjangan teknologi di sekolah, pesantren, UMKM berkembang, serta lembaga filantropi tanpa pembengkakan koordinasi banyak vendor."
             : "unites strategy, software engineering, server infrastructure, and field onboarding to close technology execution gaps across schools, MSMEs, and philanthropic organizations."}
         </p>
+
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-hairline bg-card px-4 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            <Printer className="size-4" />
+            <span>
+              {lang === "id"
+                ? "Cetak / Simpan Profil Perusahaan (PDF A4)"
+                : "Print / Save Company Profile (PDF A4)"}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Vision & Mission */}
-      <div className="grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12">
-        <SpatialCard3D maxTilt={4} className="lg:col-span-5 h-full">
+      <div className="grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12 print:hidden">
+        <SpatialCard3D maxTilt={4} className="h-full lg:col-span-5">
           <div className="h-full bg-[#111111] p-6 text-white lg:p-8">
             <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
               {lang === "id" ? "VISI PERUSAHAAN" : "VISION"}
@@ -84,7 +102,7 @@ export default function TentangPage() {
       </div>
 
       {/* 3D Organizational & Capability Architecture + Parallax */}
-      <ParallaxSectionReveal className="px-4 pt-12 sm:px-6 lg:px-8 space-y-4">
+      <ParallaxSectionReveal className="space-y-4 px-4 pt-12 sm:px-6 lg:px-8 print:hidden">
         <ParallaxLayer range={10}>
           <BklitTelemetryHUD
             title="DSKR // ORGANIZATIONAL ARCHITECTURE"
@@ -101,7 +119,7 @@ export default function TentangPage() {
       </ParallaxSectionReveal>
 
       {/* Company Values */}
-      <section className="pt-20">
+      <section className="pt-20 print:hidden">
         <SectionHeader
           line1={lang === "id" ? "Nilai perusahaan" : "Core values"}
           line2={lang === "id" ? "yang kami pegang" : "guiding our craft"}
@@ -120,7 +138,7 @@ export default function TentangPage() {
       </section>
 
       {/* 4 Founders */}
-      <section className="pt-20">
+      <section className="pt-20 print:hidden">
         <SectionHeader
           line1={lang === "id" ? "Empat pendiri" : "Four founding partners"}
           line2={lang === "id" ? "kolaborasi lintas keahlian" : "complementary expertise"}
@@ -160,7 +178,7 @@ export default function TentangPage() {
       </section>
 
       {/* 5 Competitive Advantages & Target Markets */}
-      <section className="pt-20">
+      <section className="pt-20 print:hidden">
         <SectionHeader
           line1={lang === "id" ? "Keunggulan & pasar" : "Strengths & focus"}
           line2={lang === "id" ? "yang kami layani" : "markets we serve"}
@@ -187,7 +205,102 @@ export default function TentangPage() {
         </div>
       </section>
 
-      <ExecutiveCTA context="about" />
+      <div className="print:hidden">
+        <ExecutiveCTA context="about" />
+      </div>
+
+      {/* Print-Only Formal A4 Executive Company Profile Summary */}
+      <div className="hidden space-y-5 pt-2 text-[#111111] print:block">
+        <div className="flex items-start justify-between border-b-2 border-[#111111] pb-3">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#555555]">
+              COMPANY PROFILE OVERVIEW
+            </p>
+            <h2 className="mt-0.5 text-2xl font-semibold tracking-tight">{SITE_INFO.brand}</h2>
+            <p className="text-xs text-[#444444]">{SITE_INFO.tagline[lang]}</p>
+          </div>
+          <div className="text-right font-mono text-[10px] text-[#444444]">
+            <p>{SITE_INFO.contact.email}</p>
+            <p>{SITE_INFO.contact.whatsappDisplay}</p>
+            <p>{SITE_INFO.contact.address[lang]}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 border border-[#dcdcdc] p-3.5 text-xs">
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase text-[#555555]">
+              {lang === "id" ? "Visi Perusahaan" : "Corporate Vision"}
+            </p>
+            <p className="mt-1 leading-relaxed text-[#222222]">
+              {lang === "id"
+                ? "Mewujudkan pemerataan pemanfaatan teknologi digital guna meningkatkan daya saing institusi dan pelaku usaha di Indonesia."
+                : "Realizing equitable digital technology adoption to elevate the competitiveness of Indonesian institutions and enterprises."}
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase text-[#555555]">
+              {lang === "id" ? "Misi Utama" : "Core Missions"}
+            </p>
+            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[#222222]">
+              {missions.map((m, i) => (
+                <li key={i}>{m}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#555555]">
+            {lang === "id" ? "7 Kategori Layanan Terintegrasi" : "7 Integrated IT Disciplines"}
+          </p>
+          <div className="mt-1.5 grid grid-cols-2 gap-2 text-xs">
+            {SERVICES.map((srv) => (
+              <div key={srv.slug} className="border border-[#e4e4e4] p-2.5">
+                <p className="font-semibold">
+                  {srv.num}. {srv.title[lang]}
+                </p>
+                <p className="mt-0.5 text-[11px] text-[#444444]">{srv.tagline[lang]}</p>
+              </div>
+            ))}
+            <div className="border border-[#111111] bg-[#f7f7f7] p-2.5">
+              <p className="font-semibold">
+                {lang === "id" ? "Sektor & Jaminan Utama" : "Core Sectors & Guarantee"}
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#444444]">
+                {lang === "id"
+                  ? "Pendidikan, UMKM & Filantropi · Dokumentasi SOP & Kepemilikan Kredensial Milik Klien."
+                  : "Education, MSMEs & Philanthropy · Complete SOP Handover & Client Credential Ownership."}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 text-xs">
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#555555]">
+              {lang === "id" ? "4 Pendiri Spesialis" : "4 Founding Partners"}
+            </p>
+            <ul className="mt-1.5 space-y-1.5 border border-[#e4e4e4] p-3">
+              {FOUNDERS.map((f) => (
+                <li key={f.name}>
+                  <span className="font-semibold">{f.name}</span>{" "}
+                  <span className="font-mono text-[10px] text-[#555555]">({f.role})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#555555]">
+              {lang === "id" ? "Alur Kerja Sama 7 Tahap" : "7-Stage Delivery Flow"}
+            </p>
+            <ul className="mt-1.5 space-y-1 border border-[#e4e4e4] p-3">
+              {WORKFLOW_STEPS.map((st) => (
+                <li key={st.step}>{st.title[lang]}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
