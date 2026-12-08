@@ -2,6 +2,10 @@ tools/shots/
 referensi/
 __pycache__/
 
+# materi sumber lokal (SK Kemenkum, surat, company profile, logo master).
+# Repo ini publik: dokumen legal & personal jangan pernah di-commit.
+docs/
+
 # artefak kerja audit visual (screenshot + metrik DOM)
 .taste-skill/
 

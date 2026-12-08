@@ -113,3 +113,45 @@ Patokan ukur sama seperti Bagian 1: viewport 1262×624, build statis lokal (`web
   - label tombol tunggal saat dikopi (perbaikan `KineticText` berlaku di produksi)
   - `/dokumen-internal.html` → 404 (dokumen internal tidak lagi tersaji publik)
 - Rollback tersedia: revert `cee4422` + push (deploy ulang ±4 menit); cadangan arsip `dskr-cpanel-public_html.zip` (8 Des 11:35).
+
+---
+
+# Bagian 4 — `/portofolio/` proof-first (8 Des 2026)
+
+## Angka sebelum → sesudah (viewport 1440×900, `out/` lokal port 8123)
+
+| Metrik | Sebelum | Sesudah |
+| --- | --- | --- |
+| Luas gambar di layar pertama | 0,3 % | **19,4 %** |
+| Kata di halaman | — | 964 |
+| Tinggi dokumen | — | 6.813 px |
+| axe violation (seluruh ruleset) | 1 (`heading-order`) | **0** |
+| Overflow horizontal 320–1920 px | — | 0 |
+
+Mobile (390×844): luas gambar layar pertama **24,6 %**, tanpa overflow.
+Tablet (768×1024): **39,9 %**. Proof frame utuh di dalam layar pertama pada ketiganya.
+
+## Yang berubah
+
+- Hero dua kolom: teks + `ProofFrame` tangkapan live KLASSA Edutech (`01.webp`) + 3
+  thumbnail asli (HRIS Zamzami, Cinta Sedekah, Panggonan Resto). Kanvas `ArchStack3D`
+  dan panel `BklitTelemetryHUD` tidak lagi memakan layar pertama (dihapus dari halaman,
+  komponennya tetap dipakai rute lain).
+- Angka konteks pindah ke strip 4 sel: 27 situs live / 33 proyek / 05 klaster /
+  04 kontributor (dilabeli).
+- Batas klaim transparan tetap, dipindah tepat di bawah strip angka.
+- `h2` katalog ditambahkan → `heading-order` hilang, struktur h1→h2→h3 benar.
+- Catatan "27 dari 33" disembunyikan di <640 px supaya proof frame masuk layar pertama
+  tanpa duplikasi pesan (sudah ada di batas klaim + strip angka).
+- Tombol ikon detail kartu 22×22 → 24×24 px, tautan "Kunjungi Langsung" diberi `py-1`
+  (WCAG 2.5.8 target sentuh).
+
+## Metode ukur
+
+- Geometri: `eval` menghitung irisan `getBoundingClientRect()` setiap `<img>` dengan
+  viewport, dibagi luas viewport.
+- axe: `axe-core` 4.10.2 diinject dari `/__qa/axe.min.js` (folder sementara di `out/`,
+  gitignored). Ukur **setelah** animasi reveal selesai (±1,8 s) — kalau diukur saat
+  fade-in, axe melaporkan kontras palsu 1,2–2,0:1 karena opacity belum 1.
+- Overflow: 9 rute × lebar 320/360/390/768/1024/1280/1920 diukur di dalam iframe
+  same-origin (limit 25 panggilan browser per sel memaksa pemecahan batch).

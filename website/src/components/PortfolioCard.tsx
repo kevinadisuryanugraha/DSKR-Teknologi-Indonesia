@@ -152,7 +152,7 @@ export function PortfolioCard({
                   aria-label={
                     lang === "id" ? `Detail ${project.name}` : `Details for ${project.name}`
                   }
-                  className="cursor-pointer rounded p-1 text-foreground/65 transition-colors hover:bg-secondary hover:text-foreground"
+                  className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-foreground/65 transition-colors hover:bg-secondary hover:text-foreground"
                 >
                   <Maximize2 className="size-3.5" />
                 </button>
@@ -177,7 +177,7 @@ export function PortfolioCard({
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:opacity-80"
+              className="inline-flex shrink-0 items-center gap-1 py-1 font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4 hover:opacity-80"
             >
               {lang === "id" ? "Kunjungi Langsung" : "Open Live Site"}
               <ArrowUpRight className="size-3" />
