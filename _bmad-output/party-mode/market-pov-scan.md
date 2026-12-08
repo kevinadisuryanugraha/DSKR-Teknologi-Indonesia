@@ -97,3 +97,19 @@ Patokan ukur sama seperti Bagian 1: viewport 1262×624, build statis lokal (`web
 - **Belum ada testimoni.** Sesuai keputusan: jangan karang.
 - **`/portofolio/`** masih 0,3 % luas gambar di layar pertama; visualnya berupa kanvas `ArchStack3D`, bukan gambar. Belum diubah.
 - Angka LCP/FCP hanya berlaku di localhost.
+
+---
+
+# Bagian 3 — Rilis produksi
+
+- Commit `cee4422` (24 file, +994/−290) → branch `redesign/proof-first` → merge `--ff-only` ke `main` → push.
+- CI `Deploy Website to cPanel` run `48016918327`: **success**, ±4 menit (FTP FTPS ke `public_html`).
+- Live `https://dskrteknologiindonesia.com` diverifikasi pasca-rilis:
+  - meta description baru ("27 sistem untuk sekolah, pesantren, yayasan, dan perusahaan…")
+  - `Last-Modified: 08 Dec 2026 08:10:25 GMT`, HTML 180.778 B
+  - 10 URL diuji (beranda, 3 layanan, portofolio, tentang, faq, kontak, privasi, sitemap, robots) → 200 semua
+  - `sw.js` = `dskr-pwa-v2`, service worker aktif
+  - axe seluruh ruleset di beranda dan `/layanan/` → **0 violation**
+  - label tombol tunggal saat dikopi (perbaikan `KineticText` berlaku di produksi)
+  - `/dokumen-internal.html` → 404 (dokumen internal tidak lagi tersaji publik)
+- Rollback tersedia: revert `cee4422` + push (deploy ulang ±4 menit); cadangan arsip `dskr-cpanel-public_html.zip` (8 Des 11:35).
