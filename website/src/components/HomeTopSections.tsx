@@ -270,65 +270,155 @@ export function HomeTopSections() {
         <SmartSchoolSpotlight className="border-b border-hairline bg-card/70 p-4 sm:p-6 lg:p-8" />
       </section>
 
-      {/* SECTION 3: MARKET CONTEXT STRIP (#benchmarks) — dipadatkan */}
+      {/* SECTION 3: MARKET CONTEXT (#benchmarks) */}
       <section id="benchmarks" className="bg-background pt-16 lg:pt-20">
         <div className="px-4 sm:px-5">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/70">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div className="max-w-[620px]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/70">
+                {lang === "id" ? "Konteks pasar · data publik" : "Market context · public data"}
+              </p>
+              <h2 className="mt-2 text-[clamp(1.45rem,2.3vw,2rem)] font-medium leading-[1.15] tracking-[-0.03em] text-foreground">
+                {lang === "id"
+                  ? "Institusi sudah online. Pekerjaan hariannya belum."
+                  : "Institutions are online. Their daily work is not."}
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
+              APJII 2026 · IMDI 2025 · BRIN 2024
+            </p>
+          </div>
+
+          <p className="mt-3 max-w-[720px] text-sm leading-[1.6] text-foreground/80">
             {lang === "id"
-              ? "Konteks pasar · APJII · IMDI · BRIN"
-              : "Market context · APJII · IMDI · BRIN"}
-          </p>
-          <p className="mt-2 max-w-[760px] text-sm leading-[1.55] text-foreground/80">
-            {lang === "id"
-              ? "Mayoritas institusi sudah terhubung internet, tetapi administrasi harian masih macet di spreadsheet terpisah, keamanan rapuh, dan operator tidak didampingi. Karena itu sistem, infrastruktur, hardware, dan pelatihan kami kirim dalam satu komando."
-              : "Most institutions are online, yet daily administration still stalls in disconnected spreadsheets, fragile security, and untrained operators. That is why software, infrastructure, hardware, and training ship under one command."}
+              ? "Alasan terbesar platform digital tidak dipakai bukan jaringan, melainkan orangnya: tidak tertarik, atau tidak tahu cara memakainya. Karena itu sistem, infrastruktur, perangkat, dan pelatihan kami kirim sebagai satu rangkaian."
+              : "The biggest reason digital platforms go unused is not connectivity but people: uninterested, or unsure how to use them. That is why systems, infrastructure, hardware, and training ship as one sequence."}
           </p>
         </div>
 
-        <div className="mt-6 grid gap-px border-y border-hairline bg-hairline md:grid-cols-3">
-          {DIGITAL_BENCHMARKS.map((item) => (
-            <div
+        <div className="mt-7 grid gap-px border-y border-hairline bg-hairline md:grid-cols-3">
+          {DIGITAL_BENCHMARKS.map((item) => {
+            const visual = item.visual;
+            return (
+            <article
               key={item.source}
-              className="flex flex-col justify-between bg-background px-[18px] py-[18px]"
+              className="flex min-w-0 flex-col justify-between bg-background px-4 py-5 sm:px-5"
             >
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/70">
-                  {item.source} · {item.label[lang]}
-                </p>
-                <p className="mt-1.5 flex items-baseline gap-2 font-satoshi text-[32px] font-medium leading-[1.15] tracking-[-0.04em] text-foreground">
-                  {item.value}
-                  <span className="font-sans text-[11px] font-medium leading-snug text-foreground/75">
-                    {item.sub[lang]}
+              <div className="min-w-0">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground/70">
+                    {item.source}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
+                    {item.period}
+                  </span>
+                </div>
+
+                <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-satoshi tabular-nums text-foreground">
+                  <span className="text-[clamp(1.75rem,2.4vw,2.375rem)] font-medium leading-[1] tracking-[-0.04em]">
+                    {item.value}
+                  </span>
+                  <span className="text-[13px] font-medium leading-snug text-foreground/70">
+                    {item.unit[lang]}
                   </span>
                 </p>
+
+                <p className="mt-2.5 text-sm font-medium leading-snug text-foreground">
+                  {item.label[lang]}
+                </p>
+                <p className="mt-1.5 text-xs leading-[1.55] text-foreground/75">
+                  {item.detail[lang]}
+                </p>
+
+                {item.secondary ? (
+                  <div className="mt-3 flex items-baseline gap-2 border-t border-hairline pt-2.5">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
+                      {item.secondary.value}
+                    </span>
+                    <span className="text-xs leading-[1.45] text-foreground/75">
+                      {item.secondary.label[lang]}
+                    </span>
+                  </div>
+                ) : null}
               </div>
 
-              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${item.barPercent}%` }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ type: "spring", stiffness: 90, damping: 20 }}
-                  className="h-full rounded-full bg-foreground"
-                />
+              <div className="mt-5">
+                {visual.kind === "percent" ? (
+                  <>
+                    <div
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-secondary"
+                      aria-hidden="true"
+                    >
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${visual.percent}%` }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        transition={{ type: "spring", stiffness: 90, damping: 20 }}
+                        className="h-full rounded-full bg-foreground"
+                      />
+                    </div>
+                    <div className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-foreground/65">
+                      {lang === "id"
+                        ? "Skala 0–100% · porsi dari total"
+                        : "Scale 0–100% · share of total"}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex gap-1">
+                      {Array.from({ length: visual.scale }).map((_, i) => (
+                        <motion.span
+                          key={i}
+                          initial={{ opacity: 0 }}
+                          whileInView={{ opacity: 1 }}
+                          viewport={{ once: true, amount: 0.4 }}
+                          transition={{ delay: i * 0.06, duration: 0.25 }}
+                          className={`h-1.5 flex-1 rounded-full ${
+                            i < visual.level ? "bg-foreground" : "bg-secondary"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-foreground/65">
+                      <span>{visual.band[lang]}</span>
+                      <span>{lang === "id" ? `Skala 1–${visual.scale}` : `Scale 1–${visual.scale}`}</span>
+                    </div>
+                  </>
+                )}
               </div>
-            </div>
-          ))}
+            </article>
+            );
+          })}
         </div>
 
-        <div className="grid gap-px border-b border-hairline bg-hairline md:grid-cols-2">
-          {SECURITY_METRICS.map((sec) => (
-            <div
-              key={sec.value}
-              className="flex items-center justify-between bg-card px-[18px] py-3.5"
-            >
-              <span className="text-sm text-foreground/80">{sec.label[lang]}</span>
-              <span className="rounded bg-brand px-2.5 py-0.5 font-mono text-xs font-semibold text-brand-foreground">
-                {sec.value}
-              </span>
+        <div className="border-b border-hairline bg-card">
+          <div className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              {SECURITY_METRICS.map((sec) => (
+                <span
+                  key={sec.value}
+                  className="inline-flex items-baseline gap-1.5 text-xs text-foreground/80"
+                >
+                  <span className="font-mono font-semibold tabular-nums text-foreground">
+                    {sec.value}
+                  </span>
+                  {sec.label[lang]}
+                </span>
+              ))}
             </div>
-          ))}
+            <p className="font-mono text-[10px] uppercase leading-[1.6] tracking-wider text-foreground/65">
+              {lang === "id"
+                ? "IMDI 2025 · alasan lain yang disebut responden"
+                : "IMDI 2025 · other barriers respondents reported"}
+            </p>
+          </div>
         </div>
+
+        <p className="px-4 pt-3 text-[11px] leading-[1.55] text-foreground/65 sm:px-5">
+          {lang === "id"
+            ? "Angka di atas konteks pasar dari publikasi resmi, bukan hasil kerja DSKR. Setiap nilai menyebut periode, penyebut, dan skala aslinya."
+            : "These figures are market context from official publications, not DSKR's own results. Each value states its period, denominator, and original scale."}
+        </p>
       </section>
 
       {/* SECTION 3: INTRODUCTION, INSTITUTIONAL TRUST & FOUNDERS (#founders) */}

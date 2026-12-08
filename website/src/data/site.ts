@@ -679,39 +679,65 @@ export const TARGET_MARKETS = [
   },
 ];
 
-export const DIGITAL_BENCHMARKS = [
+export type BenchmarkVisual =
+  | { kind: "percent"; percent: number }
+  | { kind: "level"; level: number; scale: number; band: BiText };
+
+export interface DigitalBenchmark {
+  source: string;
+  period: string;
+  value: string;
+  unit: BiText;
+  label: BiText;
+  detail: BiText;
+  visual: BenchmarkVisual;
+  secondary?: { value: string; label: BiText };
+}
+
+/**
+ * Angka konteks pasar. Setiap nilai harus bisa ditelusuri ke publikasi resminya;
+ * jangan menambah angka tanpa sumber, periode, dan definisi penyebutnya.
+ */
+export const DIGITAL_BENCHMARKS: DigitalBenchmark[] = [
   {
     source: "APJII",
-    label: { id: "Penetrasi Internet Indonesia", en: "Indonesia Internet Penetration" },
+    period: "2026",
     value: "81,72%",
-    sub: { id: "235,26 juta pengguna internet aktif", en: "235.26 million active internet users" },
-    barPercent: 82,
-    note: {
-      id: "Mayoritas institusi sudah terhubung internet, namun administrasi harian masih tertahan di spreadsheet terpisah dan kerja manual.",
-      en: "Internet access is widespread, yet daily administration remains trapped in disconnected spreadsheets and manual steps.",
+    unit: { id: "dari populasi", en: "of population" },
+    label: { id: "Penetrasi internet nasional", en: "National internet penetration" },
+    detail: {
+      id: "235,26 juta jiwa terkoneksi, dari populasi sekitar 287 juta. Survei Profil Internet Indonesia, rilis Mei 2026.",
+      en: "235.26 million connected people out of a population of roughly 287 million. Indonesia Internet Profile Survey, released May 2026.",
     },
+    visual: { kind: "percent", percent: 81.72 },
   },
   {
-    source: "IMDI / Databoks",
-    label: { id: "Hambatan Adopsi Digital", en: "Digital Adoption Gap" },
+    source: "IMDI · Databoks",
+    period: "2025",
     value: "28,02%",
-    sub: { id: "17,74% responden belum memahami aktivitas digital", en: "17.74% unfamiliar with productive digital tools" },
-    barPercent: 28,
-    note: {
-      id: "Software tercanggih tetap mangkrak bila operator tidak didampingi. Setiap rilisan DSKR wajib disertai pelatihan praktik langsung.",
-      en: "Even well-built systems go unused without training. Every DSKR rollout closes with hands-on staff onboarding.",
+    unit: { id: "tidak tertarik", en: "uninterested" },
+    label: { id: "Alasan terbesar platform digital tidak dipakai", en: "Top reason digital platforms go unused" },
+    detail: {
+      id: "Survei IMDI/Komdigi di 38 provinsi, lebih dari 18.000 responden individu.",
+      en: "IMDI/Komdigi survey across 38 provinces, more than 18,000 individual respondents.",
+    },
+    visual: { kind: "percent", percent: 28.02 },
+    secondary: {
+      value: "17,74%",
+      label: { id: "tidak paham cara memakainya", en: "do not know how to use it" },
     },
   },
   {
     source: "BRIN",
-    label: { id: "Kesiapan Digital UMKM", en: "MSME Digital Readiness" },
-    value: "2 / 5",
-    sub: { id: "Level 2 dari skala 5 kematangan digital", en: "Level 2 out of 5 maturity scale" },
-    barPercent: 40,
-    note: {
-      id: "Membagi aplikasi, jaringan, dan perangkat keras ke banyak vendor hanya memicu saling lempar tanggung jawab.",
-      en: "Splitting software, networks, and hardware across fragmented vendors creates accountability blind spots.",
+    period: "2024",
+    value: "Level 2",
+    unit: { id: "dari 4", en: "of 4" },
+    label: { id: "Kesiapan digital UMKM", en: "MSME digital readiness" },
+    detail: {
+      id: "Kategori Learner, dari survei 600 UMKM di 10 provinsi. Skala kesiapan 1–4.",
+      en: "Learner band, from a survey of 600 MSMEs in 10 provinces. Readiness scale 1–4.",
     },
+    visual: { kind: "level", level: 2, scale: 4, band: { id: "Learner", en: "Learner" } },
   },
 ];
 
@@ -719,15 +745,15 @@ export const SECURITY_METRICS = [
   {
     value: "8,85%",
     label: {
-      id: "Menghadapi keraguan atas keamanan data pribadi & akses aplikasi",
-      en: "Concerned over personal data privacy and system access risks",
+      id: "ragu keamanan data pribadi",
+      en: "unsure about personal data safety",
     },
   },
   {
     value: "5,55%",
     label: {
-      id: "Mengkhawatirkan keamanan perangkat serta kesiapan jaringan operasional",
-      en: "Concerned over hardware resilience and network security",
+      id: "ragu keamanan perangkat",
+      en: "unsure about device safety",
     },
   },
 ];
