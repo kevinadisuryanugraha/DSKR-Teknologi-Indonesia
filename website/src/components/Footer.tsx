@@ -13,7 +13,7 @@ export function Footer() {
     services: lang === "id" ? "Layanan" : "Services",
     sectors: lang === "id" ? "Sektor & Karya" : "Sectors & Work",
     company: lang === "id" ? "Perusahaan" : "Company",
-    connect: lang === "id" ? "Kontak (Dummy)" : "Connect (Dummy)",
+    connect: lang === "id" ? "Kontak Resmi" : "Official Contact",
   };
 
   return (
@@ -76,8 +76,8 @@ export function Footer() {
           </div>
 
           {/* 4-Column Links Grid (Codex.io pattern) */}
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:gap-12 lg:pr-8">
-            <div>
+          <div className="grid min-w-0 grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4 lg:gap-10">
+            <div className="min-w-0">
               <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
                 {cols.services}
               </h3>
@@ -105,7 +105,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
                 {cols.sectors}
               </h3>
@@ -149,7 +149,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
                 {cols.company}
               </h3>
@@ -193,7 +193,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
                 {cols.connect}
               </h3>
@@ -220,7 +220,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${SITE_INFO.contact.email}`}
-                    className="inline-flex min-h-[34px] items-center text-sm tracking-[-0.28px] text-foreground/80 transition-colors hover:text-foreground"
+                    className="inline-block min-h-[34px] max-w-full break-all py-1.5 text-sm leading-[1.35] tracking-[-0.28px] text-foreground/80 transition-colors hover:text-foreground"
                   >
                     {SITE_INFO.contact.email}
                   </a>
@@ -234,11 +234,16 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Hairline Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-hairline px-4 py-5 text-xs text-foreground/50 sm:flex-row sm:items-center sm:px-5">
-          <p>
-            © 2026 {SITE_INFO.brand}.{" "}
-            {lang === "id" ? "Seluruh hak cipta dilindungi." : "All rights reserved."}
-          </p>
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-hairline px-4 py-5 text-xs text-foreground/55 sm:flex-row sm:items-center sm:px-5">
+          <div>
+            <p>
+              © 2026 {SITE_INFO.brand}.{" "}
+              {lang === "id" ? "Seluruh hak cipta dilindungi." : "All rights reserved."}
+            </p>
+            <p className="mt-1 font-mono text-[10px] text-foreground/45">
+              SK Kemenkumham AHU-A145473.AH.01.30.Tahun 2026 · NIB 0412260153192
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link prefetch={false} href="/portofolio/" className="inline-flex min-h-[32px] items-center transition-colors hover:text-foreground">
               {lang === "id" ? "Portofolio" : "Portfolio"}

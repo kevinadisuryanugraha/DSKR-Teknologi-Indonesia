@@ -28,7 +28,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-brand shadow-[0_0_8px_rgba(229,255,93,0.65)]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-brand shadow-[0_0_8px_rgba(183,28,35,0.45)]"
     />
   );
 }

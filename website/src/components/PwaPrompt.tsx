@@ -46,7 +46,7 @@ export function PwaPrompt() {
         onClick={promptInstall}
         className="mt-2.5 flex h-9 w-full items-center justify-center gap-1.5 rounded-md bg-primary text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
       >
-        <Download className="size-3.5 text-brand" />
+        <Download className="size-3.5 text-current" />
         {lang === "id" ? "Install ke Perangkat" : "Install to Device"}
       </button>
     </div>

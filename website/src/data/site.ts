@@ -40,7 +40,7 @@ export interface Founder {
 }
 
 export const SITE_INFO = {
-  brand: "DSKR Teknologi Indonesia",
+  brand: "PT DSKR Teknologi Indonesia",
   shortBrand: "DSKR",
   tagline: {
     id: "Satu Mitra, Semua Layanan IT.",
@@ -52,17 +52,87 @@ export const SITE_INFO = {
   },
   contact: {
     address: {
-      id: "Jl. Pajajaran No. 48, Bogor, Jawa Barat 16143 (Dummy)",
-      en: "48 Pajajaran St., Bogor, West Java 16143 (Dummy)",
+      id: "KP Cikeas Nagrak, RT 001/RW 001, Kel. Nagrak, Kec. Gunung Putri, Kab. Bogor, Jawa Barat 16967",
+      en: "KP Cikeas Nagrak, RT 001/RW 001, Nagrak, Gunung Putri, Bogor Regency, West Java 16967",
     },
-    whatsappDisplay: "+62 812-3456-7890",
-    whatsappHref: "https://wa.me/6281234567890",
-    email: "halo@dskr.id",
-    website: "https://dskr.id",
+    whatsappDisplay: "+62 852-8000-3049",
+    whatsappHref: "https://wa.me/6285280003049",
+    email: "info@dskrteknologiindonesia.com",
+    website: "https://dskrteknologiindonesia.com",
     hours: {
       id: "Senin–Jumat, 09.00–17.00 WIB",
       en: "Monday–Friday, 09:00–17:00 WIB",
     },
+  },
+};
+
+export const LEGAL_INFO = {
+  entityName: "PT DSKR Teknologi Indonesia",
+  entityType: {
+    id: "Perseroan Perorangan · PMDN (Skala Usaha Mikro)",
+    en: "Single-Member PT · Domestic Investment (PMDN)",
+  },
+  skNumber: "AHU-A145473.AH.01.30.Tahun 2026 (3 Desember 2026)",
+  nib: "0412260153192 (OSS, 4 Desember 2026)",
+  npwp: "1000000012262659 (KPP Pratama Cibinong, 3 Desember 2026)",
+  domicile: {
+    id: "Kabupaten Bogor, Jawa Barat",
+    en: "Bogor Regency, West Java, Indonesia",
+  },
+  scopeSummary: {
+    id: "Bidang usaha resmi: pemrograman komputer, pelatihan TIK, penyediaan infrastruktur komputasi & hosting, serta pemeliharaan perangkat keras.",
+    en: "Licensed business scope: computer programming, ICT training, cloud/hosting infrastructure, and computer hardware maintenance.",
+  },
+};
+
+export const SMART_SCHOOL_ECOSYSTEM = {
+  badge: {
+    id: "FLAGSHIP PRODUCT · DALAM PENGEMBANGAN",
+    en: "FLAGSHIP PRODUCT · IN DEVELOPMENT",
+  },
+  title: "Smart School Ecosystem",
+  tagline: "One School. One Integrated Ecosystem.",
+  summary: {
+    id: "Konsep ekosistem pendidikan terpadu yang menyatukan sekolah, guru, siswa, dan orang tua lewat perangkat lunak akademik, perangkat kelas IoT/RFID, jaringan kampus, dan penguatan kompetensi AI pendidik.",
+    en: "An integrated education ecosystem uniting schools, teachers, students, and parents across academic software, IoT/RFID devices, campus infrastructure, and applied AI empowerment.",
+  },
+  pillars: [
+    {
+      num: "01",
+      title: "Smart School System",
+      desc: {
+        id: "Sistem akademik, administrasi sekolah, pembayaran digital, Parent Portal, serta rencana integrasi Dapodik.",
+        en: "Academic administration, digital tuition billing, Parent Portal, and planned Dapodik sync.",
+      },
+    },
+    {
+      num: "02",
+      title: "Smart School Devices",
+      desc: {
+        id: "CCTV keamanan area, absensi digital, kartu RFID, cashless payment kantin/koperasi, hingga interactive smart board.",
+        en: "Campus CCTV, biometric/digital attendance, RFID cards, cashless payments, and interactive smart boards.",
+      },
+    },
+    {
+      num: "03",
+      title: "Smart School Infrastructure",
+      desc: {
+        id: "Jaringan LAN & Wi-Fi antargedung, manajemen server lokal/cloud, firewall akses, dan keamanan data institusi.",
+        en: "Multi-building LAN & Wi-Fi coverage, local/cloud servers, firewall policies, and institutional data safety.",
+      },
+    },
+    {
+      num: "04",
+      title: "Digital Empowerment",
+      desc: {
+        id: "Pelatihan AI terapan, literasi keamanan digital, dan pendampingan penguasaan sistem bagi guru serta tenaga tata usaha.",
+        en: "Applied AI workshops, digital safety literacy, and hands-on system adoption for teachers and admins.",
+      },
+    },
+  ],
+  disclaimer: {
+    id: "Status: konsep dalam pengembangan aktif. Rencana integrasi Dapodik memerlukan akses resmi; modul pembayaran dan perangkat bergantung pada kesiapan mitra serta kompatibilitas.",
+    en: "Status: active product concept in development. Future Dapodik integration requires official authorization; payment and hardware modules depend on partner compatibility.",
   },
 };
 

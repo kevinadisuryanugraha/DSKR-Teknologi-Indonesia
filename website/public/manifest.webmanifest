@@ -1,5 +1,5 @@
 {
-  "name": "DSKR Teknologi Indonesia",
+  "name": "PT DSKR Teknologi Indonesia",
   "short_name": "DSKR IT",
   "description": "One-Stop IT Solution Provider untuk Pendidikan, UMKM, dan Lembaga Filantropi di Indonesia.",
   "start_url": "/",
@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#111111",
+  "theme_color": "#012048",
   "lang": "id",
   "categories": ["business", "technology", "education"],
   "icons": [

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dskr.id/sitemap.xml
+Sitemap: https://dskrteknologiindonesia.com/sitemap.xml

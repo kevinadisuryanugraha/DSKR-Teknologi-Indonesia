@@ -145,11 +145,13 @@ export function HeroCanvas() {
           const fade = Math.max(0, 1 - dist);
 
           if (wave > 0.84 && fade > 0.25) {
-            ctx.fillStyle = `rgba(229, 255, 93, ${(fade * 0.26).toFixed(3)})`;
+            ctx.fillStyle = isDark
+              ? `rgba(217, 43, 51, ${(fade * 0.24).toFixed(3)})`
+              : `rgba(183, 28, 35, ${(fade * 0.16).toFixed(3)})`;
           } else {
             ctx.fillStyle = isDark
-              ? `rgba(255, 255, 255, ${(fade * wave * 0.038).toFixed(3)})`
-              : `rgba(17, 17, 17, ${(fade * wave * 0.032).toFixed(3)})`;
+              ? `rgba(147, 197, 253, ${(fade * wave * 0.055).toFixed(3)})`
+              : `rgba(1, 32, 72, ${(fade * wave * 0.042).toFixed(3)})`;
           }
           ctx.fillRect(x + 2, y + 2, 10, 10);
         }
@@ -185,7 +187,7 @@ export function MarqueeBanner({ items }: { items: string[] }) {
       <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-14 pr-14 will-change-transform motion-reduce:animate-none">
         {repeated.map((label, idx) => (
           <span key={idx} className="flex shrink-0 items-center gap-3">
-            <span className="flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-[#111111] dark:bg-[#292929]">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-[#012048] dark:bg-[#172744]">
               <span className="size-2 rounded-[1px] bg-brand" />
             </span>
             <span className="whitespace-nowrap text-sm leading-[1.4] tracking-[-0.28px] text-foreground">

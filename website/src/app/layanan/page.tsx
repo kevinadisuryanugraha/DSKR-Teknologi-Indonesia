@@ -7,6 +7,7 @@ import { SERVICES, WORKFLOW_STEPS } from "@/data/site";
 import { useApp } from "@/components/Providers";
 import { EndpointPixelGrid, KineticText, SectionHeader } from "@/components/CodexPrimitives";
 import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
+import { SmartSchoolSpotlight } from "@/components/SmartSchoolSpotlight";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
 import { ExecutiveCTA } from "@/components/ExecutiveCTA";
 
@@ -36,8 +37,8 @@ export default function LayananPage() {
               title="DSKR // 7-SERVICE INFRASTRUCTURE MATRIX"
               metrics={[
                 { label: lang === "id" ? "Kategori Layanan" : "Service Tiers", value: "07", delta: "MODULAR" },
-                { label: lang === "id" ? "Alur Kerja Sama" : "Delivery Stages", value: "07", delta: "SLA" },
-                { label: lang === "id" ? "Dukungan Teknis" : "Support", value: "Continuous", delta: "24/7" },
+                { label: lang === "id" ? "Alur Kerja Sama" : "Delivery Stages", value: "07", delta: "SOP" },
+                { label: lang === "id" ? "Dukungan Teknis" : "Support", value: "Continuous", delta: "ACTIVE" },
               ]}
             />
           </ParallaxLayer>
@@ -47,17 +48,20 @@ export default function LayananPage() {
         </ParallaxSectionReveal>
       </div>
 
+      {/* Flagship Concept Spotlight: Smart School Ecosystem */}
+      <SmartSchoolSpotlight className="px-4 pb-10 sm:px-6 lg:px-8" />
+
       {/* 7 Services Matrix */}
       <div className="grid grid-cols-1 gap-px border-y border-hairline bg-hairline md:grid-cols-2">
         {SERVICES.map((srv, idx) => (
           <SpatialCard3D key={srv.slug} maxTilt={4} className="h-full bg-background">
             <div
-              className="group relative flex h-full flex-col justify-between overflow-hidden bg-background p-6 lg:p-8 [--cell:#f4f4f5] [--scrim:#ffffff] hover:bg-[#f7f7f7] hover:[--cell:#e5ff5d] hover:[--scrim:#f7f7f7] dark:[--cell:#1f1f22] dark:[--scrim:#181818] dark:hover:bg-[#1d1d1d] dark:hover:[--cell:#e5ff5d] dark:hover:[--scrim:#1d1d1d]"
+              className="group relative flex h-full flex-col justify-between overflow-hidden bg-background p-6 lg:p-8 [--cell:#edf3ff] [--scrim:#ffffff] hover:bg-[#f4f7fc] hover:[--cell:#b71c23] hover:[--scrim:#f4f7fc] dark:[--cell:#172744] dark:[--scrim:#0b1322] dark:hover:bg-[#111d33] dark:hover:[--cell:#d92b33] dark:hover:[--scrim:#111d33]"
             >
             <EndpointPixelGrid seed={idx + 3} />
             <div className="relative z-10">
               <div className="flex items-center justify-between">
-                <span className="flex size-8 items-center justify-center rounded bg-[#181818] font-mono text-xs font-semibold text-brand dark:bg-[#292929]">
+                <span className="flex size-8 items-center justify-center rounded bg-[#012048] font-mono text-xs font-semibold text-white dark:bg-[#172744]">
                   {srv.num}
                 </span>
                 <Link prefetch={false}

@@ -130,14 +130,14 @@ export function ExecutiveCTA({
       <ParallaxSectionReveal>
         <ParallaxLayer range={10}>
           <SpatialCard3D maxTilt={3} className="rounded-2xl">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#111111] text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#08162E] text-white shadow-[0_24px_60px_-20px_rgba(1,32,72,0.55)]">
               <div
                 aria-hidden="true"
                 className="bg-dash-grid pointer-events-none absolute inset-0 opacity-35"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-brand/10 blur-3xl"
+                className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-[#b71c23]/20 blur-3xl"
               />
 
               <div className="relative z-10 grid grid-cols-1 items-stretch lg:grid-cols-12">
@@ -153,7 +153,7 @@ export function ExecutiveCTA({
                       {active.title[lang]}
                     </h2>
 
-                    <p className="mt-4 max-w-[580px] text-sm leading-[1.6] text-white/75 sm:text-base">
+                    <p className="mt-4 max-w-[580px] text-sm leading-[1.6] text-white/80 sm:text-base">
                       {active.sub[lang]}
                     </p>
 
@@ -161,16 +161,16 @@ export function ExecutiveCTA({
                       {guarantees.map((g) => (
                         <li
                           key={g}
-                          className="flex items-start gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs leading-[1.4] text-white/85"
+                          className="flex items-start gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3 py-2.5 text-xs leading-[1.4] text-white/90"
                         >
-                          <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-brand" />
+                          <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-[#93C5FD]" />
                           <span>{g}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-8 border-t border-white/10 pt-6">
+                  <div className="mt-8 border-t border-white/15 pt-6">
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         prefetch={false}
@@ -191,19 +191,19 @@ export function ExecutiveCTA({
                         href={SITE_INFO.contact.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/12"
+                        className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/25 bg-white/[0.07] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/15"
                       >
-                        <MessageSquare className="size-4 text-brand" />
+                        <MessageSquare className="size-4 text-[#93C5FD]" />
                         <span>{lang === "id" ? "Diskusi via WhatsApp" : "Chat via WhatsApp"}</span>
                       </a>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-white/55">
+                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-white/70">
                       <a
                         href={`mailto:${SITE_INFO.contact.email}`}
                         className="inline-flex items-center gap-1.5 hover:text-white"
                       >
-                        <Mail className="size-3.5 text-brand" />
+                        <Mail className="size-3.5 text-[#93C5FD]" />
                         {SITE_INFO.contact.email}
                       </a>
                       <span>•</span>
@@ -226,14 +226,14 @@ export function ExecutiveCTA({
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#111111_0%,rgba(17,17,17,0.35)_55%,rgba(17,17,17,0.15)_100%)] lg:bg-[linear-gradient(to_right,#111111_0%,rgba(17,17,17,0.28)_45%,rgba(17,17,17,0.1)_100%)]"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#08162E_0%,rgba(8,22,46,0.38)_55%,rgba(8,22,46,0.18)_100%)] lg:bg-[linear-gradient(to_right,#08162E_0%,rgba(8,22,46,0.32)_45%,rgba(8,22,46,0.12)_100%)]"
                   />
-                  <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-black/75 p-4 backdrop-blur-md">
+                  <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-[#08162E]/85 p-4 backdrop-blur-md">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-brand">
-                        DSKR TEKNOLOGI INDONESIA
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FCA5A5]">
+                        PT DSKR TEKNOLOGI INDONESIA
                       </span>
-                      <span className="font-mono text-[10px] text-white/60">2026</span>
+                      <span className="font-mono text-[10px] text-white/70">2026</span>
                     </div>
                     <p className="mt-1.5 text-xs leading-[1.45] text-white/85">
                       {lang === "id"

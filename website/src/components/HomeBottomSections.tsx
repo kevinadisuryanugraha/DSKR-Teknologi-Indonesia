@@ -164,15 +164,15 @@ export function HomeBottomSections() {
                 className="size-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08162E]/85 via-[#08162E]/20 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">
+                <span className="rounded bg-[#08162E]/90 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
                   INFRASTRUCTURE · SOFTWARE · APPLIED AI
                 </span>
                 <Link
                   prefetch={false}
                   href="/layanan/"
-                  className="inline-flex items-center gap-1 rounded bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#111] transition-colors hover:bg-brand"
+                  className="inline-flex items-center gap-1 rounded bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#012048] transition-colors hover:bg-brand hover:text-white"
                 >
                   {lang === "id" ? "Direktori 7 Layanan" : "All 7 Services"}
                   <ArrowUpRight className="size-3" />
@@ -199,13 +199,13 @@ export function HomeBottomSections() {
                 onClick={() => setActiveServiceIdx(idx)}
                 className={`flex min-w-0 cursor-pointer flex-col items-start justify-between gap-1 px-3.5 py-3.5 text-left transition-colors ${
                   active
-                    ? "bg-[#111111] text-white"
+                    ? "bg-[#012048] text-white"
                     : "bg-background text-foreground/75 hover:bg-card hover:text-foreground"
                 }`}
               >
                 <span
                   className={`font-mono text-[10px] font-semibold ${
-                    active ? "text-brand" : "text-foreground/45"
+                    active ? "text-[#FCA5A5]" : "text-foreground/45"
                   }`}
                 >
                   {srv.num}
@@ -286,29 +286,29 @@ export function HomeBottomSections() {
             </div>
 
             <SpatialCard3D maxTilt={4} className="h-full rounded-xl lg:col-span-6">
-              <div className="flex h-full min-w-0 flex-col justify-between rounded-xl border border-hairline bg-[#111111] p-4 text-white sm:p-5">
-                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="flex h-full min-w-0 flex-col justify-between rounded-xl border border-white/10 bg-[#08162E] p-4 text-white sm:p-5">
+                <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
                   <div className="flex min-w-0 items-center gap-2">
-                    <Terminal className="size-4 shrink-0 text-brand" />
-                    <span className="truncate font-mono text-xs text-white/80">
+                    <Terminal className="size-4 shrink-0 text-[#93C5FD]" />
+                    <span className="truncate font-mono text-xs text-white/85">
                       {selectedService.codeSnippetTitle}
                     </span>
                   </div>
-                  <span className="shrink-0 rounded bg-brand/20 px-2 py-0.5 font-mono text-[10px] text-brand">
+                  <span className="shrink-0 rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-[#93C5FD]">
                     BLUEPRINT
                   </span>
                 </div>
                 <pre className="my-5 max-w-full overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs leading-[1.6] text-white/90">
                   <code>{selectedService.codeSnippet}</code>
                 </pre>
-                <div className="border-t border-white/10 pt-3">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+                <div className="border-t border-white/15 pt-3">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-white/55">
                     {lang === "id" ? "Deliverables Utama" : "Key Deliverables"}
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {selectedService.deliverables.map((d, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs text-white/85">
-                        <CheckCircle2 className="size-3.5 shrink-0 text-brand" />
+                      <li key={i} className="flex items-center gap-2 text-xs text-white/90">
+                        <CheckCircle2 className="size-3.5 shrink-0 text-[#93C5FD]" />
                         <span>{d[lang]}</span>
                       </li>
                     ))}
@@ -379,8 +379,8 @@ export function HomeBottomSections() {
           <div className="flex flex-col gap-3 border-t border-hairline bg-card/60 px-4 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <span className="text-foreground/65">
               {lang === "id"
-                ? "Batas klaim transparan: Portofolio di atas merupakan rekam jejak profesional & kontribusi para pendiri (bukan klaim kontrak resmi badan usaha DSKR)."
-                : "Attribution transparency: Portfolio projects represent our founders' professional track records and contributions."}
+                ? "Batas klaim transparan: Bagian dari 33 proyek rekam jejak profesional & kontribusi pendiri (27 situs web aktif + implementasi server/sistem internal seperti Zamzami Server)."
+                : "Attribution transparency: Part of 33 founder track-record projects (27 live web portals plus internal server/system rollouts like Zamzami Server)."}
             </span>
             {portfolioFilter === "featured" ? (
               <button

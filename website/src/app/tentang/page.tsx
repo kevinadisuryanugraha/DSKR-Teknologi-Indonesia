@@ -6,6 +6,7 @@ import {
   ADVANTAGES,
   COMPANY_VALUES,
   FOUNDERS,
+  LEGAL_INFO,
   SERVICES,
   SITE_INFO,
   TARGET_MARKETS,
@@ -72,7 +73,7 @@ export default function TentangPage() {
       {/* Vision & Mission */}
       <div className="grid gap-px border-y border-hairline bg-hairline lg:grid-cols-12 print:hidden">
         <SpatialCard3D maxTilt={4} className="h-full lg:col-span-5">
-          <div className="h-full bg-[#111111] p-6 text-white lg:p-8">
+          <div className="h-full bg-[#012048] p-6 text-white lg:p-8">
             <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
               {lang === "id" ? "VISI PERUSAHAAN" : "VISION"}
             </span>
@@ -99,6 +100,42 @@ export default function TentangPage() {
             ))}
           </ul>
         </div>
+      </div>
+
+      {/* Corporate Legal Identity & Registrations */}
+      <div className="border-b border-hairline bg-card/60 px-4 py-8 sm:px-6 lg:px-8 print:hidden">
+        <div className="flex flex-col justify-between gap-2 pb-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/55">
+              {lang === "id" ? "LEGALITAS BADAN HUKUM RESMI" : "OFFICIAL LEGAL ENTITY"}
+            </span>
+            <h2 className="mt-1 text-xl font-medium tracking-[-0.02em] text-foreground">
+              {LEGAL_INFO.entityName}
+            </h2>
+          </div>
+          <span className="font-mono text-xs text-foreground/65">
+            {LEGAL_INFO.entityType[lang]}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: lang === "id" ? "SK KEMENKUMHAM RI" : "MINISTRY DECREE (SK AHU)", value: LEGAL_INFO.skNumber },
+            { label: "NOMOR INDUK BERUSAHA (NIB)", value: LEGAL_INFO.nib },
+            { label: "NPWP BADAN", value: LEGAL_INFO.npwp },
+            { label: lang === "id" ? "KEDUDUKAN & ALAMAT" : "REGISTERED OFFICE", value: SITE_INFO.contact.address[lang] },
+          ].map((item) => (
+            <div key={item.label} className="bg-background p-4">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/50">
+                {item.label}
+              </p>
+              <p className="mt-1.5 text-xs font-medium leading-[1.45] text-foreground">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-foreground/65">{LEGAL_INFO.scopeSummary[lang]}</p>
       </div>
 
       {/* 3D Organizational & Capability Architecture + Parallax */}
@@ -210,20 +247,25 @@ export default function TentangPage() {
       </div>
 
       {/* Print-Only Formal A4 Executive Company Profile Summary */}
-      <div className="hidden space-y-5 pt-2 text-[#111111] print:block">
-        <div className="flex items-start justify-between border-b-2 border-[#111111] pb-3">
+      <div className="hidden space-y-4 pt-2 text-[#012048] print:block">
+        <div className="flex items-start justify-between border-b-2 border-[#012048] pb-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-[#555555]">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-[#526174]">
               COMPANY PROFILE OVERVIEW
             </p>
             <h2 className="mt-0.5 text-2xl font-semibold tracking-tight">{SITE_INFO.brand}</h2>
-            <p className="text-xs text-[#444444]">{SITE_INFO.tagline[lang]}</p>
+            <p className="text-xs text-[#26313f]">{SITE_INFO.tagline[lang]}</p>
           </div>
-          <div className="text-right font-mono text-[10px] text-[#444444]">
+          <div className="text-right font-mono text-[10px] text-[#26313f]">
             <p>{SITE_INFO.contact.email}</p>
             <p>{SITE_INFO.contact.whatsappDisplay}</p>
             <p>{SITE_INFO.contact.address[lang]}</p>
           </div>
+        </div>
+
+        <div className="border border-[#012048]/25 bg-[#f4f7fc] p-2.5 text-[11px] text-[#111a2b]">
+          <strong>{LEGAL_INFO.entityName}</strong> ({LEGAL_INFO.entityType[lang]}) · SK Kemenkumham{" "}
+          {LEGAL_INFO.skNumber} · NIB {LEGAL_INFO.nib} · NPWP {LEGAL_INFO.npwp}
         </div>
 
         <div className="grid grid-cols-2 gap-4 border border-[#dcdcdc] p-3.5 text-xs">

@@ -18,6 +18,7 @@ import {
 import { useApp } from "./Providers";
 import { HeroCanvas, KineticText, SectionHeader } from "./CodexPrimitives";
 import { SpatialCard3D } from "./Arch3D";
+import { SmartSchoolSpotlight } from "./SmartSchoolSpotlight";
 import {
   ParallaxHeroStage,
   ParallaxLayer,
@@ -36,8 +37,8 @@ export function HomeTopSections() {
       href: "#services",
     },
     {
-      num: String(PORTFOLIO_PROJECTS.length),
-      label: lang === "id" ? "Karya Terverifikasi" : "Verified Works",
+      num: "33",
+      label: lang === "id" ? "Proyek Pendiri · 27 Live" : "Track-Record · 27 Live",
       href: "#portfolio",
     },
     {
@@ -62,7 +63,7 @@ export function HomeTopSections() {
             <HeroCanvas />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_0%,rgba(255,255,255,.04)_40%,rgba(255,255,255,.35)_75%,#ffffff_100%)] dark:bg-[linear-gradient(to_bottom,rgba(24,24,24,0)_0%,rgba(24,24,24,.06)_40%,rgba(24,24,24,.45)_75%,#181818_100%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0)_0%,rgba(255,255,255,.04)_40%,rgba(255,255,255,.35)_75%,#ffffff_100%)] dark:bg-[linear-gradient(to_bottom,rgba(11,19,34,0)_0%,rgba(11,19,34,.08)_40%,rgba(11,19,34,.55)_75%,#0b1322_100%)]"
             />
           </>
         }
@@ -86,7 +87,7 @@ export function HomeTopSections() {
             <div className="reveal-body mt-5 flex justify-center">
               <a
                 href="#benchmarks"
-                className="group inline-flex min-h-[36px] max-w-full items-center gap-2 rounded-[4px] border border-black/10 bg-[#f7f7f7] py-1.5 pl-1.5 pr-3 text-left text-[11px] font-medium uppercase leading-snug tracking-[-0.24px] text-foreground/80 transition-colors hover:bg-white sm:text-xs dark:border-white/15 dark:bg-[#1f1f1f] dark:hover:bg-[#292929]"
+                className="group inline-flex min-h-[36px] max-w-full items-center gap-2 rounded-[4px] border border-hairline bg-[#f4f7fc] py-1.5 pl-1.5 pr-3 text-left text-[11px] font-medium uppercase leading-snug tracking-[-0.24px] text-foreground/85 transition-colors hover:bg-white sm:text-xs dark:bg-[#111d33] dark:hover:bg-[#172744]"
               >
                 <span
                   aria-hidden="true"
@@ -278,8 +279,8 @@ export function HomeTopSections() {
           </div>
         </div>
 
-        {/* Interactive Dark 4-Founders Leadership Selector */}
-        <div className="border-b border-hairline bg-[#111111] text-white">
+        {/* Interactive Dark Navy 4-Founders Leadership Selector */}
+        <div className="border-b border-hairline bg-[#08162E] text-white">
           <div className="grid gap-px bg-white/10 lg:grid-cols-12">
             <div className="grid min-w-0 grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
               {FOUNDERS.map((f, idx) => {
@@ -290,7 +291,7 @@ export function HomeTopSections() {
                     type="button"
                     onClick={() => setSelectedFounder(idx)}
                     className={`flex min-w-0 cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left transition-colors sm:px-5 sm:py-5 ${
-                      isSelected ? "bg-[#1d1d1d]" : "bg-[#111111] hover:bg-[#181818]"
+                      isSelected ? "bg-[#10264D]" : "bg-[#08162E] hover:bg-[#0E2042]"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
@@ -305,14 +306,14 @@ export function HomeTopSections() {
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-white">{f.name}</p>
-                        <p className="truncate font-mono text-[11px] uppercase tracking-wider text-white/50">
+                        <p className="truncate font-mono text-[11px] uppercase tracking-wider text-white/60">
                           {f.role}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
                       className={`size-4 shrink-0 transition-opacity ${
-                        isSelected ? "text-brand opacity-100" : "opacity-30"
+                        isSelected ? "text-[#93C5FD] opacity-100" : "opacity-35"
                       }`}
                     />
                   </button>
@@ -320,7 +321,7 @@ export function HomeTopSections() {
               })}
             </div>
 
-            <div className="flex min-w-0 flex-col justify-between bg-[#141414] p-5 sm:p-6 lg:col-span-7 lg:p-10">
+            <div className="flex min-w-0 flex-col justify-between bg-[#0B1C3A] p-5 sm:p-6 lg:col-span-7 lg:p-10">
               <div>
                 <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
                   {activeFounder.role}
@@ -330,12 +331,12 @@ export function HomeTopSections() {
                 </blockquote>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
                 <div className="flex flex-wrap gap-2">
                   {activeFounder.focus.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/80"
+                      className="rounded border border-white/20 px-2.5 py-1 font-mono text-[11px] text-white/85"
                     >
                       {tag}
                     </span>
@@ -344,9 +345,9 @@ export function HomeTopSections() {
                 <Link
                   prefetch={false}
                   href="/tentang/"
-                  className="font-mono text-xs font-medium text-brand underline underline-offset-4"
+                  className="font-mono text-xs font-medium text-[#93C5FD] underline underline-offset-4 hover:text-white"
                 >
-                  {lang === "id" ? "Kenali tim pendiri →" : "Meet the founders →"}
+                  {lang === "id" ? "Kenali tim pendiri & legalitas →" : "Meet founders & legalities →"}
                 </Link>
               </div>
             </div>
@@ -364,7 +365,7 @@ export function HomeTopSections() {
                 <h3 className="text-lg font-medium leading-[1.3] tracking-[-0.03em] text-foreground">
                   {adv.title[lang]}
                 </h3>
-                <span className="flex size-7 shrink-0 items-center justify-center rounded bg-[#292929] font-mono text-[11px] font-semibold text-brand">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded bg-[#012048] font-mono text-[11px] font-semibold text-white dark:bg-[#172744]">
                   {adv.num}
                 </span>
               </div>
@@ -454,6 +455,8 @@ export function HomeTopSections() {
             })}
           </div>
         </ParallaxSectionReveal>
+
+        <SmartSchoolSpotlight className="border-b border-hairline bg-card/70 p-4 sm:p-6 lg:p-8" />
       </section>
     </>
   );

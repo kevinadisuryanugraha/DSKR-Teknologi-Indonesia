@@ -14,7 +14,7 @@ export function ShadcnBadge({
     default: "bg-secondary text-secondary-foreground border-transparent",
     brand: "bg-brand text-brand-foreground border-transparent font-semibold",
     outline: "bg-background text-foreground/75 border-hairline",
-    dark: "bg-[#111111] text-white border-white/15",
+    dark: "bg-[#012048] text-white border-white/15",
   };
 
   return (

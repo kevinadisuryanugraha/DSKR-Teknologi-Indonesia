@@ -96,14 +96,14 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
         </div>
 
         <SpatialCard3D maxTilt={4} className="lg:col-span-5 h-full">
-          <div className="flex h-full min-w-0 flex-col justify-between bg-[#111111] p-5 sm:p-6 text-white lg:p-8">
+          <div className="flex h-full min-w-0 flex-col justify-between bg-[#08162E] p-5 sm:p-6 text-white lg:p-8">
           <div className="min-w-0">
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
               <div className="flex min-w-0 items-center gap-2">
-                <Terminal className="size-4 shrink-0 text-brand" />
-                <span className="truncate font-mono text-xs text-white/80">{service.codeSnippetTitle}</span>
+                <Terminal className="size-4 shrink-0 text-[#93C5FD]" />
+                <span className="truncate font-mono text-xs text-white/85">{service.codeSnippetTitle}</span>
               </div>
-              <span className="shrink-0 rounded bg-brand/20 px-2 py-0.5 font-mono text-[10px] text-brand">
+              <span className="shrink-0 rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-[#93C5FD]">
                 SPEC
               </span>
             </div>
@@ -112,14 +112,14 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
             </pre>
           </div>
 
-          <div className="space-y-4 border-t border-white/10 pt-5">
+          <div className="space-y-4 border-t border-white/15 pt-5">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-white/55">
                 {lang === "id" ? "Cocok Untuk" : "Ideal For"}
               </p>
               <ul className="mt-2 space-y-1.5">
                 {service.fits.map((f, i) => (
-                  <li key={i} className="flex items-center gap-2 text-xs text-white/85">
+                  <li key={i} className="flex items-center gap-2 text-xs text-white/90">
                     <span className="size-1.5 rounded-full bg-brand" />
                     <span>{f[lang]}</span>
                   </li>
@@ -127,13 +127,13 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
               </ul>
             </div>
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-white/55">
                 {lang === "id" ? "Deliverables" : "Deliverables"}
               </p>
               <ul className="mt-2 space-y-1.5">
                 {service.deliverables.map((d, i) => (
-                  <li key={i} className="flex items-center gap-2 text-xs text-white/85">
-                    <CheckCircle2 className="size-3.5 shrink-0 text-brand" />
+                  <li key={i} className="flex items-center gap-2 text-xs text-white/90">
+                    <CheckCircle2 className="size-3.5 shrink-0 text-[#93C5FD]" />
                     <span>{d[lang]}</span>
                   </li>
                 ))}

@@ -123,8 +123,8 @@ export function PortfolioCard({
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-[#111111]/85 px-2 py-1 font-mono text-[10px] font-medium text-white opacity-90 backdrop-blur-sm transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
-                  <Maximize2 className="size-3 text-brand" />
+                <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-[#012048]/90 px-2 py-1 font-mono text-[10px] font-medium text-white opacity-90 backdrop-blur-sm transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                  <Maximize2 className="size-3 text-[#93C5FD]" />
                   {lang === "id" ? "Perbesar" : "Preview"}
                 </span>
               </button>

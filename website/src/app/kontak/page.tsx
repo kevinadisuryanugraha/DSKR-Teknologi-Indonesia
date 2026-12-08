@@ -90,8 +90,8 @@ export default function KontakPage() {
         </h1>
         <p className="mt-4 max-w-[640px] text-base leading-[1.55] text-foreground/75">
           {lang === "id"
-            ? "Susun ringkasan kebutuhan institusi Anda di bawah ini untuk langsung dikirim melalui WhatsApp, email, atau disalin untuk rapat awal (data kontak saat ini menggunakan placeholder dummy)."
-            : "Draft your initial project brief below to open directly via WhatsApp, email, or clipboard (contact endpoints currently use dummy placeholders)."}
+            ? "Susun ringkasan kebutuhan institusi Anda di bawah ini untuk langsung dikirim melalui WhatsApp, email resmi, disalin, atau dicetak menjadi dokumen PDF A4 siap rapat."
+            : "Draft your project scope brief below to send directly via official WhatsApp, email, clipboard, or export as an A4 meeting PDF."}
         </p>
       </div>
 
@@ -244,15 +244,15 @@ export default function KontakPage() {
           </div>
         </div>
 
-        {/* Dummy Contact Details + Live 3D Preview */}
+        {/* Official Contact Details + Live 3D Preview */}
         <div className="flex min-w-0 flex-col justify-between bg-card p-6 lg:col-span-5 lg:p-8">
           <div className="space-y-5">
             <div className="flex items-center justify-between border-b border-hairline pb-3">
               <h2 className="text-base font-medium text-foreground">
-                {lang === "id" ? "Kanal Resmi (Dummy)" : "Official Channels (Dummy)"}
+                {lang === "id" ? "Kanal Komunikasi Resmi" : "Official Channels"}
               </h2>
               <span className="rounded bg-brand px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
-                PLACEHOLDER
+                {lang === "id" ? "RESMI · AKTIF" : "OFFICIAL"}
               </span>
             </div>
 
@@ -281,11 +281,11 @@ export default function KontakPage() {
           </div>
 
           <SpatialCard3D maxTilt={4} className="mt-8 rounded-lg">
-            <div className="rounded-lg border border-hairline bg-[#111111] p-4 text-white">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-brand">
+            <div className="rounded-lg border border-white/10 bg-[#08162E] p-4 text-white">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#93C5FD]">
                 {lang === "id" ? "Pratinjau Pesan" : "Message Preview"}
               </p>
-              <pre className="mt-2 whitespace-pre-wrap font-mono text-[11px] leading-[1.5] text-white/85">
+              <pre className="mt-2 whitespace-pre-wrap font-mono text-[11px] leading-[1.5] text-white/90">
                 {formattedBrief}
               </pre>
             </div>
@@ -318,10 +318,10 @@ export default function KontakPage() {
       </div>
 
       {/* Print-Only Formal A4 Meeting Brief */}
-      <div className="hidden print:block text-[#111111] space-y-6 pt-4">
-        <div className="flex items-start justify-between border-b-2 border-[#111111] pb-4">
+      <div className="hidden space-y-6 pt-4 text-[#012048] print:block">
+        <div className="flex items-start justify-between border-b-2 border-[#012048] pb-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#555555]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#526174]">
               {SITE_INFO.brand}
             </p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight">
@@ -330,7 +330,7 @@ export default function KontakPage() {
                 : "Executive IT Consultation Brief"}
             </h2>
           </div>
-          <span className="rounded border border-[#111111] px-2.5 py-1 font-mono text-xs font-semibold">
+          <span className="rounded border border-[#012048] px-2.5 py-1 font-mono text-xs font-semibold">
             {lang === "id" ? "TAHAP 01 · KONSULTASI" : "STAGE 01 · CONSULTATION"}
           </span>
         </div>

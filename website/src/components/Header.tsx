@@ -39,7 +39,7 @@ export function Header() {
         <Link
           prefetch={false}
           href="/"
-          className="pointer-events-auto flex h-12 shrink-0 items-center gap-2 rounded-b-lg border-x border-b border-hairline bg-[#f7f7f7]/95 px-2.5 backdrop-blur-md transition-colors hover:bg-white sm:px-3.5 dark:bg-[#1f1f1f]/95 dark:hover:bg-[#292929]"
+          className="pointer-events-auto flex h-12 shrink-0 items-center gap-2 rounded-b-lg border-x border-b border-hairline bg-[#f4f7fc]/95 px-2.5 backdrop-blur-md transition-colors hover:bg-white sm:px-3.5 dark:bg-[#111d33]/95 dark:hover:bg-[#172744]"
           aria-label="DSKR Teknologi Indonesia"
         >
           <img
@@ -59,7 +59,7 @@ export function Header() {
         >
           <nav
             aria-label="Primary Navigation"
-            className={`relative flex items-center gap-1 border-x border-b border-hairline bg-[#f7f7f7]/95 p-1.5 backdrop-blur-md dark:bg-[#1f1f1f]/95 ${
+            className={`relative flex items-center gap-1 border-x border-b border-hairline bg-[#f4f7fc]/95 p-1.5 backdrop-blur-md dark:bg-[#111d33]/95 ${
               menuOpen ? "rounded-none" : "rounded-b-lg"
             }`}
           >
@@ -170,7 +170,7 @@ export function Header() {
           {/* Desktop Codex Mega-Menu */}
           <div
             data-open={menuOpen ? "true" : "false"}
-            className="products-menu absolute right-0 top-full z-50 w-[min(92vw,560px)] rounded-b-lg border border-t-0 border-hairline bg-[#f7f7f7] p-2 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)] dark:bg-[#1f1f1f] dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6)]"
+            className="products-menu absolute right-0 top-full z-50 w-[min(92vw,560px)] rounded-b-lg border border-t-0 border-hairline bg-[#f4f7fc] p-2 shadow-[0_24px_48px_-12px_rgba(1,32,72,0.18)] dark:bg-[#111d33] dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.65)]"
           >
             <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
               {SERVICES.map((srv) => (
@@ -178,7 +178,7 @@ export function Header() {
                   key={srv.slug}
                   prefetch={false}
                   href={`/layanan/${srv.slug}/`}
-                  className="group/item block rounded bg-[#f7f7f7] px-3 py-2.5 outline-none transition-colors duration-200 hover:bg-white dark:bg-[#1f1f1f] dark:hover:bg-[#292929]"
+                  className="group/item block rounded bg-[#f4f7fc] px-3 py-2.5 outline-none transition-colors duration-200 hover:bg-white dark:bg-[#111d33] dark:hover:bg-[#172744]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-foreground/45">{srv.num}</span>
@@ -195,7 +195,7 @@ export function Header() {
               <Link
                 prefetch={false}
                 href="/layanan/"
-                className="group/item flex flex-col justify-between rounded bg-[#111111] px-3 py-2.5 text-white transition-colors hover:bg-[#222222] dark:bg-[#292929] dark:hover:bg-[#333333]"
+                className="group/item flex flex-col justify-between rounded bg-[#012048] px-3 py-2.5 text-white transition-colors hover:bg-[#0b2a5c] dark:bg-[#172744] dark:hover:bg-[#1f355c]"
               >
                 <span className="inline-flex w-fit items-center gap-1.5 rounded bg-brand px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-brand-foreground">
                   {SITE_INFO.shortBrand}

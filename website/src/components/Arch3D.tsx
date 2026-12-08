@@ -136,14 +136,14 @@ export function BklitTelemetryHUD({
     <div
       ref={hudRef}
       className={cn(
-        "min-w-0 rounded-xl border border-white/10 bg-[#111111] p-4 sm:p-5 text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)]",
+        "min-w-0 rounded-xl border border-white/10 bg-[#08162E] p-4 sm:p-5 text-white shadow-[0_18px_40px_-14px_rgba(1,32,72,0.45)]",
         className
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-brand shadow-[0_0_10px_#e5ff5d]" />
-          <span className="font-mono text-[11px] uppercase tracking-wider text-white/80">
+          <span className="size-2 rounded-full bg-brand shadow-[0_0_10px_#d92b33]" />
+          <span className="font-mono text-[11px] uppercase tracking-wider text-white/85">
             {title}
           </span>
         </div>
@@ -152,7 +152,7 @@ export function BklitTelemetryHUD({
             <span
               key={i}
               style={{ height: `${h}px`, transformOrigin: "bottom" }}
-              className="bklit-bar w-1 rounded-[1px] bg-brand/85"
+              className="bklit-bar w-1 rounded-[1px] bg-[#93C5FD]/85"
             />
           ))}
         </div>
@@ -162,9 +162,9 @@ export function BklitTelemetryHUD({
         {metrics.map((m) => (
           <div
             key={m.label}
-            className="min-w-0 rounded-lg border border-white/10 bg-[#181818] px-3.5 py-3"
+            className="min-w-0 rounded-lg border border-white/10 bg-[#0E2042] px-3.5 py-3"
           >
-            <p className="truncate font-mono text-[10px] uppercase tracking-wider text-white/50">
+            <p className="truncate font-mono text-[10px] uppercase tracking-wider text-white/60">
               {m.label}
             </p>
             <div className="mt-1.5 flex items-baseline justify-between gap-2">
@@ -172,7 +172,7 @@ export function BklitTelemetryHUD({
                 {m.value}
               </span>
               {m.delta ? (
-                <span className="rounded bg-brand/15 px-1.5 py-0.5 font-mono text-[10px] text-brand">
+                <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-[#93C5FD]">
                   {m.delta}
                 </span>
               ) : null}
@@ -364,8 +364,8 @@ export function ArchStack3D({
       <div className="mt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
         {/* Left: Real Framed Image Stage inside 3D Tilt Container */}
         <SpatialCard3D maxTilt={4} className="lg:col-span-7 rounded-xl">
-          <div className="illo-frame relative overflow-hidden rounded-xl border border-hairline bg-[#111111]">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+          <div className="illo-frame relative overflow-hidden rounded-xl border border-hairline bg-[#08162E]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08162E]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={current.image}
@@ -409,7 +409,7 @@ export function ArchStack3D({
           <div className="rounded-xl border border-hairline bg-background p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="flex size-8 items-center justify-center rounded bg-[#111111] text-brand">
+                <span className="flex size-8 items-center justify-center rounded bg-[#012048] text-white">
                   <SelectedIcon className="size-4" />
                 </span>
                 <span className="font-mono text-xs font-semibold text-foreground/60">

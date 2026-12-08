@@ -43,7 +43,7 @@ export function MobileDock() {
       aria-label={lang === "id" ? "Navigasi Cepat Mobile" : "Mobile Quick Dock"}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden print:hidden"
     >
-      <div className="pointer-events-auto mx-auto grid max-w-[440px] grid-cols-4 gap-1 rounded-2xl border border-hairline bg-[#f7f7f7]/95 p-1.5 shadow-[0_14px_34px_-10px_rgba(0,0,0,0.22)] backdrop-blur-md dark:bg-[#1f1f1f]/95 dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.65)]">
+      <div className="pointer-events-auto mx-auto grid max-w-[440px] grid-cols-4 gap-1 rounded-2xl border border-hairline bg-[#f4f7fc]/95 p-1.5 shadow-[0_14px_34px_-10px_rgba(1,32,72,0.22)] backdrop-blur-md dark:bg-[#111d33]/95 dark:shadow-[0_14px_34px_-10px_rgba(0,0,0,0.65)]">
         {items.map(({ href, label, icon: Icon, active, primary }) => (
           <Link
             key={href}

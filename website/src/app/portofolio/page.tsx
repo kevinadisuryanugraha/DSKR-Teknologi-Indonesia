@@ -61,8 +61,8 @@ export default function PortofolioPage() {
             {lang === "id" ? "Batas Klaim Transparan:" : "Attribution Note:"}
           </strong>{" "}
           {lang === "id"
-            ? "Portofolio berikut merupakan pengalaman profesional maupun kontribusi para pendiri (bukan klaim proyek resmi badan usaha DSKR). Proyek dengan peran kolaborasi/kontributor ditandai secara eksplisit."
-            : "These links represent the founders' individual professional experience and contributions rather than formal DSKR corporate contracts. Collaborative contributions are labeled explicitly."}
+            ? "Katalog ini menampilkan 27 tautan situs web live dari total 33 proyek rekam jejak profesional & kontribusi para pendiri (termasuk implementasi infrastruktur/server internal seperti Zamzami Server) — bukan klaim kontrak resmi badan usaha PT DSKR. Proyek kolaborasi/kontributor ditandai secara eksplisit."
+            : "This catalog highlights 27 live web portals out of 33 founder track-record projects (including internal infrastructure builds like Zamzami Server) rather than formal PT DSKR corporate contracts. Collaborative roles are labeled explicitly."}
         </div>
 
         <ParallaxSectionReveal className="mt-6 space-y-4">
@@ -70,7 +70,7 @@ export default function PortofolioPage() {
             <BklitTelemetryHUD
               title="DSKR // FOUNDER TRACK RECORD MATRIX"
               metrics={[
-                { label: lang === "id" ? "Total Tautan" : "Live Links", value: "27", delta: "VERIFIED" },
+                { label: lang === "id" ? "Situs Live / Total" : "Live / Total", value: "27 / 33", delta: "VERIFIED" },
                 { label: lang === "id" ? "Klaster Sektor" : "Clusters", value: "05", delta: "ACTIVE" },
                 { label: lang === "id" ? "Kontributor" : "Contributor", value: "04", delta: "LABELED" },
               ]}
