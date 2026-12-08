@@ -97,7 +97,7 @@ export function PortfolioCard({
                     <span className="size-1.5 rounded-full bg-foreground/20" />
                     <span className="size-1.5 rounded-full bg-foreground/15" />
                   </span>
-                  <span className="truncate font-mono text-[10px] text-foreground/60">
+                  <span className="truncate font-mono text-[10px] text-foreground/65">
                     {project.domain}
                   </span>
                 </div>
@@ -134,7 +134,7 @@ export function PortfolioCard({
             <div className="p-4 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-xs font-semibold text-foreground/45">
+                  <span className="font-mono text-xs font-semibold text-foreground/65">
                     #{project.id}
                   </span>
                   <span className="rounded border border-hairline bg-card px-2 py-0.5 font-mono text-[10px] uppercase text-foreground/70">
@@ -152,7 +152,7 @@ export function PortfolioCard({
                   aria-label={
                     lang === "id" ? `Detail ${project.name}` : `Details for ${project.name}`
                   }
-                  className="cursor-pointer rounded p-1 text-foreground/45 transition-colors hover:bg-secondary hover:text-foreground"
+                  className="cursor-pointer rounded p-1 text-foreground/65 transition-colors hover:bg-secondary hover:text-foreground"
                 >
                   <Maximize2 className="size-3.5" />
                 </button>
@@ -168,9 +168,9 @@ export function PortfolioCard({
           </div>
 
           {/* Action Footer */}
-          <div className="flex items-center justify-between gap-2 border-t border-hairline bg-card/40 px-4 py-3 font-mono text-[11px] text-foreground/60 sm:px-5">
+          <div className="flex items-center justify-between gap-2 border-t border-hairline bg-card/40 px-4 py-3 font-mono text-[11px] text-foreground/65 sm:px-5">
             <span className="flex min-w-0 items-center gap-1.5 truncate">
-              <Globe className="size-3 shrink-0 text-foreground/45" />
+              <Globe className="size-3 shrink-0 text-foreground/65" />
               <span className="truncate">{project.domain}</span>
             </span>
             <a
@@ -236,7 +236,7 @@ export function PortfolioCard({
 
                   <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-12">
                     <div className="sm:col-span-7">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-foreground/55">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-foreground/65">
                         {project.categoryLabel[lang]}
                       </span>
                       <h2

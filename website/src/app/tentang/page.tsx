@@ -86,13 +86,13 @@ export default function TentangPage() {
         </SpatialCard3D>
 
         <div className="min-w-0 bg-background p-6 lg:col-span-7 lg:p-8">
-          <span className="font-mono text-xs uppercase tracking-wider text-foreground/50">
+          <span className="font-mono text-xs uppercase tracking-wider text-foreground/65">
             {lang === "id" ? "MISI PERUSAHAAN" : "MISSION"}
           </span>
           <ul className="mt-4 divide-y divide-hairline">
             {missions.map((m, idx) => (
               <li key={idx} className="flex items-start gap-4 py-3.5 first:pt-0 last:pb-0">
-                <span className="font-mono text-xs font-semibold text-foreground/45">
+                <span className="font-mono text-xs font-semibold text-foreground/65">
                   0{idx + 1}
                 </span>
                 <p className="text-sm leading-[1.5] text-foreground/85">{m}</p>
@@ -106,7 +106,7 @@ export default function TentangPage() {
       <div className="border-b border-hairline bg-card/60 px-4 py-8 sm:px-6 lg:px-8 print:hidden">
         <div className="flex flex-col justify-between gap-2 pb-4 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/55">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
               {lang === "id" ? "LEGALITAS BADAN HUKUM RESMI" : "OFFICIAL LEGAL ENTITY"}
             </span>
             <h2 className="mt-1 text-xl font-medium tracking-[-0.02em] text-foreground">
@@ -126,7 +126,7 @@ export default function TentangPage() {
             { label: lang === "id" ? "KEDUDUKAN & ALAMAT" : "REGISTERED OFFICE", value: SITE_INFO.contact.address[lang] },
           ].map((item) => (
             <div key={item.label} className="bg-background p-4">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/50">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/65">
                 {item.label}
               </p>
               <p className="mt-1.5 text-xs font-medium leading-[1.45] text-foreground">
@@ -164,7 +164,7 @@ export default function TentangPage() {
         <div className="mt-8 grid gap-px border-y border-hairline bg-hairline md:grid-cols-3">
           {COMPANY_VALUES.map((val) => (
             <div key={val.num} className="bg-background p-6">
-              <span className="font-mono text-xs text-foreground/45">{val.num}</span>
+              <span className="font-mono text-xs text-foreground/65">{val.num}</span>
               <h2 className="mt-3 text-xl font-medium tracking-[-0.02em] text-foreground">
                 {val.title[lang]}
               </h2>
@@ -191,7 +191,7 @@ export default function TentangPage() {
                     </span>
                     <div className="min-w-0">
                       <h2 className="text-lg font-medium text-foreground">{f.name}</h2>
-                      <p className="font-mono text-xs uppercase tracking-wider text-foreground/55">
+                      <p className="font-mono text-xs uppercase tracking-wider text-foreground/65">
                         {f.role}
                       </p>
                     </div>
@@ -223,7 +223,7 @@ export default function TentangPage() {
         <div className="mt-8 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-5">
           {ADVANTAGES.map((a) => (
             <div key={a.num} className="bg-background p-5">
-              <span className="font-mono text-xs text-foreground/45">{a.num}</span>
+              <span className="font-mono text-xs text-foreground/65">{a.num}</span>
               <h3 className="mt-2 text-base font-medium text-foreground">{a.title[lang]}</h3>
               <p className="mt-2 text-xs leading-[1.45] text-foreground/70">{a.desc[lang]}</p>
             </div>
@@ -232,7 +232,7 @@ export default function TentangPage() {
         <div className="grid gap-px border-b border-hairline bg-hairline md:grid-cols-3">
           {TARGET_MARKETS.map((m) => (
             <div key={m.tier.en} className="bg-card p-5">
-              <span className="font-mono text-[10px] uppercase text-foreground/55">
+              <span className="font-mono text-[10px] uppercase text-foreground/65">
                 {m.tier[lang]}
               </span>
               <h3 className="mt-1.5 text-base font-medium text-foreground">{m.title[lang]}</h3>

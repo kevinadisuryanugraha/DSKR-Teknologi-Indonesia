@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Terminal } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/site";
 import { useApp } from "@/components/Providers";
-import { KineticText } from "@/components/CodexPrimitives";
+import { KineticText, ServiceVisual } from "@/components/CodexPrimitives";
 import { ArchStack3D, SpatialCard3D } from "@/components/Arch3D";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
 import { ExecutiveCTA } from "@/components/ExecutiveCTA";
@@ -14,66 +14,55 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
   const { lang } = useApp();
   const others = SERVICES.filter((s) => s.slug !== service.slug);
 
-  const previewImageMap: Record<string, string> = {
-    "custom-system-development": "/images/showcase-edtech.webp",
-    "it-training-development": "/images/showcase-school.webp",
-    "it-infrastructure": "/images/hero-architecture.webp",
-    "hardware-procurement": "/images/hero-architecture.webp",
-    "domain-hosting": "/images/showcase-business.webp",
-    "ai-integration-api": "/images/showcase-ai.webp",
-    "server-colocation": "/images/hero-architecture.webp",
-  };
-  const previewImage = previewImageMap[service.slug] || "/images/hero-architecture.webp";
-
   return (
     <div className="pt-28 pb-16">
       <div className="px-4 pb-10 sm:px-6 lg:px-8">
         <Link prefetch={false}
           href="/layanan/"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground/60 hover:text-foreground"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground/65 hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" />
           {lang === "id" ? "Semua Layanan" : "All Services"}
         </Link>
 
-        <div className="mt-5 flex items-center gap-3">
-          <span className="rounded bg-brand px-2.5 py-1 font-mono text-xs font-bold text-brand-foreground">
-            SERVICE {service.num}
-          </span>
-          <span className="font-mono text-xs uppercase text-foreground/50">
-            DSKR TEKNOLOGI INDONESIA
-          </span>
-        </div>
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-10">
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span className="rounded bg-brand px-2.5 py-1 font-mono text-xs font-bold text-brand-foreground">
+                SERVICE {service.num}
+              </span>
+              <span className="font-mono text-xs uppercase text-foreground/65">
+                DSKR TEKNOLOGI INDONESIA
+              </span>
+            </div>
 
-        <h1 className="mt-4 max-w-[820px] text-[clamp(2.2rem,4.3vw,4.25rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
-          {service.title[lang]}
-        </h1>
-        <p className="mt-4 max-w-[660px] text-lg leading-[1.5] text-foreground/75">
-          {service.summary[lang]}
-        </p>
+            <h1 className="mt-4 max-w-[820px] text-[clamp(2.2rem,4.3vw,4.25rem)] font-medium leading-[0.96] tracking-[-0.04em] text-foreground">
+              {service.title[lang]}
+            </h1>
+            <p className="mt-4 max-w-[660px] text-lg leading-[1.5] text-foreground/75">
+              {service.summary[lang]}
+            </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link prefetch={false}
-            href={`/kontak/?layanan=${service.slug}`}
-            className="group inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
-          >
-            <span className="size-1.5 rounded-full bg-brand" />
-            <KineticText text={lang === "id" ? "Jadwalkan Konsultasi Layanan" : "Book Service Consultation"} />
-          </Link>
-          <Link prefetch={false}
-            href="/portofolio/"
-            className="inline-flex h-11 items-center rounded-md border border-hairline px-5 text-sm font-medium text-foreground hover:bg-accent"
-          >
-            {lang === "id" ? "Tinjau 27 Karya Terverifikasi" : "Inspect 27 Live Works"}
-          </Link>
-        </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link prefetch={false}
+                href={`/kontak/?layanan=${service.slug}`}
+                className="group inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
+              >
+                <span className="size-1.5 rounded-full bg-brand" />
+                <KineticText text={lang === "id" ? "Jadwalkan Konsultasi Layanan" : "Book Service Consultation"} />
+              </Link>
+              <Link prefetch={false}
+                href="/portofolio/"
+                className="inline-flex h-11 items-center rounded-md border border-hairline px-5 text-sm font-medium text-foreground hover:bg-accent"
+              >
+                {lang === "id" ? "Tinjau 27 Karya Terverifikasi" : "Inspect 27 Live Works"}
+              </Link>
+            </div>
+          </div>
 
-        <div className="mt-8 overflow-hidden rounded-xl border border-hairline bg-card">
-          <img
-            src={previewImage}
-            alt={service.title[lang]}
-            className="aspect-[21/9] w-full object-cover object-top"
-          />
+          <div className="min-w-0">
+            <ServiceVisual slug={service.slug} lang={lang} />
+          </div>
         </div>
       </div>
 
@@ -166,8 +155,8 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
               className="group flex flex-col justify-between bg-background p-5 transition-colors hover:bg-card"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-foreground/45">{o.num}</span>
-                <ArrowUpRight className="size-4 text-foreground/40 group-hover:text-foreground" />
+                <span className="font-mono text-xs text-foreground/65">{o.num}</span>
+                <ArrowUpRight className="size-4 text-foreground/65 group-hover:text-foreground" />
               </div>
               <div className="mt-4">
                 <p className="text-base font-medium text-foreground">{o.title[lang]}</p>

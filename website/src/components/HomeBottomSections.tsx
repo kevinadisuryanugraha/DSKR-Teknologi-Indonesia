@@ -49,10 +49,7 @@ export function HomeBottomSections() {
   // Section 7: 7-Stage Workflow & Partnership Scope Builder
   const [activeStep, setActiveStep] = useState(0);
   const [selectedSector, setSelectedSector] = useState<"edu" | "umkm" | "philanthropy">("edu");
-  const [selectedModules, setSelectedModules] = useState<string[]>([
-    "custom-system-development",
-    "domain-hosting",
-  ]);
+  const [selectedModules, setSelectedModules] = useState<string[]>([]);
 
   // Section 8: Quick FAQ Accordion
   const [openFaq, setOpenFaq] = useState(0);
@@ -172,7 +169,7 @@ export function HomeBottomSections() {
                 <Link
                   prefetch={false}
                   href="/layanan/"
-                  className="inline-flex items-center gap-1 rounded bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#012048] transition-colors hover:bg-brand hover:text-white"
+                  className="inline-flex items-center gap-1 rounded bg-white/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#012048] transition-colors hover:bg-brand hover:text-brand-foreground"
                 >
                   {lang === "id" ? "Direktori 7 Layanan" : "All 7 Services"}
                   <ArrowUpRight className="size-3" />
@@ -205,7 +202,7 @@ export function HomeBottomSections() {
               >
                 <span
                   className={`font-mono text-[10px] font-semibold ${
-                    active ? "text-[#FCA5A5]" : "text-foreground/45"
+                    active ? "text-[#FCA5A5]" : "text-foreground/65"
                   }`}
                 >
                   {srv.num}
@@ -277,7 +274,7 @@ export function HomeBottomSections() {
                     className="rounded-md border border-hairline bg-background p-3"
                   >
                     <p className="text-xs font-medium text-foreground">{sub.name[lang]}</p>
-                    <p className="mt-1 text-[11px] leading-[1.4] text-foreground/60">
+                    <p className="mt-1 text-[11px] leading-[1.4] text-foreground/65">
                       {sub.desc[lang]}
                     </p>
                   </div>
@@ -457,7 +454,7 @@ export function HomeBottomSections() {
             </div>
 
             <div className="mt-8 rounded-xl border border-hairline bg-card p-5">
-              <div className="flex items-center justify-between text-xs text-foreground/55">
+              <div className="flex items-center justify-between text-xs text-foreground/65">
                 <span className="font-mono uppercase">
                   {lang === "id" ? "Progres Siklus Proyek" : "Project Lifecycle Progress"}
                 </span>
@@ -476,7 +473,7 @@ export function HomeBottomSections() {
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs text-foreground/60">
+                <span className="text-xs text-foreground/65">
                   {lang === "id"
                     ? "Tahap konsultasi awal tidak mengikat."
                     : "Initial consultation carries zero obligation."}
@@ -500,12 +497,22 @@ export function HomeBottomSections() {
           <div className="relative mx-auto mb-10 max-w-[960px] rounded-xl border border-hairline bg-background p-4 shadow-sm">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/50">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
                   {lang === "id" ? "Simulasi Kombinasi Layanan" : "Interactive Scope Builder"}
                 </p>
                 <p className="mt-1 text-sm font-medium text-foreground">
-                  {selectedModules.length}{" "}
-                  {lang === "id" ? "kategori layanan dipilih" : "service categories selected"}
+                  {selectedModules.length > 0
+                    ? `${selectedModules.length} ${
+                        lang === "id" ? "kategori layanan dipilih" : "service categories selected"
+                      }`
+                    : lang === "id"
+                      ? "Belum memilih — dan itu tidak masalah"
+                      : "Nothing selected yet — that is fine"}
+                </p>
+                <p className="mt-1 max-w-[420px] text-[11px] leading-snug text-foreground/65">
+                  {lang === "id"
+                    ? "Kategori di bawah hanya untuk menyusun estimasi. Konsultasi awal tetap jalan tanpa memilih apa pun."
+                    : "Categories below only shape the estimate. The first consultation runs without picking anything."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -533,6 +540,18 @@ export function HomeBottomSections() {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedModules([])}
+                aria-pressed={selectedModules.length === 0}
+                className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  selectedModules.length === 0
+                    ? "border-foreground bg-brand text-brand-foreground"
+                    : "border-hairline bg-card text-foreground/75 hover:text-foreground"
+                }`}
+              >
+                {lang === "id" ? "Belum tahu — bantu pilihkan" : "Not sure — advise me"}
+              </button>
               {SERVICES.map((srv) => {
                 const active = selectedModules.includes(srv.slug);
                 return (
@@ -574,7 +593,7 @@ export function HomeBottomSections() {
                     >
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground/55">
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-foreground/65">
                             {pkg.badge[lang]}
                           </span>
                           {pkg.highlighted ? (
@@ -589,7 +608,7 @@ export function HomeBottomSections() {
                         </p>
 
                         <div className="mt-5 border-t border-hairline pt-4">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/45">
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/65">
                             {lang === "id" ? "Cakupan Utama" : "Included Scope"}
                           </p>
                           <ul className="mt-3 space-y-2.5">
@@ -631,7 +650,7 @@ export function HomeBottomSections() {
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/50">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
                 {lang === "id" ? "Klarifikasi Sebelum Konsultasi" : "Pre-Consultation FAQ"}
               </span>
               <h2 className="mt-2 text-2xl font-medium tracking-[-0.03em] text-foreground sm:text-3xl">

@@ -105,7 +105,7 @@ export default function KontakPage() {
           <div className="mt-6 space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="font-mono text-[11px] uppercase text-foreground/60">
+                <span className="font-mono text-[11px] uppercase text-foreground/65">
                   {lang === "id" ? "Nama Anda" : "Your Name"}
                 </span>
                 <input
@@ -118,7 +118,7 @@ export default function KontakPage() {
               </label>
 
               <label className="block">
-                <span className="font-mono text-[11px] uppercase text-foreground/60">
+                <span className="font-mono text-[11px] uppercase text-foreground/65">
                   {lang === "id" ? "Institusi / UMKM" : "Organization / MSME"}
                 </span>
                 <input
@@ -132,7 +132,7 @@ export default function KontakPage() {
             </div>
 
             <div>
-              <span className="font-mono text-[11px] uppercase text-foreground/60">
+              <span className="font-mono text-[11px] uppercase text-foreground/65">
                 {lang === "id" ? "Sektor Organisasi" : "Sector"}
               </span>
               <div className="mt-1.5 flex flex-wrap gap-2">
@@ -158,7 +158,7 @@ export default function KontakPage() {
             </div>
 
             <div>
-              <span className="font-mono text-[11px] uppercase text-foreground/60">
+              <span className="font-mono text-[11px] uppercase text-foreground/65">
                 {lang === "id" ? "Pilih Layanan yang Dibutuhkan" : "Select Needed Services"}
               </span>
               <div className="mt-1.5 flex flex-wrap gap-2">
@@ -184,7 +184,7 @@ export default function KontakPage() {
             </div>
 
             <label className="block">
-              <span className="font-mono text-[11px] uppercase text-foreground/60">
+              <span className="font-mono text-[11px] uppercase text-foreground/65">
                 {lang === "id" ? "Ceritakan Masalah atau Target Anda" : "Describe Your Goal or Challenge"}
               </span>
               <textarea
@@ -258,21 +258,21 @@ export default function KontakPage() {
 
             <div className="space-y-4 text-sm">
               <div>
-                <p className="font-mono text-[10px] uppercase text-foreground/50">
+                <p className="font-mono text-[10px] uppercase text-foreground/65">
                   {lang === "id" ? "ALAMAT KANTOR" : "OFFICE ADDRESS"}
                 </p>
                 <p className="mt-1 text-foreground">{SITE_INFO.contact.address[lang]}</p>
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase text-foreground/50">WHATSAPP</p>
+                <p className="font-mono text-[10px] uppercase text-foreground/65">WHATSAPP</p>
                 <p className="mt-1 font-mono text-foreground">{SITE_INFO.contact.whatsappDisplay}</p>
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase text-foreground/50">EMAIL</p>
+                <p className="font-mono text-[10px] uppercase text-foreground/65">EMAIL</p>
                 <p className="mt-1 font-mono text-foreground">{SITE_INFO.contact.email}</p>
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase text-foreground/50">
+                <p className="font-mono text-[10px] uppercase text-foreground/65">
                   {lang === "id" ? "JAM OPERASIONAL" : "HOURS"}
                 </p>
                 <p className="mt-1 text-foreground/80">{SITE_INFO.contact.hours[lang]}</p>
@@ -309,7 +309,7 @@ export default function KontakPage() {
         <div className="mt-5 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
           {WORKFLOW_STEPS.map((st) => (
             <div key={st.step} className="bg-background p-5">
-              <span className="font-mono text-xs text-foreground/45">{st.step}</span>
+              <span className="font-mono text-xs text-foreground/65">{st.step}</span>
               <h3 className="mt-2 text-sm font-medium text-foreground">{st.title[lang]}</h3>
               <p className="mt-1.5 text-xs leading-[1.45] text-foreground/70">{st.desc[lang]}</p>
             </div>

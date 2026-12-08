@@ -12,11 +12,10 @@ import {
   PORTFOLIO_PROJECTS,
   SECURITY_METRICS,
   SERVICES,
-  SITE_INFO,
   TARGET_MARKETS,
 } from "@/data/site";
 import { useApp } from "./Providers";
-import { HeroCanvas, KineticText, SectionHeader } from "./CodexPrimitives";
+import { HeroCanvas, KineticText, ProofFrame, SectionHeader } from "./CodexPrimitives";
 import { SpatialCard3D } from "./Arch3D";
 import { SmartSchoolSpotlight } from "./SmartSchoolSpotlight";
 import {
@@ -57,7 +56,7 @@ export function HomeTopSections() {
     <>
       {/* SECTION 1: HERO & IMMEDIATE AUTHORITY */}
       <ParallaxHeroStage
-        className="relative flex min-h-[560px] flex-col justify-between overflow-hidden pt-24 pb-8 text-center sm:min-h-[660px] md:min-h-[clamp(700px,86svh,920px)] md:pt-28"
+        className="relative flex min-h-[580px] flex-col justify-between overflow-hidden pt-24 pb-6 sm:min-h-[680px] md:min-h-[clamp(640px,84svh,900px)] md:pt-24"
         background={
           <>
             <HeroCanvas />
@@ -69,61 +68,118 @@ export function HomeTopSections() {
         }
       >
         <div className="my-auto px-4 sm:px-6">
-          <div className="mx-auto max-w-[1040px]">
-            <h1 className="text-balance text-[clamp(2.35rem,4.5vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.04em] text-foreground/90">
-              <span className="reveal-glare block" style={{ ["--reveal-i" as string]: 0 }}>
-                {lang === "id" ? "Satu Mitra," : "One Partner,"}
+          <div className="mx-auto grid max-w-[1180px] items-center gap-8 text-left sm:gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-12">
+            <div className="min-w-0">
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[4px] border border-hairline bg-background/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-foreground/75 backdrop-blur-sm sm:text-[11px]">
+                <span className="text-foreground">
+                  {lang === "id" ? "Satu mitra · 7 kapabilitas" : "One partner · 7 disciplines"}
+                </span>
+                <span aria-hidden="true" className="text-foreground/65">
+                  /
+                </span>
+                <span>
+                  {lang === "id" ? "Sekolah · Yayasan · Perusahaan" : "Schools · Foundations · Companies"}
+                </span>
               </span>
-              <span className="reveal-glare block" style={{ ["--reveal-i" as string]: 1 }}>
-                {lang === "id" ? "Semua Layanan IT." : "All IT Solutions."}
-              </span>
-            </h1>
 
-            <p className="reveal-body mx-auto mt-6 max-w-[560px] text-[17px] leading-[1.45] tracking-[-0.32px] text-foreground/75">
-              {SITE_INFO.subTagline[lang]}
-            </p>
+              <h1 className="mt-6 text-balance text-[clamp(2.15rem,4vw,4.5rem)] font-medium leading-[0.95] tracking-[-0.04em] text-foreground/90">
+                <span className="reveal-glare block" style={{ ["--reveal-i" as string]: 0 }}>
+                  {lang === "id" ? "27 sistem yang kami bangun" : "27 systems we built"}
+                </span>
+                <span className="reveal-glare block" style={{ ["--reveal-i" as string]: 1 }}>
+                  {lang === "id" ? "buka sendiri, uji sendiri." : "open them. test them."}
+                </span>
+              </h1>
 
-            {/* Announcement Pill */}
-            <div className="reveal-body mt-5 flex justify-center">
-              <a
-                href="#benchmarks"
-                className="group inline-flex min-h-[36px] max-w-full items-center gap-2 rounded-[4px] border border-hairline bg-[#f4f7fc] py-1.5 pl-1.5 pr-3 text-left text-[11px] font-medium uppercase leading-snug tracking-[-0.24px] text-foreground/85 transition-colors hover:bg-white sm:text-xs dark:bg-[#111d33] dark:hover:bg-[#172744]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="flex size-6 items-center justify-center rounded-[2px] bg-brand font-mono text-[10px] font-bold text-brand-foreground"
+              <p className="reveal-body mt-6 max-w-[540px] text-[16px] leading-[1.5] tracking-[-0.32px] text-foreground/80 sm:text-[17px]">
+                {lang === "id"
+                  ? "Portal sekolah, PPDB, CBT, HRIS, dan portal yayasan — semuanya masih aktif hari ini. Kami rancang sistemnya, pasang infrastrukturnya, lalu latih staf Anda sampai bisa jalan sendiri."
+                  : "School portals, admissions, CBT, HRIS, and foundation platforms — all still live today. We build the system, run the infrastructure, and train your staff until it runs without us."}
+              </p>
+
+              <div className="reveal-body mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  prefetch={false}
+                  href="/kontak/"
+                  className="group inline-flex h-11 items-center gap-2.5 rounded-md bg-primary px-5 text-sm font-semibold tracking-[-0.02em] text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  07
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
+                  <KineticText
+                    text={lang === "id" ? "Konsultasikan Kebutuhan Sistem" : "Book Technical Consultation"}
+                  />
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  prefetch={false}
+                  href="/portofolio/"
+                  className="group inline-flex h-11 items-center gap-2 rounded-md border border-hairline bg-background px-5 text-sm font-medium tracking-[-0.02em] text-foreground transition-colors hover:bg-accent"
+                >
+                  <KineticText
+                    text={lang === "id" ? "Buka 27 sistem live" : "Open all 27 live systems"}
+                  />
+                  <ArrowUpRight className="size-4 text-foreground/70" />
+                </Link>
+              </div>
+
+              <p className="reveal-body mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] leading-relaxed text-foreground/70">
+                <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-brand px-1.5 py-0.5 font-bold uppercase tracking-wider text-brand-foreground">
+                  {lang === "id" ? "Tanpa testimoni karangan" : "No borrowed proof"}
                 </span>
                 <span>
                   {lang === "id"
-                    ? "7 Kapabilitas Terpadu · Sistem, Infrastruktur, AI & Pendampingan"
-                    : "7 Integrated Disciplines · Software, Infra, AI & Onboarding"}
+                    ? "Setiap URL di bawah bisa Anda buka sendiri, sekarang."
+                    : "Every URL below opens right now, by you, no sales call."}
                 </span>
-                <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-              </a>
+              </p>
             </div>
 
-            {/* Dual Action Buttons */}
-            <div className="reveal-body mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                prefetch={false}
-                href="/kontak/"
-                className="group inline-flex h-11 items-center gap-2.5 rounded-md bg-primary px-5 text-sm font-semibold tracking-[-0.02em] text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                <span className="size-1.5 rounded-full bg-brand" />
-                <KineticText
-                  text={lang === "id" ? "Konsultasikan Kebutuhan Sistem" : "Book Technical Consultation"}
-                />
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <a
-                href="#services"
-                className="group inline-flex h-11 items-center gap-2 rounded-md border border-hairline bg-background px-5 text-sm font-medium tracking-[-0.02em] text-foreground transition-colors hover:bg-accent"
-              >
-                <KineticText text={lang === "id" ? "Tinjau 7 Kapabilitas Layanan" : "Inspect 7 Core Services"} />
-                <ArrowUpRight className="size-4 text-foreground/60" />
-              </a>
+            <div className="reveal-body min-w-0">
+              <ProofFrame
+                src="/images/showcase-edtech.webp"
+                alt="Portal sekolah KLASSA Edutech — antarmuka produksi"
+                url="klassa-edutech.com"
+                status={lang === "id" ? "AKTIF" : "LIVE"}
+                caption={
+                  lang === "id"
+                    ? "Portal sekolah di produksi — dipakai guru dan siswa, bukan mockup."
+                    : "A school portal in production — used by teachers and students, not a mockup."
+                }
+                priority
+                aspect="16 / 10"
+              />
+
+              <div className="hero-thumbs mt-2.5 grid grid-cols-3 gap-2.5">
+                {[
+                  {
+                    src: "/images/showcase-school.webp",
+                    label: lang === "id" ? "Portal sekolah" : "School portal",
+                  },
+                  {
+                    src: "/images/showcase-ai.webp",
+                    label: lang === "id" ? "AI & telemetri" : "AI telemetry",
+                  },
+                  {
+                    src: "/images/showcase-business.webp",
+                    label: lang === "id" ? "Portal bisnis" : "Business portal",
+                  },
+                ].map((thumb) => (
+                  <div
+                    key={thumb.src}
+                    className="overflow-hidden rounded-lg border border-hairline bg-background"
+                  >
+                    <img
+                      src={thumb.src}
+                      alt={thumb.label}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover object-top"
+                    />
+                    <p className="truncate border-t border-hairline px-2 py-1.5 font-mono text-[10px] uppercase tracking-wider text-foreground/70">
+                      {thumb.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -141,56 +197,120 @@ export function HomeTopSections() {
                   <p className="font-satoshi text-2xl font-medium tracking-[-0.04em] text-foreground sm:text-3xl">
                     {stat.num}
                   </p>
-                  <p className="truncate font-mono text-[10px] uppercase tracking-wider text-foreground/60">
+                  <p className="truncate font-mono text-[10px] uppercase tracking-wider text-foreground/65">
                     {stat.label}
                   </p>
                 </div>
-                <ArrowUpRight className="size-3.5 shrink-0 text-foreground/35" />
+                <ArrowUpRight className="size-3.5 shrink-0 text-foreground/65" />
               </a>
             ))}
           </div>
         </div>
       </ParallaxHeroStage>
 
-      {/* SECTION 2: PROBLEM & URGENCY (#benchmarks) */}
-      <section id="benchmarks" className="bg-background pt-20 lg:pt-32">
+      {/* SECTION 2: THREE CORE SECTORS (#sectors) — visual masuk layar kedua */}
+      <section id="sectors" className="bg-background pt-20 lg:pt-28">
         <SectionHeader
-          line1={lang === "id" ? "Terkoneksi internet," : "Connected online,"}
-          line2={lang === "id" ? "namun sistem masih berjalan manual" : "yet operations remain manual"}
+          line1={lang === "id" ? "Tiga sektor fokus" : "Three core sectors"}
+          line2={lang === "id" ? "dengan solusi kontekstual" : "with contextual delivery"}
           description={
             lang === "id"
-              ? "Data rujukan APJII, IMDI, dan BRIN menunjukkan akar masalah di lapangan: investasi website atau aplikasi sering macet karena sistem terpisah, keamanan rapuh, dan operator tidak didampingi."
-              : "Data from APJII, IMDI, and BRIN highlights why digital rollouts stall: disconnected tools, security blind spots, and unguided staff onboarding."
+              ? "Setiap organisasi punya tantangan berbeda. DSKR menyesuaikan rancangan sistem, infrastruktur, dan pelatihan untuk tiga sektor dampak utama."
+              : "Every sector operates differently. DSKR tailors software, infrastructure, and training for three high-impact industries."
           }
         />
 
-        <div className="mt-10 grid gap-px border-y border-hairline bg-hairline md:grid-cols-3">
+        <ParallaxSectionReveal>
+          <div className="mt-8 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-3">
+            {TARGET_MARKETS.map((m, idx) => {
+              const sectorImages = [
+                "/images/showcase-school.webp",
+                "/images/showcase-business.webp",
+                "/images/showcase-philanthropy.webp",
+              ];
+              return (
+                <ParallaxLayer key={m.tier.en} range={idx === 1 ? 14 : 8} className="h-full">
+                  <SpatialCard3D maxTilt={4} className="h-full bg-background">
+                    <div className="flex h-full flex-col justify-between bg-background p-5 lg:p-6">
+                      <div>
+                        <div className="mb-4 overflow-hidden rounded-lg border border-hairline bg-card">
+                          <img
+                            src={sectorImages[idx]}
+                            alt={m.title[lang]}
+                            className="aspect-[16/9] w-full object-cover object-top"
+                            loading="lazy"
+                          />
+                        </div>
+                        <span className="inline-block rounded bg-secondary px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground/70">
+                          {m.tier[lang]}
+                        </span>
+                        <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-foreground">
+                          {m.title[lang]}
+                        </h3>
+                        <p className="mt-2 text-sm leading-[1.5] text-foreground/75">{m.desc[lang]}</p>
+                      </div>
+                      <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
+                        {m.examples.map((ex) => (
+                          <span
+                            key={ex}
+                            className="rounded border border-hairline bg-card px-2 py-0.5 font-mono text-[11px] text-foreground/75"
+                          >
+                            {ex}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </SpatialCard3D>
+                </ParallaxLayer>
+              );
+            })}
+          </div>
+        </ParallaxSectionReveal>
+
+        <SmartSchoolSpotlight className="border-b border-hairline bg-card/70 p-4 sm:p-6 lg:p-8" />
+      </section>
+
+      {/* SECTION 3: MARKET CONTEXT STRIP (#benchmarks) — dipadatkan */}
+      <section id="benchmarks" className="bg-background pt-16 lg:pt-20">
+        <div className="px-4 sm:px-5">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/70">
+            {lang === "id"
+              ? "Konteks pasar · APJII · IMDI · BRIN"
+              : "Market context · APJII · IMDI · BRIN"}
+          </p>
+          <p className="mt-2 max-w-[760px] text-sm leading-[1.55] text-foreground/80">
+            {lang === "id"
+              ? "Mayoritas institusi sudah terhubung internet, tetapi administrasi harian masih macet di spreadsheet terpisah, keamanan rapuh, dan operator tidak didampingi. Karena itu sistem, infrastruktur, hardware, dan pelatihan kami kirim dalam satu komando."
+              : "Most institutions are online, yet daily administration still stalls in disconnected spreadsheets, fragile security, and untrained operators. That is why software, infrastructure, hardware, and training ship under one command."}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-px border-y border-hairline bg-hairline md:grid-cols-3">
           {DIGITAL_BENCHMARKS.map((item) => (
             <div
               key={item.source}
-              className="flex min-h-[250px] flex-col justify-between bg-background px-[18px] py-[20px]"
+              className="flex flex-col justify-between bg-background px-[18px] py-[18px]"
             >
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-foreground/50">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/70">
                   {item.source} · {item.label[lang]}
                 </p>
-                <p className="mt-2 flex items-baseline gap-2 font-satoshi text-[42px] font-medium leading-[1.15] tracking-[-0.04em] text-foreground">
+                <p className="mt-1.5 flex items-baseline gap-2 font-satoshi text-[32px] font-medium leading-[1.15] tracking-[-0.04em] text-foreground">
                   {item.value}
+                  <span className="font-sans text-[11px] font-medium leading-snug text-foreground/75">
+                    {item.sub[lang]}
+                  </span>
                 </p>
-                <p className="mt-1 text-xs font-medium text-foreground/70">{item.sub[lang]}</p>
-                <p className="mt-3 text-sm leading-[1.45] text-foreground/65">{item.note[lang]}</p>
               </div>
 
-              <div className="mt-6">
-                <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${item.barPercent}%` }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ type: "spring", stiffness: 90, damping: 20 }}
-                    className="h-full rounded-full bg-foreground"
-                  />
-                </div>
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: `${item.barPercent}%` }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ type: "spring", stiffness: 90, damping: 20 }}
+                  className="h-full rounded-full bg-foreground"
+                />
               </div>
             </div>
           ))}
@@ -200,7 +320,7 @@ export function HomeTopSections() {
           {SECURITY_METRICS.map((sec) => (
             <div
               key={sec.value}
-              className="flex items-center justify-between bg-card px-[18px] py-4"
+              className="flex items-center justify-between bg-card px-[18px] py-3.5"
             >
               <span className="text-sm text-foreground/80">{sec.label[lang]}</span>
               <span className="rounded bg-brand px-2.5 py-0.5 font-mono text-xs font-semibold text-brand-foreground">
@@ -254,7 +374,7 @@ export function HomeTopSections() {
 
           <div className="flex flex-col justify-between bg-card p-6 lg:col-span-5 lg:p-8">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/50">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
                 {lang === "id" ? "3 Nilai Inti Operasional" : "3 Core Operating Values"}
               </p>
               <div className="mt-4 space-y-3">
@@ -265,7 +385,7 @@ export function HomeTopSections() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-medium text-foreground">{val.title[lang]}</span>
-                      <span className="font-mono text-[11px] font-semibold text-foreground/45">
+                      <span className="font-mono text-[11px] font-semibold text-foreground/65">
                         {val.num}
                       </span>
                     </div>
@@ -397,67 +517,6 @@ export function HomeTopSections() {
         </div>
       </section>
 
-      {/* SECTION 4: THREE CORE SECTORS (#sectors) */}
-      <section id="sectors" className="bg-background pt-24 lg:pt-36">
-        <SectionHeader
-          line1={lang === "id" ? "Tiga sektor fokus" : "Three core sectors"}
-          line2={lang === "id" ? "dengan solusi kontekstual" : "with contextual delivery"}
-          description={
-            lang === "id"
-              ? "Setiap organisasi punya tantangan berbeda. DSKR menyesuaikan rancangan sistem, infrastruktur, dan pelatihan untuk tiga sektor dampak utama."
-              : "Every sector operates differently. DSKR tailors software, infrastructure, and training for three high-impact industries."
-          }
-        />
-
-        <ParallaxSectionReveal>
-          <div className="mt-10 grid gap-px border-y border-hairline bg-hairline lg:grid-cols-3">
-            {TARGET_MARKETS.map((m, idx) => {
-              const sectorImages = [
-                "/images/showcase-school.webp",
-                "/images/showcase-business.webp",
-                "/images/showcase-philanthropy.webp",
-              ];
-              return (
-                <ParallaxLayer key={m.tier.en} range={idx === 1 ? 14 : 8} className="h-full">
-                  <SpatialCard3D maxTilt={4} className="h-full bg-background">
-                    <div className="flex h-full flex-col justify-between bg-background p-5 lg:p-6">
-                      <div>
-                        <div className="mb-4 overflow-hidden rounded-lg border border-hairline bg-card">
-                          <img
-                            src={sectorImages[idx]}
-                            alt={m.title[lang]}
-                            className="aspect-[16/9] w-full object-cover object-top"
-                            loading="lazy"
-                          />
-                        </div>
-                        <span className="inline-block rounded bg-secondary px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-foreground/70">
-                          {m.tier[lang]}
-                        </span>
-                        <h3 className="mt-3 text-xl font-medium tracking-[-0.03em] text-foreground">
-                          {m.title[lang]}
-                        </h3>
-                        <p className="mt-2 text-sm leading-[1.5] text-foreground/70">{m.desc[lang]}</p>
-                      </div>
-                      <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
-                        {m.examples.map((ex) => (
-                          <span
-                            key={ex}
-                            className="rounded border border-hairline bg-card px-2 py-0.5 font-mono text-[11px] text-foreground/75"
-                          >
-                            {ex}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </SpatialCard3D>
-                </ParallaxLayer>
-              );
-            })}
-          </div>
-        </ParallaxSectionReveal>
-
-        <SmartSchoolSpotlight className="border-b border-hairline bg-card/70 p-4 sm:p-6 lg:p-8" />
-      </section>
     </>
   );
 }

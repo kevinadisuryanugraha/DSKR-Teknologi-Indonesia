@@ -15,3 +15,8 @@ website/tsconfig.tsbuildinfo
 
 .vercel
 .env*
+
+# log build & server preview lokal
+website/build.log
+website/server.log
+_bmad-output/party-mode/screens/

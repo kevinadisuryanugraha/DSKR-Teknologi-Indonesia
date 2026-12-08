@@ -47,7 +47,7 @@ export function Header() {
             alt="DSKR Teknologi Indonesia"
             className="h-5 w-auto object-contain sm:h-6"
           />
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-foreground/50 sm:inline">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-foreground/65 sm:inline">
             ID/2026
           </span>
         </Link>
@@ -119,17 +119,17 @@ export function Header() {
                 className={
                   lang === "id"
                     ? "font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
-                    : "text-foreground/45"
+                    : "text-foreground/65"
                 }
               >
                 ID
               </span>
-              <span className="text-foreground/30">/</span>
+              <span className="text-foreground/65">/</span>
               <span
                 className={
                   lang === "en"
                     ? "font-semibold text-foreground underline decoration-brand decoration-2 underline-offset-4"
-                    : "text-foreground/45"
+                    : "text-foreground/65"
                 }
               >
                 EN
@@ -181,13 +181,13 @@ export function Header() {
                   className="group/item block rounded bg-[#f4f7fc] px-3 py-2.5 outline-none transition-colors duration-200 hover:bg-white dark:bg-[#111d33] dark:hover:bg-[#172744]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-foreground/45">{srv.num}</span>
-                    <ArrowUpRight className="size-3.5 text-foreground/30 transition-transform group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-foreground" />
+                    <span className="font-mono text-[11px] text-foreground/65">{srv.num}</span>
+                    <ArrowUpRight className="size-3.5 text-foreground/65 transition-transform group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-foreground" />
                   </div>
                   <p className="mt-1 text-sm font-medium tracking-[-0.02em] text-foreground">
                     {srv.title[lang]}
                   </p>
-                  <p className="mt-0.5 line-clamp-2 text-xs leading-[1.35] text-foreground/60">
+                  <p className="mt-0.5 line-clamp-2 text-xs leading-[1.35] text-foreground/65">
                     {srv.tagline[lang]}
                   </p>
                 </Link>
@@ -215,7 +215,7 @@ export function Header() {
         <div className="pointer-events-auto mx-auto mt-1.5 max-h-[calc(100dvh-140px)] w-[calc(100%-16px)] max-w-[1280px] overflow-y-auto overscroll-contain rounded-xl border border-hairline bg-background p-4 shadow-2xl sm:w-[calc(100%-24px)] lg:hidden">
           <div className="space-y-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/45">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-foreground/65">
                 {t.services}
               </p>
               <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -227,10 +227,10 @@ export function Header() {
                     className="flex min-h-[44px] items-center justify-between gap-2 rounded-md border border-hairline bg-card px-3 py-2.5 text-sm font-medium"
                   >
                     <span className="truncate">
-                      <span className="mr-2 font-mono text-xs text-foreground/45">{srv.num}</span>
+                      <span className="mr-2 font-mono text-xs text-foreground/65">{srv.num}</span>
                       {srv.title[lang]}
                     </span>
-                    <ArrowUpRight className="size-3.5 shrink-0 text-foreground/40" />
+                    <ArrowUpRight className="size-3.5 shrink-0 text-foreground/65" />
                   </Link>
                 ))}
               </div>

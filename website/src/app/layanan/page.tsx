@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SERVICES, WORKFLOW_STEPS } from "@/data/site";
 import { useApp } from "@/components/Providers";
-import { EndpointPixelGrid, KineticText, SectionHeader } from "@/components/CodexPrimitives";
+import { EndpointPixelGrid, KineticText, SectionHeader, ServiceVisual } from "@/components/CodexPrimitives";
 import { ArchStack3D, BklitTelemetryHUD, SpatialCard3D } from "@/components/Arch3D";
 import { SmartSchoolSpotlight } from "@/components/SmartSchoolSpotlight";
 import { ParallaxLayer, ParallaxSectionReveal } from "@/components/ScrollParallax";
@@ -30,6 +30,20 @@ export default function LayananPage() {
             ? "Gunakan satu layanan prioritas atau gabungkan aplikasi custom, jaringan, hardware, AI, hingga pelatihan tim menjadi ekosistem utuh yang siap beroperasi."
             : "Engage one priority discipline or unify custom software, networking, hardware, AI, and staff training into one coherent architecture."}
         </p>
+
+        {/* Bukti visual: antarmuka yang benar-benar berjalan, bukan mockup */}
+        <ParallaxSectionReveal className="mt-7">
+          <div className="grid max-w-[860px] grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              "custom-system-development",
+              "it-training-development",
+              "domain-hosting",
+              "ai-integration-api",
+            ].map((slug) => (
+              <ServiceVisual key={slug} slug={slug} lang={lang} className="group" />
+            ))}
+          </div>
+        </ParallaxSectionReveal>
 
         <ParallaxSectionReveal className="mt-8 space-y-4">
           <ParallaxLayer range={10}>
@@ -75,18 +89,28 @@ export default function LayananPage() {
               <h2 className="mt-5 text-2xl font-medium tracking-[-0.03em] text-foreground">
                 {srv.title[lang]}
               </h2>
-              <p className="mt-2.5 text-sm leading-[1.5] text-foreground/75">{srv.summary[lang]}</p>
+
+              <ServiceVisual slug={srv.slug} lang={lang} className="mt-4" />
+
+              <p className="mt-4 text-sm leading-[1.5] text-foreground/75">{srv.summary[lang]}</p>
 
               <ul className="mt-5 space-y-2 border-t border-hairline pt-4">
-                {srv.subItems.map((sub) => (
+                {srv.subItems.slice(0, 2).map((sub) => (
                   <li key={sub.name.en} className="flex items-start gap-2 text-xs text-foreground/80">
-                    <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-foreground/60" />
+                    <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-foreground/65" />
                     <span>
                       <strong className="font-medium text-foreground">{sub.name[lang]}</strong> —{" "}
                       {sub.desc[lang]}
                     </span>
                   </li>
                 ))}
+                {srv.subItems.length > 2 ? (
+                  <li className="pl-[22px] font-mono text-[11px] uppercase tracking-wider text-foreground/65">
+                    {lang === "id"
+                      ? `+ ${srv.subItems.length - 2} modul lain`
+                      : `+ ${srv.subItems.length - 2} more modules`}
+                  </li>
+                ) : null}
               </ul>
             </div>
 
@@ -118,7 +142,7 @@ export default function LayananPage() {
         <div className="mt-8 grid grid-cols-1 gap-px border-y border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
           {WORKFLOW_STEPS.map((st) => (
             <div key={st.step} className="bg-background p-5">
-              <span className="font-mono text-xs font-semibold text-foreground/45">{st.step}</span>
+              <span className="font-mono text-xs font-semibold text-foreground/65">{st.step}</span>
               <h3 className="mt-2 text-base font-medium text-foreground">{st.title[lang]}</h3>
               <p className="mt-1.5 text-xs leading-[1.45] text-foreground/70">{st.desc[lang]}</p>
             </div>

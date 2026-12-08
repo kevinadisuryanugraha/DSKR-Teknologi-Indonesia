@@ -102,13 +102,13 @@ export default function PortofolioPage() {
         </div>
 
         <label className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-3 size-3.5 text-foreground/45" />
+          <Search className="pointer-events-none absolute left-3 size-3.5 text-foreground/65" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={lang === "id" ? "Cari proyek atau domain..." : "Search project or domain..."}
-            className="h-9 w-full rounded-md border border-hairline bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-foreground/45 focus:outline-none focus:ring-2 focus:ring-ring lg:w-[260px]"
+            className="h-9 w-full rounded-md border border-hairline bg-background pl-8 pr-3 text-xs text-foreground placeholder:text-foreground/65 focus:outline-none focus:ring-2 focus:ring-ring lg:w-[260px]"
           />
         </label>
       </div>
@@ -121,7 +121,7 @@ export default function PortofolioPage() {
       </div>
 
       {visible.length === 0 ? (
-        <div className="border-b border-hairline px-6 py-16 text-center text-sm text-foreground/60">
+        <div className="border-b border-hairline px-6 py-16 text-center text-sm text-foreground/65">
           {lang === "id"
             ? "Tidak ada proyek yang cocok dengan filter pencarian."
             : "No projects match your current filter."}

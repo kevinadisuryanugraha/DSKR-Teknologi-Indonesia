@@ -1,5 +1,7 @@
-const CACHE_NAME = "dskr-pwa-v1";
+const CACHE_NAME = "dskr-pwa-v2";
 const CORE_ASSETS = [
+  // Bump CACHE_NAME whenever a release changes HTML/CSS so returning visitors
+  // drop the previous build instead of serving it from CORE_ASSETS.
   "/",
   "/layanan/",
   "/portofolio/",

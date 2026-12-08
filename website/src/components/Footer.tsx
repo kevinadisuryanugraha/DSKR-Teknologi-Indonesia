@@ -29,7 +29,7 @@ export function Footer() {
                 className="h-7 w-auto object-contain"
               />
             </Link>
-            <p className="mt-4 text-sm leading-[1.45] tracking-[-0.28px] text-foreground/60">
+            <p className="mt-4 text-sm leading-[1.45] tracking-[-0.28px] text-foreground/65">
               {SITE_INFO.tagline[lang]} {SITE_INFO.subTagline[lang]}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -39,7 +39,7 @@ export function Footer() {
                 className={`min-h-[36px] rounded border px-3 py-1 font-mono text-[11px] uppercase transition-colors ${
                   lang === "id"
                     ? "border-foreground bg-foreground text-background"
-                    : "border-hairline text-foreground/60 hover:text-foreground"
+                    : "border-hairline text-foreground/65 hover:text-foreground"
                 }`}
               >
                 Bahasa ID
@@ -50,7 +50,7 @@ export function Footer() {
                 className={`min-h-[36px] rounded border px-3 py-1 font-mono text-[11px] uppercase transition-colors ${
                   lang === "en"
                     ? "border-foreground bg-foreground text-background"
-                    : "border-hairline text-foreground/60 hover:text-foreground"
+                    : "border-hairline text-foreground/65 hover:text-foreground"
                 }`}
               >
                 English EN
@@ -78,7 +78,7 @@ export function Footer() {
           {/* 4-Column Links Grid (Codex.io pattern) */}
           <div className="grid min-w-0 grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4 lg:gap-10">
             <div className="min-w-0">
-              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
+              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/65">
                 {cols.services}
               </h3>
               <ul className="mt-4 space-y-1">
@@ -106,7 +106,7 @@ export function Footer() {
             </div>
 
             <div className="min-w-0">
-              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
+              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/65">
                 {cols.sectors}
               </h3>
               <ul className="mt-4 space-y-1">
@@ -150,7 +150,7 @@ export function Footer() {
             </div>
 
             <div className="min-w-0">
-              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
+              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/65">
                 {cols.company}
               </h3>
               <ul className="mt-4 space-y-1">
@@ -194,7 +194,7 @@ export function Footer() {
             </div>
 
             <div className="min-w-0">
-              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50">
+              <h3 className="text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/65">
                 {cols.connect}
               </h3>
               <ul className="mt-4 space-y-1">
@@ -225,7 +225,7 @@ export function Footer() {
                     {SITE_INFO.contact.email}
                   </a>
                 </li>
-                <li className="pt-1 text-xs leading-[1.45] text-foreground/50">
+                <li className="pt-1 text-xs leading-[1.45] text-foreground/65">
                   {SITE_INFO.contact.address[lang]}
                 </li>
               </ul>
@@ -234,13 +234,13 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Hairline Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-hairline px-4 py-5 text-xs text-foreground/55 sm:flex-row sm:items-center sm:px-5">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-hairline px-4 py-5 text-xs text-foreground/65 sm:flex-row sm:items-center sm:px-5">
           <div>
             <p>
               © 2026 {SITE_INFO.brand}.{" "}
               {lang === "id" ? "Seluruh hak cipta dilindungi." : "All rights reserved."}
             </p>
-            <p className="mt-1 font-mono text-[10px] text-foreground/45">
+            <p className="mt-1 font-mono text-[10px] text-foreground/65">
               SK Kemenkumham AHU-A145473.AH.01.30.Tahun 2026 · NIB 0412260153192
             </p>
           </div>

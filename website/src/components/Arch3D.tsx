@@ -412,16 +412,16 @@ export function ArchStack3D({
                 <span className="flex size-8 items-center justify-center rounded bg-[#012048] text-white">
                   <SelectedIcon className="size-4" />
                 </span>
-                <span className="font-mono text-xs font-semibold text-foreground/60">
+                <span className="font-mono text-xs font-semibold text-foreground/65">
                   {current.badge}
                 </span>
               </div>
-              <Box className="size-4 text-foreground/40" />
+              <Box className="size-4 text-foreground/65" />
             </div>
 
-            <h3 className="mt-4 text-lg font-medium tracking-[-0.02em] text-foreground">
+            <h2 className="mt-4 text-lg font-medium tracking-[-0.02em] text-foreground">
               {current.title}
-            </h3>
+            </h2>
             <p className="mt-1.5 text-sm leading-[1.5] text-foreground/70">
               {current.sub}
             </p>
@@ -432,7 +432,7 @@ export function ArchStack3D({
                   key={node}
                   className="inline-flex items-center gap-1.5 rounded border border-hairline bg-card px-2.5 py-1 font-mono text-[11px] text-foreground/80"
                 >
-                  <ShieldCheck className="size-3 text-foreground/60" />
+                  <ShieldCheck className="size-3 text-foreground/65" />
                   {node}
                 </span>
               ))}

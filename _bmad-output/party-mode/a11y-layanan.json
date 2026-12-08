@@ -1,0 +1,209 @@
+{
+  "axeVersion": "4.12.1",
+  "counts": {
+    "inapplicable": 1,
+    "incomplete": 1,
+    "passes": 2,
+    "violations": 1
+  },
+  "incomplete": [
+    {
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodeCount": 71,
+      "nodes": [
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:0ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">L</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(1)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:18ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">a</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(2)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:36ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">y</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(3)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:54ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">a</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(4)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:72ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">n</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(5)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:90ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">a</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(6)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:108ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">n</span>",
+          "target": [
+            "span[aria-label=\"Layanan\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(7)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:0ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">P</span>",
+          "target": [
+            "span[aria-label=\"Portofolio\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(1)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:18ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">o</span>",
+          "target": [
+            "span[aria-label=\"Portofolio\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(2)"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content",
+          "html": "<span style=\"transition-delay:36ms\" class=\"inline-block whitespace-pre transition-transform duration-200 ease-out group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\">r</span>",
+          "target": [
+            "span[aria-label=\"Portofolio\"] > .flex[aria-hidden=\"true\"]:nth-child(1) > .group-hover\\:-translate-y-full.motion-reduce\\:transition-none.motion-reduce\\:group-hover\\:translate-y-0:nth-child(3)"
+          ]
+        }
+      ],
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ]
+    }
+  ],
+  "lifecycle": {
+    "effectiveLaunch": {
+      "browserLaunched": true,
+      "engine": "chrome",
+      "launchHash": 10555201366498914000
+    },
+    "launched": false,
+    "relaunchedBrowser": false,
+    "restartedBackground": false,
+    "restoreStatus": "missing",
+    "reused": true,
+    "saveStatus": "saved"
+  },
+  "url": "http://127.0.0.1:8123/layanan/it-infrastructure/",
+  "violations": [
+    {
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodeCount": 19,
+      "nodes": [
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.31 (foreground color: #838893, background color: #f5f7fc, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"hidden font-mono text-[10px] uppercase tracking-[0.08em] text-foreground/50 sm:inline\">ID/2026</span>",
+          "target": [
+            ".tracking-\\[0\\.08em\\]"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.84 (foreground color: #8e949e, background color: #f5f7fc, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"text-foreground/45\">EN</span>",
+          "target": [
+            ".min-w-\\[44px\\] > .text-foreground\\/45"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.36 (foreground color: #888c95, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs uppercase text-foreground/50\">DSKR TEKNOLOGI INDONESIA</span>",
+          "target": [
+            ".mt-5.gap-3.flex > .text-foreground\\/50.uppercase.font-mono"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #9498a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs text-foreground/45\">01</span>",
+          "target": [
+            ".hover\\:bg-card.p-5.group:nth-child(1) > .justify-between.flex.items-center > .text-foreground\\/45.font-mono.text-xs"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #9498a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs text-foreground/45\">02</span>",
+          "target": [
+            ".hover\\:bg-card.p-5.group:nth-child(2) > .justify-between.flex.items-center > .text-foreground\\/45.font-mono.text-xs"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #9498a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs text-foreground/45\">04</span>",
+          "target": [
+            ".hover\\:bg-card.p-5[href$=\"hardware-procurement/\"] > .justify-between.flex.items-center > .text-foreground\\/45.font-mono.text-xs"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #9498a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs text-foreground/45\">05</span>",
+          "target": [
+            ".hover\\:bg-card.p-5[href$=\"domain-hosting/\"] > .justify-between.flex.items-center > .text-foreground\\/45.font-mono.text-xs"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #9498a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs text-foreground/45\">06</span>",
+          "target": [
+            ".hover\\:bg-card.p-5[href$=\"ai-integration-api/\"] > .justify-between.flex.items-center > .text-foreground\\/45.font-mono.text-xs"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.89 (foreground color: #9498a0, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<span class=\"font-mono text-xs text-foreground/45\">07</span>",
+          "target": [
+            ".hover\\:bg-card.p-5[href$=\"server-colocation/\"] > .justify-between.flex.items-center > .text-foreground\\/45.font-mono.text-xs"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.36 (foreground color: #888c95, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+          "html": "<h3 class=\"text-xs font-medium uppercase leading-none tracking-[-0.24px] text-foreground/50\">Layanan</h3>",
+          "target": [
+            ".min-w-0:nth-child(1) > h3"
+          ]
+        }
+      ],
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ]
+    }
+  ]
+}

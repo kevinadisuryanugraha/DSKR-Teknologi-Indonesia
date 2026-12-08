@@ -305,3 +305,44 @@
     display: none !important;
   }
 }
+
+/* Short laptop viewports: keep the hero proof frame and CTAs inside the first
+   screen. The three secondary thumbnails are decorative reinforcement, so they
+   drop before anything the reader needs. */
+@media (max-height: 720px) {
+  .hero-thumbs {
+    display: none !important;
+  }
+}
+
+/* Roll-over label (see KineticText). One text node in the DOM; the offset copy
+   is generated content so it never duplicates in copy/paste or page text. */
+.kinetic-roll {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kinetic-roll::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  white-space: pre;
+  user-select: none;
+}
+
+.group:hover .kinetic-roll,
+a:hover .kinetic-roll,
+button:hover .kinetic-roll {
+  transform: translateY(-110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-roll,
+  .group:hover .kinetic-roll,
+  a:hover .kinetic-roll,
+  button:hover .kinetic-roll {
+    transform: none;
+    transition: none;
+  }
+}

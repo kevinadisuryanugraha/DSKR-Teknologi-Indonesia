@@ -27,7 +27,7 @@ export function PwaPrompt() {
             <p className="text-xs font-medium text-foreground">
               {lang === "id" ? "Pasang Aplikasi DSKR" : "Install DSKR App"}
             </p>
-            <p className="text-[11px] text-foreground/60">
+            <p className="text-[11px] text-foreground/65">
               {lang === "id" ? "Akses cepat & mode offline" : "Fast launch & offline cache"}
             </p>
           </div>
@@ -36,7 +36,7 @@ export function PwaPrompt() {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label={lang === "id" ? "Tutup" : "Dismiss"}
-          className="flex size-7 items-center justify-center rounded text-foreground/50 hover:bg-accent hover:text-foreground"
+          className="flex size-7 items-center justify-center rounded text-foreground/65 hover:bg-accent hover:text-foreground"
         >
           <X className="size-3.5" />
         </button>

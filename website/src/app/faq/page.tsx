@@ -42,7 +42,7 @@ export default function FaqPage() {
                 className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-6 text-left transition-colors hover:bg-card sm:px-8"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-foreground/45">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-foreground/65">0{idx + 1}</span>
                   <span className="text-lg font-medium tracking-[-0.02em] text-foreground">
                     {item.q[lang]}
                   </span>
