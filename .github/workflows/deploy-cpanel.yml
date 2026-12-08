@@ -1,0 +1,81 @@
+name: Deploy Website to cPanel
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy-cpanel.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    name: Build Static Export & Deploy to cPanel
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install dependencies
+        working-directory: website
+        run: npm ci
+
+      - name: Typecheck & build static site
+        working-directory: website
+        run: npx tsc --noEmit && npm run build
+
+      - name: Verify static output files
+        run: |
+          test -f website/out/index.html
+          test -f website/out/.htaccess
+          test -f website/out/sitemap.xml
+
+      - name: Check cPanel FTP secrets configuration
+        id: check_secrets
+        shell: bash
+        env:
+          HAS_SERVER: ${{ secrets.FTP_SERVER != '' }}
+          HAS_USER: ${{ secrets.FTP_USERNAME != '' }}
+          HAS_PASS: ${{ secrets.FTP_PASSWORD != '' }}
+        run: |
+          if [ "$HAS_SERVER" = "true" ] && [ "$HAS_USER" = "true" ] && [ "$HAS_PASS" = "true" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::FTP_SERVER, FTP_USERNAME, atau FTP_PASSWORD belum diatur di GitHub Repository Secrets. Build berhasil diverifikasi; deploy ke cPanel dilewati."
+          fi
+
+      - name: Sync static build to cPanel public_html
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: ${{ vars.FTP_SECURITY || 'loose' }}
+          local-dir: ./website/out/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.well-known/**
+            **/cgi-bin/**
+            **/error_log
+            **/.ftpquota

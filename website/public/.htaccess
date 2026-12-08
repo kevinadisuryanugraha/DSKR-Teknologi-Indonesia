@@ -2,6 +2,17 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Block direct HTTP access to server/deploy metadata files (keep /.well-known open)
+<FilesMatch "^\.(htaccess|ftp-deploy-sync-state\.json|git|env)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
