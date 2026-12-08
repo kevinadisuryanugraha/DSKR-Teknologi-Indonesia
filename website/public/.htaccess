@@ -2,6 +2,24 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Preserve cPanel AutoSSL verification and hosting endpoints
+  RewriteCond %{REQUEST_URI} ^/(\.well-known|webmail|cpanel|whm|cgi-bin)(/|$) [NC]
+  RewriteRule ^ - [L]
+
+  # 1. Canonical redirect: www -> non-www over HTTPS (single hop)
+  RewriteCond %{HTTP_HOST} ^www\.dskrteknologiindonesia\.com$ [NC]
+  RewriteRule ^ https://dskrteknologiindonesia.com%{REQUEST_URI} [R=301,L]
+
+  # 2. Force HTTPS on production host only (safe for localhost / behind SSL proxy)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP_HOST} ^dskrteknologiindonesia\.com$ [NC]
+  RewriteRule ^ https://dskrteknologiindonesia.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
