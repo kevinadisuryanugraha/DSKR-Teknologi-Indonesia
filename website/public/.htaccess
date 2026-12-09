@@ -16,10 +16,10 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Reject TRACE/TRACK. TraceEnable is server-config only, so .htaccess cannot
-  # switch it off; returning 403 keeps the method unusable on this host.
-  RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)$ [NC]
-  RewriteRule ^ - [F]
+  # TRACE cannot be blocked here: Apache answers TRACE in core before per-directory
+  # config runs, and `TraceEnable` is server/vhost-only. Verified locally on Apache
+  # 2.4.62 — RewriteCond %{REQUEST_METHOD}, <If>, and mod_allowmethods all still
+  # return 200 for TRACE from .htaccess. Fix requires host-level `TraceEnable off`.
 
   # Preserve cPanel AutoSSL verification and hosting endpoints
   RewriteCond %{REQUEST_URI} ^/(\.well-known|webmail|cpanel|whm|cgi-bin)(/|$) [NC]
