@@ -24,12 +24,15 @@ export const viewport: Viewport = {
 };
 
 const SITE_DESCRIPTION =
-  "27 sistem untuk sekolah, pesantren, yayasan, dan perusahaan yang masih berjalan hari ini. Sistem custom, infrastruktur server, hardware, AI, dan pelatihan staf dalam satu kemitraan IT yang bisa Anda buka dan uji sendiri.";
+  "27 sistem untuk sekolah, pesantren, yayasan, dan perusahaan yang masih berjalan hari ini. Custom system, infrastruktur, hardware, AI, dan pelatihan staf.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.contact.website),
   title: `${SITE_INFO.brand} — ${SITE_INFO.tagline.id}`,
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

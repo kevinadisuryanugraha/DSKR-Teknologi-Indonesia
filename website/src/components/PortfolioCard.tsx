@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe, Maximize2, ShieldCheck, X } from "lucide-react";
@@ -65,18 +65,50 @@ export function PortfolioCard({
   lang: Lang;
 }) {
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  const openDialog = () => {
+    openerRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setOpen(true);
+  };
 
   useEffect(() => {
     if (!open) return;
+    const FOCUSABLE =
+      'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const root = dialogRef.current;
+      if (!root) return;
+      const items = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement
+      );
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      openerRef.current?.focus?.();
     };
   }, [open]);
 
@@ -109,7 +141,7 @@ export function PortfolioCard({
 
               <button
                 type="button"
-                onClick={() => setOpen(true)}
+                onClick={openDialog}
                 aria-label={
                   lang === "id"
                     ? `Perbesar preview ${project.name}`
@@ -148,7 +180,7 @@ export function PortfolioCard({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOpen(true)}
+                  onClick={openDialog}
                   aria-label={
                     lang === "id" ? `Detail ${project.name}` : `Details for ${project.name}`
                   }
@@ -189,6 +221,7 @@ export function PortfolioCard({
       {open && typeof document !== "undefined"
         ? createPortal(
             <div
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby={`portfolio-modal-title-${project.id}`}
@@ -215,6 +248,7 @@ export function PortfolioCard({
                     ) : null}
                   </div>
                   <button
+                    ref={closeBtnRef}
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label={lang === "id" ? "Tutup preview" : "Close preview"}

@@ -207,11 +207,13 @@ export default function PortofolioPage() {
         id="katalog"
         className="mt-3 flex scroll-mt-24 flex-col gap-3 border-y border-hairline bg-card/50 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8"
       >
-        <div className="flex flex-wrap gap-1.5">
+        <div role="group" aria-label={lang === "id" ? "Filter kategori proyek" : "Project category filter"} className="flex flex-wrap gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat.key}
               type="button"
+              aria-pressed={filter === cat.key}
+              aria-controls="katalog-grid"
               onClick={() => setFilter(cat.key)}
               className={`rounded px-3 py-1.5 font-mono text-xs transition-colors ${
                 filter === cat.key
@@ -225,7 +227,8 @@ export default function PortofolioPage() {
         </div>
 
         <label className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-3 size-3.5 text-foreground/65" />
+          <span className="sr-only">{lang === "id" ? "Cari proyek atau domain" : "Search project or domain"}</span>
+          <Search className="pointer-events-none absolute left-3 size-3.5 text-foreground/65" aria-hidden="true" />
           <input
             type="search"
             value={query}
@@ -236,8 +239,17 @@ export default function PortofolioPage() {
         </label>
       </div>
 
+      <p role="status" aria-live="polite" className="sr-only">
+        {lang === "id"
+          ? `${visible.length} proyek ditampilkan dari ${PORTFOLIO_PROJECTS.length}.`
+          : `${visible.length} of ${PORTFOLIO_PROJECTS.length} projects shown.`}
+      </p>
+
       {/* 27-Project Visual Screenshot Grid */}
-      <div className="grid grid-cols-1 gap-4 border-b border-hairline bg-card/30 p-4 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-3 lg:p-8">
+      <div
+        id="katalog-grid"
+        className="grid grid-cols-1 gap-4 border-b border-hairline bg-card/30 p-4 sm:grid-cols-2 sm:gap-5 sm:p-6 lg:grid-cols-3 lg:p-8"
+      >
         {visible.map((proj) => (
           <PortfolioCard key={proj.id} project={proj} lang={lang} />
         ))}

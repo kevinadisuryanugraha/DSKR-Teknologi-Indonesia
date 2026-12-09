@@ -110,6 +110,8 @@ export default function KontakPage() {
                 </span>
                 <input
                   type="text"
+                  name="name"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={lang === "id" ? "Misal: Ust. Ahmad / Budi" : "e.g. Ahmad / Sarah"}
@@ -123,6 +125,8 @@ export default function KontakPage() {
                 </span>
                 <input
                   type="text"
+                  name="organization"
+                  autoComplete="organization"
                   value={org}
                   onChange={(e) => setOrg(e.target.value)}
                   placeholder={lang === "id" ? "Misal: Pondok Pesantren / Toko" : "e.g. Boarding School / Company"}
@@ -135,7 +139,11 @@ export default function KontakPage() {
               <span className="font-mono text-[11px] uppercase text-foreground/65">
                 {lang === "id" ? "Sektor Organisasi" : "Sector"}
               </span>
-              <div className="mt-1.5 flex flex-wrap gap-2">
+              <div
+                role="group"
+                aria-label={lang === "id" ? "Sektor organisasi" : "Organization sector"}
+                className="mt-1.5 flex flex-wrap gap-2"
+              >
                 {[
                   { id: "Pendidikan", en: "Education" },
                   { id: "UMKM", en: "MSME" },
@@ -144,6 +152,7 @@ export default function KontakPage() {
                   <button
                     key={s.id}
                     type="button"
+                    aria-pressed={sector === s.id}
                     onClick={() => setSector(s.id)}
                     className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                       sector === s.id
@@ -161,7 +170,11 @@ export default function KontakPage() {
               <span className="font-mono text-[11px] uppercase text-foreground/65">
                 {lang === "id" ? "Pilih Layanan yang Dibutuhkan" : "Select Needed Services"}
               </span>
-              <div className="mt-1.5 flex flex-wrap gap-2">
+              <div
+                role="group"
+                aria-label={lang === "id" ? "Layanan yang dibutuhkan" : "Needed services"}
+                className="mt-1.5 flex flex-wrap gap-2"
+              >
                 {SERVICES.map((srv) => {
                   const title = srv.title.id;
                   const active = selectedServices.includes(title);
@@ -169,6 +182,7 @@ export default function KontakPage() {
                     <button
                       key={srv.slug}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => toggleService(title)}
                       className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
