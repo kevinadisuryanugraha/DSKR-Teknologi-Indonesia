@@ -155,3 +155,18 @@ Tablet (768×1024): **39,9 %**. Proof frame utuh di dalam layar pertama pada ket
   fade-in, axe melaporkan kontras palsu 1,2–2,0:1 karena opacity belum 1.
 - Overflow: 9 rute × lebar 320/360/390/768/1024/1280/1920 diukur di dalam iframe
   same-origin (limit 25 panggilan browser per sel memaksa pemecahan batch).
+
+## Rilis `/portofolio/` (commit `e5dd408`)
+
+- CI `Deploy Website to cPanel` run `48056261169`: **success**, 12:08:50Z.
+- Live `https://dskrteknologiindonesia.com/portofolio/`:
+  - 200, 184.551 B, `Last-Modified: 08 Dec 2026 12:08:33 GMT`
+  - h1 baru "Tidak ada mockup / di halaman ini." dan `h2` "Katalog · 27 situs live" ada
+  - tombol ikon `size-6` (24 px) ada di HTML terkirim
+  - axe seluruh ruleset di 390 dan 1440 px → **0 violation**, tanpa overflow
+  - 11 URL diuji (/, /layanan/, 2 detail layanan, /tentang/, /portofolio/, /faq/,
+    /kontak/, /kebijakan-privasi/, sitemap, robots) → 200 semua
+- `sw.js` dinaikkan ke `dskr-pwa-v3` pada rilis berikutnya karena CORE_ASSETS
+  menyimpan salinan HTML `/portofolio/`; navigasi tetap network-first, jadi yang
+  diperbarui adalah salinan offline.
+- Rollback: revert `e5dd408` + push (deploy ulang ±4 menit).
